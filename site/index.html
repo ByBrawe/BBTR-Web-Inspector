@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BBTR Web Inspector — Web Oturumu Kaydı, Pasif Güvenlik Denetimi ve MCP Sunucusu</title>
+<meta name="description" content="BBTR Web Inspector: Chrome Manifest V3 eklentisiyle ağ, DOM, depolama, framework state ve form kayıtlarını yerel olarak yakalayın; MCP sunucusuyla yapay zekâ ajanlarına pasif güvenlik denetimi yaptırın. Ücretsiz, açık kaynak, sıfır telemetri.">
+<meta name="keywords" content="BBTR Web Inspector, Chrome eklentisi, web inspector, oturum kaydı, session capture, güvenlik testi, pasif güvenlik denetimi, MCP sunucusu, Model Context Protocol, AI agent, yapay zekâ güvenlik açıkları, HAR, IndexedDB, React state, Next.js __NEXT_DATA__">
+<meta name="author" content="Ömer Nuri TEKTAŞ (ByBrawe)">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="theme-color" content="#07101d">
+<link rel="canonical" href="https://bybrawe.github.io/BBTR-Web-Inspector/">
+<link rel="alternate" hreflang="tr" href="https://bybrawe.github.io/BBTR-Web-Inspector/">
+<link rel="alternate" hreflang="en" href="https://bybrawe.github.io/BBTR-Web-Inspector/en/">
+<link rel="alternate" hreflang="x-default" href="https://bybrawe.github.io/BBTR-Web-Inspector/">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BBTR Web Inspector">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:title" content="BBTR Web Inspector — Yakala. İncele. Sıkılaştır.">
+<meta property="og:description" content="Yerel web oturumu kaydı, 29 kurallı pasif güvenlik denetimi ve yapay zekâ ajanları için MCP sunucusu. Chrome MV3 · Açık kaynak · Sıfır telemetri.">
+<meta property="og:url" content="https://bybrawe.github.io/BBTR-Web-Inspector/">
+<meta property="og:image" content="https://bybrawe.github.io/BBTR-Web-Inspector/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="BBTR Web Inspector — Capture the session. Close the security gaps.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="BBTR Web Inspector — Yakala. İncele. Sıkılaştır.">
+<meta name="twitter:description" content="Chrome MV3 oturum kaydedici + pasif güvenlik denetimi + MCP sunucusu. Kendi sitenizde test için.">
+<meta name="twitter:image" content="https://bybrawe.github.io/BBTR-Web-Inspector/assets/og.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://bybrawe.github.io/BBTR-Web-Inspector/#software",
+      "name": "BBTR Web Inspector",
+      "softwareVersion": "8.2.0",
+      "applicationCategory": "DeveloperApplication",
+      "applicationSubCategory": "Web Inspector & Security Testing",
+      "operatingSystem": "Chrome, Chromium, Edge (Manifest V3)",
+      "description": "Yerel web oturumu kaydedici, pasif güvenlik denetimi ve MCP sunucusu. Ağ, DOM, depolama, form ve framework state verilerini yakalar; yapay zekâ ajanları yakalanan arşivleri inceleyip güvenlik bulgularını raporlayabilir.",
+      "url": "https://bybrawe.github.io/BBTR-Web-Inspector/",
+      "downloadUrl": "https://github.com/ByBrawe/BBTR-Web-Inspector/releases/tag/v8.2.0",
+      "releaseNotes": "https://github.com/ByBrawe/BBTR-Web-Inspector/blob/main/CHANGELOG.md",
+      "license": "https://opensource.org/license/mit",
+      "isAccessibleForFree": true,
+      "inLanguage": ["tr", "en"],
+      "author": {"@type": "Person", "name": "Ömer Nuri TEKTAŞ", "alternateName": "ByBrawe", "url": "https://github.com/ByBrawe"},
+      "offers": {"@type": "Offer", "price": "0", "priceCurrency": "TRY"},
+      "featureList": [
+        "Yerel HTTP(S) oturum kaydı ve ZIP arşivi",
+        "HAR 1.2 dışa aktarımı",
+        "4 yakalama modu: hafif, dengeli, derin, klon",
+        "React, Vue 2/3, Angular ve Next.js __NEXT_DATA__ yakalama",
+        "IndexedDB, Cache Storage, OPFS, Service Worker kaydı",
+        "29 kurallı pasif güvenlik denetimi",
+        "9 araçlı MCP sunucusu (stdio)",
+        "Çevrimdışı HTML ve Markdown güvenlik raporu"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://bybrawe.github.io/BBTR-Web-Inspector/#website",
+      "url": "https://bybrawe.github.io/BBTR-Web-Inspector/",
+      "name": "BBTR Web Inspector",
+      "inLanguage": "tr",
+      "about": {"@id": "https://bybrawe.github.io/BBTR-Web-Inspector/#software"}
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://bybrawe.github.io/BBTR-Web-Inspector/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "BBTR Web Inspector ücretsiz mi?",
+          "acceptedAnswer": {"@type": "Answer", "text": "Evet. MIT lisanslı açık kaynak bir projedir. Eklenti, MCP sunucusu ve denetim CLI aracı ücretsizdir; reklam, ücretli katman veya telemetri yoktur."}
+        },
+        {
+          "@type": "Question",
+          "name": "MCP nedir, BBTR Web Inspector nasıl MCP sunucusu olarak kullanılır?",
+          "acceptedAnswer": {"@type": "Answer", "text": "Model Context Protocol (MCP), yapay zekâ ajanlarının yerel araçlara güvenli bir protokolle erişmesini sağlar. Depodaki mcp/server.mjs dosyası stdio üzerinden çalışan bağımlılıksız bir MCP sunucusudur. Claude Desktop, Cursor, VS Code veya başka bir MCP istemcisine `node <yol>/mcp/server.mjs` komutuyla eklenir; ajan arşivi açabilir, ağ/depolama/form/framework verilerini sorgulayabilir ve pasif güvenlik denetimi çalıştırabilir."}
+        },
+        {
+          "@type": "Question",
+          "name": "Eklenti verileri nereye gönderiyor?",
+          "acceptedAnswer": {"@type": "Answer", "text": "Hiçbir yere. Kayıtlar tarayıcı içi IndexedDB'de tutulur, dışa aktarım ZIP dosyası olarak yerel diske indirilir. MCP sunucusu ve denetim CLI'si yalnızca yerel dosyaları okur, hiçbir ağ isteği göndermez ve kurulum gerektirmez."}
+        },
+        {
+          "@type": "Question",
+          "name": "Hangi sitelerde kullanabilirim?",
+          "acceptedAnswer": {"@type": "Answer", "text": "Yalnızca sahibi olduğunuz veya açıkça test etmeye yetkili olduğunuz sitelerde. Araç pasif inceleme içindir; istek tekrarlamaz, oturum çalmaz veya üçüncü taraf hesaplarından çerez/token aktarmaz."}
+        },
+        {
+          "@type": "Question",
+          "name": "Güvenlik denetimi sömürülebilirliği kanıtlar mı?",
+          "acceptedAnswer": {"@type": "Answer", "text": "Hayır. Denetim, yakalanan istemci tarafı kanıtlar üzerinde sezgisel ve pasif kontroller yapar. Bulgular elle doğrulanmalıdır; ana doküman yanıt başlıkları genellikle yakalanmadığı için eksik başlık bulguları curl veya DevTools ile teyit edilmelidir."}
+        },
+        {
+          "@type": "Question",
+          "name": "Chrome Web Store'da mı, yoksa ZIP olarak mı kurulur?",
+          "acceptedAnswer": {"@type": "Answer", "text": "Sürümler GitHub Releases üzerinden ZIP olarak yayınlanır. ZIP'i bir klasöre çıkarıp Chrome'da chrome://extensions sayfasında Geliştirici modunu açın ve `BBTR-Web-Inspector-8.2.0` klasörünü 'Paketlenmemiş öğe yükle' ile ekleyin."}
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">İçeriğe geç</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="./" aria-label="BBTR Web Inspector ana sayfa">
+      <img class="brand-mark" src="assets/favicon.svg" alt="" width="34" height="34">
+      <span><small>ByBrawe</small>BBTR Web Inspector</span>
+    </a>
+    <nav class="site-nav" aria-label="Ana gezinme">
+      <a class="nav-section" href="#ozellikler">Özellikler</a>
+      <a class="nav-section" href="#guvenlik-testi">Güvenlik testi</a>
+      <a class="nav-section" href="#mcp">MCP</a>
+      <a class="nav-section" href="#modlar">Modlar</a>
+      <a class="nav-section" href="#kurulum">Kurulum</a>
+      <a class="nav-github" href="https://github.com/ByBrawe/BBTR-Web-Inspector" rel="noopener">GitHub</a>
+      <a href="en/" hreflang="en" lang="en" aria-label="Switch to English">EN</a>
+      <a class="nav-cta" href="download/BBTR-Web-Inspector-8.2.0.zip" download>ZIP indir</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow"><span class="dot" aria-hidden="true"></span> Chrome MV3 · v8.2.0 · MCP destekli</p>
+        <h1 id="hero-title">Web oturumunu <span class="underline">yakala</span>.<br><span class="accent">Güvenlik açığını</span> kapat.</h1>
+        <p class="lead">BBTR Web Inspector; tarayıcıda ağ trafiğini, DOM'u, depolamayı, formları ve framework state'ini <strong>yerel olarak</strong> kaydeder. MCP sunucusu sayesinde yapay zekâ ajanları bu arşivi açıp <strong>pasif güvenlik denetimi</strong> yapabilir, kanıtları inceleyip düzeltme önerileri üretebilir.</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="download/BBTR-Web-Inspector-8.2.0.zip" download>ZIP indir · v8.2.0</a>
+          <a class="btn btn-ghost" href="https://github.com/ByBrawe/BBTR-Web-Inspector" rel="noopener">GitHub'da incele</a>
+        </div>
+        <ul class="stats" aria-label="Öne çıkan sayılar">
+          <li><strong>4</strong><span>yakalama modu</span></li>
+          <li><strong>29</strong><span>pasif denetim kuralı</span></li>
+          <li><strong>9</strong><span>MCP aracı</span></li>
+          <li><strong>0</strong><span>telemetri</span></li>
+        </ul>
+        <p class="hero-note">Yalnızca kendi sitenizde veya açıkça yetkili olduğunuz test ortamlarında kullanın.</p>
+      </div>
+
+      <div class="console" aria-hidden="true">
+        <div class="console-bar">
+          <span class="lights"><i></i><i></i><i></i></span>
+          <span>bbtr://session/local-demo</span>
+          <b>klon</b>
+        </div>
+        <ul class="console-rows">
+          <li><span class="tag ok">NET</span><span class="what">POST /api/checkout · 200</span><span class="meta">412 ms</span></li>
+          <li><span class="tag">STORE</span><span class="what">localStorage → 12 anahtar</span><span class="meta">auth_token*</span></li>
+          <li><span class="tag">IDB</span><span class="what">app-db / users · 48 satır</span><span class="meta">3 store</span></li>
+          <li><span class="tag">FW</span><span class="what">React · AccountApp</span><span class="meta">state · effect</span></li>
+          <li><span class="tag warn">NEXT</span><span class="what">__NEXT_DATA__ · pageProps</span><span class="meta">12 KB</span></li>
+          <li><span class="tag bad">AUDIT</span><span class="what">sk-… anahtar HTML'de</span><span class="meta">yüksek</span></li>
+        </ul>
+        <div class="console-foot">
+          <span class="chip hot">client-side LLM key</span>
+          <span class="chip warm">mixed content</span>
+          <span class="chip warm">weak CSP</span>
+          <span class="chip cool">session.json</span>
+          <span class="chip cool">network.har</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="ozellikler" aria-labelledby="ozellikler-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">01 — Ne yapar?</span>
+        <h2 id="ozellikler-title">Tek tıkla derin oturum kaydı, tek komutla yapay zekâ analizi</h2>
+        <p>Klasik "Save as HAR" dosyasının ötesinde: sayfanın o anki durumunu, uygulama durumunu ve kullanıcı akışını tek bir taşınabilir ZIP arşivinde toplar.</p>
+      </div>
+      <div class="card-grid">
+        <article class="card">
+          <span class="num">01 / network</span>
+          <h3>Ağ trafiği ve HAR 1.2</h3>
+          <p>İstek meta verileri, süreler, hatalar ve yakalanabilen fetch/XHR gövdeleri; WebSocket/SSE olayları. Dışa aktarımda standart <code>network.har</code> dosyası.</p>
+        </article>
+        <article class="card">
+          <span class="num">02 / state</span>
+          <h3>Depolama ve tarayıcı API'leri</h3>
+          <p>localStorage, sessionStorage, çerez bayrakları, IndexedDB şemaları ve satırları, Cache Storage, OPFS, Service Worker kayıtları, Web Locks ve Storage API tahminleri.</p>
+        </article>
+        <article class="card">
+          <span class="num">03 / framework</span>
+          <h3>React, Vue, Angular ve Next.js</h3>
+          <p>Bileşen ağacı, prop'lar, state ve hook değerleri; <code>hookKinds</code> ile state/ref/effect/callback/memo ayrımı. Next.js Pages Router için <code>#__NEXT_DATA__</code> çıkarımı.</p>
+        </article>
+        <article class="card">
+          <span class="num">04 / inspector</span>
+          <h3>DOM, form ve kullanıcı akışı</h3>
+          <p>HTML snapshot'ı, DOM iskeleti, değişim özetleri, form alanları ve gönderimleri, tıklama/gezinme olayları, performans metrikleri, konsol ve hata kayıtları, ekran görüntüleri.</p>
+        </article>
+        <article class="card">
+          <span class="num">05 / audit</span>
+          <h3>Pasif güvenlik denetimi</h3>
+          <p>Arşiv üzerinde 29 kural: istemciye sızan gizli anahtarlar, tarayıcıdan kullanılan LLM API anahtarları, karma içerik, eksik SRI/CSP, güvensiz çerezler, CORS hataları ve daha fazlası.</p>
+        </article>
+        <article class="card">
+          <span class="num">06 / mcp</span>
+          <h3>Ajanlar için MCP sunucusu</h3>
+          <p>Bağımlılıksız stdio MCP sunucusu 9 araç, 3 kaynak ve hazır istemler sunar. Claude Desktop, Cursor, VS Code veya kendi ajanınız arşivi doğrudan inceleyebilir.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="guvenlik-testi" aria-labelledby="guvenlik-title">
+    <div class="wrap split">
+      <div>
+        <span class="kicker">02 — Güvenlik testi</span>
+        <h2 id="guvenlik-title">Yapay zekâ, açığı kapatmak için önce kanıtı görsün</h2>
+        <p class="lead">BBTR yalnızca kayıt tutmaz; arşivi AI ajanının okuyabileceği kanıta dönüştürür. <code>bbtr_security_audit</code> aracı bulguları önem sırasına göre listeler, tüm gizli değerleri maskeler ve İngilizce/Türkçe rapor üretir. Ajan ardından ilgili olayları sorgulayıp düzeltme adımlarını ve regresyon testlerini önerebilir.</p>
+        <ul class="check-list">
+          <li><span><strong>Gizli değer taraması:</strong> HTML, istek/yanıt gövdesi, başlıklar, URL parametreleri, localStorage/sessionStorage, IndexedDB ve framework state içinde AWS, Google, GitHub, Slack, Stripe, OpenAI/Anthropic ve JWT desenleri.</span></li>
+          <li><span><strong>LLM API anahtarları:</strong> OpenAI, Anthropic, Gemini, Groq, OpenRouter, Mistral ve benzeri sağlayıcılara tarayıcıdan doğrudan yapılan istekler ve istemciye görünen kimlik bilgileri.</span></li>
+          <li><span><strong>Taşıma güvenliği:</strong> aktif/pasif karma içerik, HTTP form hedefleri, HTTP sayfada şifre alanı, güvensiz WebSocket/HTTP istekleri.</span></li>
+          <li><span><strong>Başlıklar ve politika:</strong> eksik SRI, zayıf veya eksik meta CSP, yaygın güvenlik başlıklarının eksikliği, CORS <code>*</code> + credentials birleşimi, sunucu banner'ları.</span></li>
+          <li><span><strong>Çerezler:</strong> Secure, HttpOnly ve SameSite eksiklikleri; <code>SameSite=None</code> kullanımı.</span></li>
+          <li><span><strong>Bilgi sızıntısı:</strong> herkese açık source map'ler, <code>sourceMappingURL</code> referansları, <code>target="_blank"</code> bağlantılarında <code>noopener</code> eksikliği.</span></li>
+        </ul>
+      </div>
+      <div>
+        <div class="card">
+          <h3>Örnek çıktı</h3>
+          <pre><code>$ node mcp/audit.mjs oturum.zip --lang tr --format md
+
+# BBTR Web Inspector · Pasif Güvenlik Raporu
+| Önem   | Bulgular |
+|--------|---------:|
+| yüksek |        4 |
+| orta   |        7 |
+
+### [yüksek] LLM sağlayıcı API anahtarı tarayıcıdan kullanılıyor
+- endpoint=https://api.openai.com/v1/chat/completions
+- provider credential sent in request header (value hidden)
+
+**Öneri:** LLM çağrılarını backend proxy'ye taşıyın…
+</code></pre>
+          <p class="hero-note">Tüm kanıtlar maskelenir: <code>sk-proj-…Kk</code>. Ham çerez veya token değerleri rapora yazılmaz.</p>
+          <div class="btn-row">
+            <a class="btn btn-ghost btn-small" href="ornek-rapor.html">Örnek raporu aç (sentetik veri) →</a>
+          </div>
+        </div>
+        <p class="notice"><strong>Sınır:</strong> Denetim pasiftir; istek göndermez, sömürü denemez, sömürülebilirliği kanıtlamaz. Yalnızca sahip olduğunuz veya yetkili olduğunuz sitelerde kullanın ve bulguları elle doğrulayın.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="mcp" aria-labelledby="mcp-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">03 — MCP sunucusu</span>
+        <h2 id="mcp-title">Yapay zekâ ajanınız arşivi kendi başına incelesin</h2>
+        <p><code>mcp/server.mjs</code> yeni satırla ayrılmış JSON-RPC 2.0 (stdio) konuşur; Node.js dışında hiçbir bağımlılığı yoktur. Ajan önce arşivi açar, denetimi çalıştırır, ardından kanıtları ilgili araçlarla doğrular.</p>
+      </div>
+      <div class="split">
+        <div>
+          <h3>9 araç · 3 kaynak · 2 hazır istem</h3>
+          <ul class="tool-grid">
+            <li><code>bbtr_open_archive</code>Oturum meta verisi, seçenekler, kategoriler</li>
+            <li><code>bbtr_security_audit</code>29 kurallı pasif denetim (TR/EN)</li>
+            <li><code>bbtr_network</code>İstekler, takaslar, hatalar, alan adları</li>
+            <li><code>bbtr_storage</code>Çerezler, depolama, IDB, cache, OPFS</li>
+            <li><code>bbtr_forms</code>Form alanları ve gönderimleri</li>
+            <li><code>bbtr_framework</code>React/Vue/Angular/Next snapshot'ları</li>
+            <li><code>bbtr_query_events</code>Kategori/tür/zaman filtresiyle olaylar</li>
+            <li><code>bbtr_search</code>Tüm olaylarda tam metin arama</li>
+            <li><code>bbtr_export_report</code>Çevrimdışı HTML + Markdown rapor</li>
+          </ul>
+          <p class="hero-note">Kaynaklar: <code>bbtr://guide</code>, <code>bbtr://archive-format</code>, <code>bbtr://audit-rules</code>. İstemler: <code>security-review</code> ve <code>session-debug</code>.</p>
+        </div>
+        <div>
+          <div class="code-label"><span>claude_desktop_config.json / mcp.json</span><a href="https://github.com/ByBrawe/BBTR-Web-Inspector/blob/main/docs/MCP.tr.md" rel="noopener">Türkçe MCP kılavuzu →</a></div>
+          <pre><code>{
+  "mcpServers": {
+    "bbtr-web-inspector": {
+      "command": "node",
+      "args": ["C:/tools/BBTR-Web-Inspector/mcp/server.mjs"],
+      "env": {
+        "BBTR_ARCHIVE_DIR": "C:/tools/bbtr-arsivleri"
+      }
+    }
+  }
+}</code></pre>
+          <div class="code-label"><span>CLI — MCP istemcisi olmadan</span></div>
+          <pre><code>node mcp/audit.mjs oturum.zip --lang tr --format html --out rapor.html
+node mcp/audit.mjs oturum-klasoru --format json --min-severity medium --fail-on high</code></pre>
+          <p class="hero-note">Arşiv yolu mutlak verilebilir veya <code>BBTR_ARCHIVE_DIR</code> altından göreli çözülür. Sunucu yalnızca yerel dosya okur; ağ isteği yapmaz.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="modlar" aria-labelledby="modlar-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">04 — Yakalama modları</span>
+        <h2 id="modlar-title">İhtiyacınıza göre boyut ve derinlik dengesi</h2>
+        <p>Modlar yalnızca satır, boyut ve zaman bütçelerini değiştirir; özellik onay kutuları bağımsız kalır. Varsayılan mod en yüksek limitlere sahip <strong>Klon</strong>'dur.</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <caption>Yakalama profilleri (v8.2.0). Hassas seçenekler açıkça onaylanmadan kaydedilmez.</caption>
+          <thead>
+            <tr><th scope="col">Mod</th><th scope="col">Kullanım</th><th scope="col">IndexedDB</th><th scope="col">DOM HTML / düğüm</th><th scope="col">Çerçeve derinliği</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Hafif</th><td>Hızlı, düşük kaynak tüketimi</td><td>15 DB · 60 debug satırı</td><td>150 KB / 800</td><td>60 bileşen · 12 hook · Next verisi 30 KB</td></tr>
+            <tr><th scope="row">Dengeli</th><td>Günlük geliştirme ve hata ayıklama</td><td>40 DB · 120 debug satırı</td><td>300 KB / 1200</td><td>120 bileşen · 25 hook · Next verisi 60 KB</td></tr>
+            <tr><th scope="row">Derin</th><td>Karmaşık SPA ve veri yoğun sayfalar</td><td>50 DB · 160 debug satırı</td><td>400 KB / 1600</td><td>180 bileşen · 40 hook · Next verisi 100 KB</td></tr>
+            <tr><th scope="row">Klon <span class="tag-default">VARSAYILAN</span></th><td>En eksiksiz arşiv</td><td>60 DB · 200 debug satırı</td><td>500 KB / 2000</td><td>240 bileşen · 50 hook · Next verisi 160 KB</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="hero-note">Hassas veri uyarısı: Klon modu çerez, token, form değeri, ham HTTP gövdesi ve framework state içerebilir. Arşivleri paylaşmadan önce inceleyin; MCP araçları varsayılan olarak değerleri maskeler.</p>
+    </div>
+  </section>
+
+  <section class="section" id="kurulum" aria-labelledby="kurulum-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">05 — Kurulum</span>
+        <h2 id="kurulum-title">Üç adımda Chrome'a yükleyin</h2>
+        <p>Chrome Web Store gerekmez. Sürüm ZIP'i yalnızca eklenti dosyalarını içerir; MCP sunucusu ve CLI için depoyu klonlamanız veya sürüm ZIP'ini kullanmanız yeterlidir.</p>
+      </div>
+      <ol class="steps">
+        <li>
+          <h3>ZIP'i indirip çıkarın</h3>
+          <p><a href="download/BBTR-Web-Inspector-8.2.0.zip" download>BBTR-Web-Inspector-8.2.0.zip</a> dosyasını indirin ve bir klasöre çıkarın. İçinde <code>BBTR-Web-Inspector-8.2.0/</code> klasörü bulunur.</p>
+        </li>
+        <li>
+          <h3>Geliştirici modunu açın</h3>
+          <p>Chrome'da <code>chrome://extensions</code> adresine gidin, sağ üstten <strong>Geliştirici modu</strong> anahtarını açın.</p>
+        </li>
+        <li>
+          <h3>Paketlenmemiş öğe yükleyin</h3>
+          <p><strong>Paketlenmemiş öğe yükle</strong> düğmesine basıp çıkardığınız <code>BBTR-Web-Inspector-8.2.0</code> klasörünü seçin. Simgeyi araç çubuğuna sabitleyin.</p>
+        </li>
+      </ol>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="download/BBTR-Web-Inspector-8.2.0.zip" download>Eklenti ZIP'ini indir</a>
+        <a class="btn btn-ghost" href="https://github.com/ByBrawe/BBTR-Web-Inspector/releases/tag/v8.2.0" rel="noopener">GitHub Release ve SHA-256</a>
+        <a class="btn btn-ghost" href="https://github.com/ByBrawe/BBTR-Web-Inspector/blob/main/README.md" rel="noopener">README (Türkçe)</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="sss" aria-labelledby="sss-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">06 — SSS</span>
+        <h2 id="sss-title">Sık sorulan sorular</h2>
+      </div>
+      <div class="faq">
+        <details open>
+          <summary>BBTR Web Inspector ücretsiz mi?</summary>
+          <div class="faq-body"><p>Evet. MIT lisanslı açık kaynak bir projedir. Eklenti, MCP sunucusu ve denetim CLI aracı ücretsizdir; reklam, ücretli katman veya telemetri yoktur.</p></div>
+        </details>
+        <details>
+          <summary>MCP nedir, BBTR Web Inspector nasıl MCP sunucusu olarak kullanılır?</summary>
+          <div class="faq-body"><p>Model Context Protocol (MCP), yapay zekâ ajanlarının yerel araçlara güvenli bir protokolle erişmesini sağlar. Depodaki <code>mcp/server.mjs</code> stdio üzerinden çalışan bağımlılıksız bir MCP sunucusudur. Claude Desktop, Cursor, VS Code veya başka bir MCP istemcisine <code>node &lt;yol&gt;/mcp/server.mjs</code> komutuyla eklenir; ajan arşivi açabilir, ağ/depolama/form/framework verilerini sorgulayabilir ve pasif güvenlik denetimi çalıştırabilir.</p></div>
+        </details>
+        <details>
+          <summary>Eklenti verileri nereye gönderiyor?</summary>
+          <div class="faq-body"><p>Hiçbir yere. Kayıtlar tarayıcı içi IndexedDB'de tutulur, dışa aktarım ZIP dosyası olarak yerel diske indirilir. MCP sunucusu ve denetim CLI'si yalnızca yerel dosyaları okur, hiçbir ağ isteği göndermez ve kurulum gerektirmez.</p></div>
+        </details>
+        <details>
+          <summary>Hangi sitelerde kullanabilirim?</summary>
+          <div class="faq-body"><p>Yalnızca sahibi olduğunuz veya açıkça test etmeye yetkili olduğunuz sitelerde. Araç pasif inceleme içindir; istek tekrarlamaz, oturum çalmaz veya üçüncü taraf hesaplarından çerez/token aktarmaz.</p></div>
+        </details>
+        <details>
+          <summary>Güvenlik denetimi sömürülebilirliği kanıtlar mı?</summary>
+          <div class="faq-body"><p>Hayır. Denetim, yakalanan istemci tarafı kanıtlar üzerinde sezgisel ve pasif kontroller yapar. Bulgular elle doğrulanmalıdır; ana doküman yanıt başlıkları genellikle yakalanmadığı için eksik başlık bulguları <code>curl</code> veya DevTools ile teyit edilmelidir.</p></div>
+        </details>
+        <details>
+          <summary>Chrome Web Store'da mı, yoksa ZIP olarak mı kurulur?</summary>
+          <div class="faq-body"><p>Sürümler GitHub Releases üzerinden ZIP olarak yayınlanır. ZIP'i bir klasöre çıkarıp Chrome'da <code>chrome://extensions</code> sayfasında Geliştirici modunu açın ve <code>BBTR-Web-Inspector-8.2.0</code> klasörünü "Paketlenmemiş öğe yükle" ile ekleyin.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="./">
+          <img class="brand-mark" src="assets/favicon.svg" alt="" width="34" height="34">
+          <span><small>ByBrawe</small>BBTR Web Inspector</span>
+        </a>
+        <p>Yerel web oturumu kaydı, pasif güvenlik denetimi ve MCP sunucusu. MIT lisansı. Kendi sitenizde veya yetkili olduğunuz test ortamlarında kullanın.</p>
+      </div>
+      <ul class="footer-links">
+        <li><a href="https://github.com/ByBrawe/BBTR-Web-Inspector" rel="noopener">GitHub</a></li>
+        <li><a href="https://github.com/ByBrawe/BBTR-Web-Inspector/releases" rel="noopener">Sürümler</a></li>
+        <li><a href="https://github.com/ByBrawe/BBTR-Web-Inspector/blob/main/README.md" rel="noopener">README</a></li>
+        <li><a href="https://github.com/ByBrawe/BBTR-Web-Inspector/blob/main/docs/MCP.tr.md" rel="noopener">MCP kılavuzu</a></li>
+        <li><a href="https://github.com/ByBrawe/BBTR-Web-Inspector/blob/main/PRIVACY.md" rel="noopener">Gizlilik</a></li>
+        <li><a href="https://github.com/ByBrawe/BBTR-Web-Inspector/blob/main/SECURITY.md" rel="noopener">Güvenlik</a></li>
+        <li><a href="https://github.com/ByBrawe/BBTR-Web-Inspector/blob/main/LICENSE" rel="noopener">MIT Lisansı</a></li>
+        <li><a href="llms.txt">llms.txt</a></li>
+        <li><a href="en/" hreflang="en" lang="en">English</a></li>
+      </ul>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Ömer Nuri TEKTAŞ (ByBrawe) · BBTR Web Inspector v8.2.0</span>
+      <span>Pasif analiz aracıdır; yalnızca yetkili testlerde kullanın.</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

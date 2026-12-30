@@ -1,0 +1,96 @@
+# BBTR Web Inspector — Full Context for LLMs and AI Agents
+
+> BBTR Web Inspector v8.2.0 is a Chrome Manifest V3 extension that records a web session locally, plus a zero-dependency Node.js MCP server and passive security audit CLI that let AI agents inspect those archives and report security weaknesses. MIT license. Author: ByBrawe (Ömer Nuri TEKTAŞ).
+
+Canonical pages:
+- Turkish: https://bybrawe.github.io/BBTR-Web-Inspector/
+- English: https://bybrawe.github.io/BBTR-Web-Inspector/en/
+- Repository: https://github.com/ByBrawe/BBTR-Web-Inspector
+- Release: https://github.com/ByBrawe/BBTR-Web-Inspector/releases/tag/v8.2.0
+- Extension ZIP: https://bybrawe.github.io/BBTR-Web-Inspector/download/BBTR-Web-Inspector-8.2.0.zip
+
+## What it is
+
+BBTR Web Inspector captures how a web page behaves in the browser and exports a portable ZIP archive. It is intended for developers and security testers who want to debug complex applications and use AI agents to close security weaknesses with tests. It is strictly for sites you own or are explicitly authorized to assess.
+
+## Extension capabilities
+
+- Network: request metadata and timing, failures, fetch/XHR exchanges with headers and capturable bodies, WebSocket/SSE events, HAR 1.2 export (`network.har`).
+- DOM and UI: HTML snapshot, DOM skeleton, mutation summaries, user interactions, screenshots, form snapshots/submits, console/errors, performance metrics.
+- Storage: localStorage, sessionStorage, cookie flags and optional values (via chrome.cookies), IndexedDB schema and rows, Cache Storage, OPFS, Service Workers, Web Locks, Storage API estimates.
+- Frameworks: React, Vue 2, Vue 3, Angular component trees with props/state/hooks and `hookKinds` (state, ref, effect, callback, memo); Next.js Pages Router `#__NEXT_DATA__`. Next.js App Router server component state is not available in the browser.
+- 4 capture modes change only row/size/time budgets: hafif (light), dengeli (balanced, v8.1.1 profile), derin (deep), klon (clone, default, highest limits). 21 feature toggles and 8 sensitive options remain independent; sensitive capture requires explicit confirmation.
+- Offline archive contents: session.json, summary.json, events.json, report.html, ANALIZ.md, network.har, categories/<category>.json, screenshots/<id>.png.
+- Privacy: no network backend, no analytics, no telemetry. Recordings live in browser IndexedDB until exported/deleted.
+
+## Install the extension
+
+1. Download https://bybrawe.github.io/BBTR-Web-Inspector/download/BBTR-Web-Inspector-8.2.0.zip (or the asset on GitHub Releases) and verify SHA256SUMS.txt.
+2. Extract it to get the `BBTR-Web-Inspector-8.2.0/` folder containing manifest.json and extension scripts only.
+3. Open chrome://extensions, enable Developer mode, click "Load unpacked" and choose that folder.
+
+## MCP server
+
+Repository file: `mcp/server.mjs`. Requires Node.js 22+. Zero npm dependencies. Speaks newline-delimited JSON-RPC 2.0 over stdio. MCP protocol versions supported: 2025-06-18 (default), 2025-03-26, 2024-11-05. Archive paths may be absolute or relative to env `BBTR_ARCHIVE_DIR` (default: server working directory).
+
+Example client configuration:
+```json
+{
+  "mcpServers": {
+    "bbtr-web-inspector": {
+      "command": "node",
+      "args": ["C:/tools/BBTR-Web-Inspector/mcp/server.mjs"],
+      "env": { "BBTR_ARCHIVE_DIR": "C:/tools/bbtr-archives" }
+    }
+  }
+}
+```
+
+Tools (all read-only except bbtr_export_report, which writes report files; none use the network):
+- `bbtr_open_archive({archive})` — session metadata, origin(s), time range, capture mode, options, sensitive-data flags, frameworks, categories and files. Start here.
+- `bbtr_query_events({archive, category?, kind?, tabId?, from?, to?, text?, limit?, offset?, maxChars?})` — paginated event listing. Raw event data for local analysis.
+- `bbtr_search({archive, query, categories?, limit?, maxChars?})` — full-text search across events; returns compact matches. Raw event data for local analysis.
+- `bbtr_network({archive, mode: requests|exchanges|errors|slowest|domains|realtime, limit?, offset?, includeBodies?, maxBodyChars?})` — sensitive header values and URL secret params are redacted; bodies require includeBodies=true.
+- `bbtr_storage({archive, section: all|cookies|local|session|indexeddb|cache|opfs|service-workers|web-locks|inventory, includeValues?, limit?, maxValueChars?})` — cookie and storage values are redacted unless includeValues=true is explicitly passed.
+- `bbtr_forms({archive, includeValues?, limit?, maxValueChars?})` — form fields/submits; values redacted by default.
+- `bbtr_framework({archive, framework?, includeData?, limit?, maxChars?})` — latest snapshots per framework.
+- `bbtr_security_audit({archive, lang: en|tr, minSeverity: critical|high|medium|low|info, format: json|md})` — passive audit with masked evidence.
+- `bbtr_export_report({archive, outPath, format: both|html|md, lang, minSeverity})` — writes self-contained escaped HTML and/or Markdown reports outside extracted archive folders.
+
+Resources: `bbtr://guide`, `bbtr://archive-format`, `bbtr://audit-rules`.
+Prompts: `security-review` (archive, lang) and `session-debug` (archive, lang).
+
+## Audit CLI
+
+```
+node mcp/audit.mjs <archive.zip | extracted-folder> [--format md|html|json] [--lang en|tr] [--min-severity <level>] [--out <file>] [--fail-on <level>]
+```
+Exit code 0 = success, 1 = error, 2 = findings at or above --fail-on severity. The CLI reads ZIP (store and deflate, including ZIP64) or an extracted folder without writing anything to disk unless --out is used. Never extracts archive contents.
+
+## Passive audit rules (29)
+
+Secrets and AI: secret-in-html, secret-in-request-header, secret-in-request-body, secret-in-response-body, secret-in-url, secret-in-storage-value, secret-in-storage-key, secret-in-framework-state, client-side-llm-api-key, client-side-llm-api.
+Headers and browser policy: cors-wildcard-credentials, weak-csp, missing-csp, missing-security-headers, missing-sri, unsafe-blank, server-banner.
+Transport: mixed-content, mixed-content-request, mixed-passive-content, insecure-form-action, password-form-over-http, insecure-origin.
+Cookies: cookie-no-secure, cookie-no-httponly, cookie-no-samesite, cookie-samesite-none.
+Information disclosure: source-map-exposed, source-map-reference.
+
+Detected secret patterns include private key blocks, AWS access key IDs and secret assignments, Google API keys, GitHub tokens, Slack tokens, Stripe keys, OpenAI/Anthropic-style keys, JWTs and generic secret assignments; lookalike placeholders are filtered. Evidence shows masked previews only (for example `sk-…Kk`), never raw secret or cookie values.
+
+## Limitations
+
+- Passive review only: no requests are sent, no findings are exploited or proven exploitable. Verify each finding manually.
+- Evidence is limited to what the extension captured; truncation, disabled options and pages not visited can hide issues.
+- Main-document HTTP response headers are generally not captured; verify missing-header findings with curl or DevTools.
+- HTML checks are regex-based on the captured HTML snapshot, not a full browser DOM/CSSOM evaluation.
+- Secret detection is heuristic and may miss obfuscated values or rarely flag non-secret lookalikes.
+- Use only on your own sites or sites you are explicitly authorized to test. Never use it as an attack tool against third parties or to harvest, replay or transfer third-party session cookies/tokens.
+
+## Repository tools
+
+- `mcp/server.mjs` — MCP stdio server (9 tools, 3 resources, 2 prompts).
+- `mcp/audit.mjs` — passive audit CLI (md/html/json, TR/EN, --fail-on).
+- `scripts/pack-extension.mjs` — builds the release ZIP containing only the 17 extension files plus SHA256SUMS.txt.
+- `tests/` — Node test suites for the extension, MCP server, audit and packaging.
+- `integrations/` — optional offline/development integrations (analyze.mjs, diagnostics.mjs, backend.mjs, backend.php, merge-parts.py, pack-assets.py).
+- Docs: README.md (TR), README.en.md (EN), docs/MCP.md, docs/MCP.tr.md, CHANGELOG.md, PRIVACY.md, SECURITY.md, CONTRIBUTING.md.

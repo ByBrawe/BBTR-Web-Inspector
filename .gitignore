@@ -1,0 +1,26 @@
+# Local / untrusted working notes (never publish)
+agent.md
+AGENT.md
+
+# Local build and staging artifacts
+modded-extension/
+dist/
+/ORNEK-RAPOR.html
+/TEST-RESULTS.txt
+
+# Generated site download (built in CI by scripts/pack-extension.mjs)
+site/download/*.zip
+
+# Dependencies and tooling
+node_modules/
+.env
+.env.*
+*.log
+npm-debug.log*
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

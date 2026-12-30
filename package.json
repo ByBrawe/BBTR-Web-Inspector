@@ -1,0 +1,41 @@
+{
+  "name": "bbtr-web-inspector",
+  "version": "8.2.0",
+  "private": true,
+  "description": "BBTR Web Inspector: local Chrome web session recorder, 29-rule passive security audit and dependency-free stdio MCP server for AI agents.",
+  "license": "MIT",
+  "author": "Ömer Nuri TEKTAŞ (ByBrawe)",
+  "homepage": "https://bybrawe.github.io/BBTR-Web-Inspector/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ByBrawe/BBTR-Web-Inspector.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ByBrawe/BBTR-Web-Inspector/issues"
+  },
+  "keywords": [
+    "chrome-extension",
+    "web-inspector",
+    "session-capture",
+    "security-testing",
+    "passive-security-audit",
+    "mcp",
+    "mcp-server",
+    "ai-agents",
+    "har",
+    "manifest-v3"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "bbtr-mcp": "mcp/server.mjs",
+    "bbtr-audit": "mcp/audit.mjs"
+  },
+  "scripts": {
+    "test": "node --test --test-force-exit",
+    "pack": "node scripts/pack-extension.mjs",
+    "audit": "node mcp/audit.mjs",
+    "mcp": "node mcp/server.mjs"
+  }
+}

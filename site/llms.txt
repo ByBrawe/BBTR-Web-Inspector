@@ -1,0 +1,41 @@
+# BBTR Web Inspector
+
+> Local web session recorder (Chrome Manifest V3), passive security audit and stdio MCP server for AI agents. Capture network, DOM, storage, forms, IndexedDB, Cache Storage, OPFS and React/Vue/Angular/Next.js state on your own or authorized sites; analyze archives offline and turn findings into fixes.
+
+Version: 8.2.0 · License: MIT · Author: ByBrawe (Ömer Nuri TEKTAŞ) · Languages: Turkish, English
+
+## Primary pages
+
+- [Turkish home](https://bybrawe.github.io/BBTR-Web-Inspector/): Product overview, features, security audit, MCP setup, capture modes, install steps, FAQ.
+- [English home](https://bybrawe.github.io/BBTR-Web-Inspector/en/): English version of the same landing page.
+- [Download ZIP v8.2.0](https://bybrawe.github.io/BBTR-Web-Inspector/download/BBTR-Web-Inspector-8.2.0.zip): Release archive containing only the extension files (unzip, then Load unpacked in chrome://extensions).
+- [GitHub repository](https://github.com/ByBrawe/BBTR-Web-Inspector): Source code, tests, MCP server, CLI, workflows, changelog.
+- [GitHub Release v8.2.0](https://github.com/ByBrawe/BBTR-Web-Inspector/releases/tag/v8.2.0): Release assets, SHA-256 checksums.
+
+## Documentation
+
+- [README (Turkish)](https://github.com/ByBrawe/BBTR-Web-Inspector/blob/main/README.md)
+- [README (English)](https://github.com/ByBrawe/BBTR-Web-Inspector/blob/main/README.en.md)
+- [MCP guide (English)](https://github.com/ByBrawe/BBTR-Web-Inspector/blob/main/docs/MCP.md)
+- [MCP kılavuzu (Türkçe)](https://github.com/ByBrawe/BBTR-Web-Inspector/blob/main/docs/MCP.tr.md)
+- [Changelog](https://github.com/ByBrawe/BBTR-Web-Inspector/blob/main/CHANGELOG.md)
+- [Privacy](https://github.com/ByBrawe/BBTR-Web-Inspector/blob/main/PRIVACY.md)
+- [Security policy](https://github.com/ByBrawe/BBTR-Web-Inspector/blob/main/SECURITY.md)
+- [Sample report (Turkish, synthetic)](https://bybrawe.github.io/BBTR-Web-Inspector/ornek-rapor.html)
+- [Sample report (English, synthetic)](https://bybrawe.github.io/BBTR-Web-Inspector/en/sample-report.html)
+- [Full LLM context](https://bybrawe.github.io/BBTR-Web-Inspector/llms-full.txt)
+
+## Capabilities
+
+- 4 capture modes (hafif/light, dengeli/balanced, derin/deep, klon/clone default) changing only limits and budgets.
+- Archive format: ZIP with session.json, summary.json, events.json, report.html, ANALIZ.md, network.har (HAR 1.2), categories/*.json, screenshots/*.png.
+- Passive security audit: 29 rules, bilingual EN/TR, masked evidence, standalone HTML/Markdown/JSON reports.
+- MCP server (`node mcp/server.mjs`, zero dependencies, stdio JSON-RPC 2.0): 9 tools (bbtr_open_archive, bbtr_query_events, bbtr_search, bbtr_network, bbtr_storage, bbtr_forms, bbtr_framework, bbtr_security_audit, bbtr_export_report), 3 resources (bbtr://guide, bbtr://archive-format, bbtr://audit-rules), 2 prompts (security-review, session-debug).
+- CLI (`node mcp/audit.mjs <archive> --format md|html|json --lang en|tr --out <file> --fail-on <severity>`).
+
+## Scope and ethics
+
+- Use only on sites you own or are explicitly authorized to test.
+- Passive and offline: the audit sends no requests, replays no sessions and does not prove exploitability.
+- No telemetry; recordings stay local in the browser and archives are processed locally.
+- Not a tool for harvesting, replaying or transferring session cookies or tokens from third-party services.

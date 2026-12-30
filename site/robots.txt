@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /BBTR-Web-Inspector/download/*.zip
+
+Sitemap: https://bybrawe.github.io/BBTR-Web-Inspector/sitemap.xml

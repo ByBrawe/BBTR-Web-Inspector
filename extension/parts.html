@@ -1,0 +1,10 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BBTR • Parçalı aktarım</title><link rel="stylesheet" href="popup.css"></head>
+<body class="page"><main>
+<h1>Parçalı aktarım</h1>
+<p id="sessionInfo" class="hint">Oturum yükleniyor…</p>
+<p class="hint">Her parça kendi raporu olan bağımsız bir ZIP dosyasıdır. Çok büyük oturumlarda tek ZIP yerine parçaları indir. İşlem bitene kadar sekmeyi açık tut.</p>
+<button id="single" class="primary" disabled>Tek ZIP indir</button>
+<div id="directoryBox" hidden><p class="hint">Bu tarayıcı klasör seçimini destekliyor. Parçalar seçtiğin klasörün içine yazılır.</p><button id="save" class="primary" disabled>Klasörü seç ve aktar</button></div>
+<div id="sequentialBox" hidden><p class="hint sensitive">Bu tarayıcı klasör seçimini desteklemiyor. Her dokunuşta bir sonraki parça hazırlanır ve indirilir; böylece tarayıcı birden fazla otomatik indirmeyi engellemez.</p><button id="next" class="primary" disabled>1. parçayı indir</button><button id="index" class="secondary" hidden disabled>index.json indir</button></div>
+<p id="progress" class="hint" role="status" aria-live="polite"></p>
+</main><script src="core.js"></script><script src="db.js"></script><script src="zip.js"></script><script src="viewer.js"></script><script src="export.js"></script><script src="download.js"></script><script src="parts.js"></script></body></html>

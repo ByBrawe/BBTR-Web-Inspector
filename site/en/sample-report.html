@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:">
+<meta name="referrer" content="no-referrer">
+<title>BBTR Web Inspector · Passive Security Report</title>
+<style>
+:root{color-scheme:light dark;--bg:#f4f6fa;--panel:#ffffff;--text:#152033;--muted:#5a6780;--line:#d9e1ec;--accent:#0f5bd7;--critical:#8b1e3f;--high:#c0392b;--medium:#b26a00;--low:#2d6a9f;--info:#5a6780}
+@media(prefers-color-scheme:dark){:root{--bg:#0c1320;--panel:#131d2e;--text:#e8eef8;--muted:#9aa9be;--line:#26344a;--accent:#6ea8ff;--critical:#ff8fb3;--high:#ff8a7a;--medium:#ffc266;--low:#8fc7ff;--info:#a7b4c8}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+main{max-width:1040px;margin:0 auto;padding:32px 20px 64px}
+header.top{border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:24px}
+h1{font-size:26px;line-height:1.2;margin:0 0 6px}
+h2{font-size:19px;margin:30px 0 12px}
+h3{font-size:16px;margin:0}
+h4{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:14px 0 6px}
+p{margin:8px 0}
+.muted{color:var(--muted)}.small{font-size:13px}
+.tagline{color:var(--muted);margin:0}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px 20px;margin:18px 0 0;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.meta div{min-width:0}.meta dt{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.meta dd{margin:2px 0 0;overflow-wrap:anywhere;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:12.5px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.card{background:var(--panel);border:1px solid var(--line);border-left:5px solid var(--info);border-radius:10px;padding:10px 14px;display:flex;flex-direction:column;gap:2px}
+.card strong{font-size:24px;line-height:1.1}
+.card-label{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.sev-critical{border-left-color:var(--critical)}.card.sev-critical strong{color:var(--critical)}
+.sev-high{border-left-color:var(--high)}.card.sev-high strong{color:var(--high)}
+.sev-medium{border-left-color:var(--medium)}.card.sev-medium strong{color:var(--medium)}
+.sev-low{border-left-color:var(--low)}.card.sev-low strong{color:var(--low)}
+.finding{background:var(--panel);border:1px solid var(--line);border-left:5px solid var(--info);border-radius:12px;padding:16px 18px;margin:12px 0}
+.finding.sev-critical{border-left-color:var(--critical)}.finding.sev-high{border-left-color:var(--high)}.finding.sev-medium{border-left-color:var(--medium)}.finding.sev-low{border-left-color:var(--low)}
+.finding header{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px}
+.finding .rule{font-size:11.5px;color:var(--muted);background:transparent;border:1px solid var(--line);border-radius:999px;padding:1px 8px}
+.badge{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:2px 8px;border-radius:999px;border:1px solid currentColor}
+.sev-critical .badge{color:var(--critical)}.sev-high .badge{color:var(--high)}.sev-medium .badge{color:var(--medium)}.sev-low .badge{color:var(--low)}.sev-info .badge{color:var(--info)}
+code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
+.evidence{margin:0;padding:10px 12px;background:color-mix(in srgb,var(--bg) 70%,var(--panel));border:1px solid var(--line);border-radius:8px;list-style:none;display:grid;gap:5px}
+.evidence li{overflow-wrap:anywhere;font-size:12.5px}
+.inv{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.inv h3{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-bottom:4px}
+.compact{margin:0;padding-left:18px;font-size:13px;overflow-wrap:anywhere}
+.ok{background:var(--panel);border:1px solid var(--line);border-left:5px solid #2e9e6b;border-radius:10px;padding:14px 16px}
+.limits{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 16px 12px 34px;font-size:13px}
+footer{margin-top:28px;border-top:1px solid var(--line);padding-top:14px;color:var(--muted);font-size:12.5px}
+@media print{body{background:#fff;color:#000}.finding,.card,.meta,.inv,.limits{break-inside:avoid}}
+</style>
+</head>
+<body>
+<main>
+<header class="top">
+  <h1>BBTR Web Inspector · Passive Security Report</h1>
+  <p class="tagline">Offline, read-only security review of a captured browser session</p>
+  <dl class="meta">
+    <div><dt>Generated</dt><dd>2026-12-30T10:03:58.427Z</dd></div>
+    <div><dt>Archive</dt><dd>C:\Users\PC\AppData\Local\Temp\bbtr-fixture-jql74r\BBTR-Inspector-test.zip</dd></div>
+    <div><dt>Session</dt><dd>s-test-1 · https://shop.example.com</dd></div>
+    <div><dt>Capture mode</dt><dd>klon</dd></div>
+    <div><dt>Recorded period</dt><dd>1970-01-01T00:00:01.000Z → 1970-01-01T00:00:05.000Z</dd></div>
+  </dl>
+</header>
+<section aria-labelledby="summary-h">
+  <h2 id="summary-h">Summary</h2>
+  <div class="cards"><div class="card sev-critical"><span class="card-label">critical</span><strong>0</strong></div><div class="card sev-high"><span class="card-label">high</span><strong>11</strong></div><div class="card sev-medium"><span class="card-label">medium</span><strong>7</strong></div><div class="card sev-low"><span class="card-label">low</span><strong>6</strong></div><div class="card sev-info"><span class="card-label">info</span><strong>2</strong></div></div>
+</section>
+<section aria-labelledby="findings-h">
+  <h2 id="findings-h">Findings</h2>
+  <article class="finding sev-high">
+  <header><span class="badge">high</span><h3>LLM provider API key used from the browser</h3><code class="rule">client-side-llm-api-key</code></header>
+  <p>The page called an AI/LLM provider endpoint directly with a browser-visible credential (Authorization/x-api-key header or key query parameter).</p>
+  <p class="muted small">1 occurrences</p>
+  <h4>Evidence (redacted)</h4>
+  <ul class="evidence"><li><code>host=api.openai.com endpoint=https://api.openai.com/v1/chat/completions — provider credential sent in request header (value hidden)</code></li></ul>
+  <h4>Recommendation</h4>
+  <p>Proxy LLM calls through your backend, keep the provider key server-side, add per-user rate limits and abuse controls, and rotate the exposed key.</p>
+</article>
+<article class="finding sev-high">
+  <header><span class="badge">high</span><h3>CORS allows any origin with credentials</h3><code class="rule">cors-wildcard-credentials</code></header>
+  <p>A response combined Access-Control-Allow-Origin: * with Access-Control-Allow-Credentials: true. Browsers normally reject this combination, but it signals a broken CORS design and may work through misconfigured proxies.</p>
+  <p class="muted small">1 occurrences</p>
+  <h4>Evidence (redacted)</h4>
+  <ul class="evidence"><li><code>exchange POST https://api.openai.com/v1/chat/completions — Access-Control-Allow-Origin=* with Access-Control-Allow-Credentials=true</code></li></ul>
+  <h4>Recommendation</h4>
+  <p>Reflect only explicitly allow-listed origins and never use &#39;*&#39; together with credentials; validate Origin server-side.</p>
+</article>
+<article class="finding sev-high">
+  <header><span class="badge">high</span><h3>Form submits over plain HTTP</h3><code class="rule">insecure-form-action</code></header>
+  <p>A form on the page posts to an http:// action, exposing all fields (including credentials) in cleartext.</p>
+  <p class="muted small">2 occurrences</p>
+  <h4>Evidence (redacted)</h4>
+  <ul class="evidence"><li><code>html:https://shop.example.com/account — form action=http://forms.insecure.test/login</code></li><li><code>forms:submit — form action=http://legacy.example.com/login</code></li></ul>
+  <h4>Recommendation</h4>
+  <p>Change the form action to HTTPS and enforce HSTS on the destination.</p>
+</article>
+<article class="finding sev-high">
+  <header><span class="badge">high</span><h3>Active mixed content in HTTPS page</h3><code class="rule">mixed-content</code></header>
+  <p>An HTTPS page loads an active resource (script, stylesheet, iframe, form, object or embed) over plain HTTP. Active mixed content can be blocked or tampered with on the network.</p>
+  <p class="muted small">1 occurrences</p>
+  <h4>Evidence (redacted)</h4>
+  <ul class="evidence"><li><code>html:https://shop.example.com/account — &lt;script&gt; over http:// source=http://cdn.insecure.test/app.js</code></li></ul>
+  <h4>Recommendation</h4>
+  <p>Serve every active resource over HTTPS on the same secure origin/CDN and add Content-Security-Policy: upgrade-insecure-requests.</p>
+</article>
+<article class="finding sev-high">
+  <header><span class="badge">high</span><h3>Secret-like value in framework state</h3><code class="rule">secret-in-framework-state</code></header>
+  <p>Captured React/Vue/Angular/Next.js state (props, hooks, store or __NEXT_DATA__) contains a credential pattern or sensitive assignment.</p>
+  <p class="muted small">3 occurrences</p>
+  <h4>Evidence (redacted)</h4>
+  <ul class="evidence"><li><code>framework:react — pattern=google-api-key preview=AIz…4J</code></li><li><code>framework:react — pattern=generic-secret-assignment preview=AIz…4J</code></li><li><code>framework:react — pattern=generic-secret-assignment preview=Fra…23</code></li></ul>
+  <h4>Recommendation</h4>
+  <p>Do not serialize secrets into server-rendered state or client props; filter configuration on the server and pass only non-sensitive identifiers to components.</p>
+</article>
+<article class="finding sev-high">
+  <header><span class="badge">high</span><h3>Secret-like value exposed in HTML</h3><code class="rule">secret-in-html</code></header>
+  <p>A high-confidence credential/token pattern was found in a captured HTML snapshot (inline scripts, meta tags or markup).</p>
+  <p class="muted small">3 occurrences</p>
+  <h4>Evidence (redacted)</h4>
+  <ul class="evidence"><li><code>html:https://shop.example.com/account — pattern=google-api-key preview=AIz…6Q</code></li><li><code>html:https://shop.example.com/account — pattern=github-token preview=ghp…89</code></li><li><code>html:https://shop.example.com/account — pattern=openai-anthropic-key preview=sk-…Kk</code></li></ul>
+  <h4>Recommendation</h4>
+  <p>Remove the secret from client-delivered HTML, rotate it, and move privileged calls to a server-side proxy with short-lived scoped tokens.</p>
+</article>
+<article class="finding sev-high">
+  <header><span class="badge">high</span><h3>Secret-like value in request body</h3><code class="rule">secret-in-request-body</code></header>
+  <p>A captured request body contains a token/password-like value or high-confidence secret pattern.</p>
+  <p class="muted small">2 occurrences</p>
+  <h4>Evidence (redacted)</h4>
+  <ul class="evidence"><li><code>exchange POST https://api.openai.com/v1/chat/completions — pattern=generic-secret-assignment preview=Req…23</code></li><li><code>exchange POST https://api.openai.com/v1/chat/completions — field=password value=Req…23</code></li></ul>
+  <h4>Recommendation</h4>
+  <p>Avoid placing reusable secrets in client-side request bodies; use server sessions and short-lived tokens, and do not log request bodies containing credentials.</p>
+</article>
+<article class="finding sev-high">
+  <header><span class="badge">high</span><h3>Credential sent in a browser request header</h3><code class="rule">secret-in-request-header</code></header>
+  <p>A captured fetch/XHR request carries an authentication or API-key header. Anything the browser sends is visible to the user and to injected client-side code.</p>
+  <p class="muted small">3 occurrences</p>
+  <h4>Evidence (redacted)</h4>
+  <ul class="evidence"><li><code>exchange POST https://api.openai.com/v1/chat/completions — header=authorization preview=Bea…23</code></li><li><code>exchange GET https://shop.example.com/api/profile — header=Cookie value hidden (1 cookie pair(s))</code></li><li><code>exchange GET https://shop.example.com/api/profile — header=x-api-key preview=HEA…IJ</code></li></ul>
+  <h4>Recommendation</h4>
+  <p>Prefer HttpOnly cookies with CSRF protection, or route third-party API calls through your backend so long-lived API keys never reach the browser.</p>
+</article>
+<article class="finding sev-high">
+  <header><span class="badge">high</span><h3>Secret-like value in response body</h3><code class="rule">secret-in-response-body</code></header>
+  <p>A captured response body contains a high-confidence credential/token pattern readable by client-side JavaScript.</p>
+  <p class="muted small">1 occurrences</p>
+  <h4>Evidence (redacted)</h4>
+  <ul class="evidence"><li><code>exchange POST https://api.openai.com/v1/chat/completions — pattern=jwt preview=eyJ…5c</code></li></ul>
+  <h4>Recommendation</h4>
+  <p>Never return server-side secrets to the browser. Rotate the exposed credential and issue narrow, short-lived browser tokens instead.</p>
+</article>
+<article class="finding sev-high">
+  <header><span class="badge">high</span><h3>Secret-like value in browser storage</h3><code class="rule">secret-in-storage-value</code></header>
+  <p>A high-confidence token/key pattern was found in localStorage, sessionStorage or IndexedDB values. Any XSS on the origin can read it.</p>
+  <p class="muted small">2 occurrences</p>
+  <h4>Evidence (redacted)</h4>
+  <ul class="evidence"><li><code>localStorage:inventory:auth_token — pattern=jwt preview=eyJ…cd</code></li><li><code>indexedDB:app-db — pattern=openai-anthropic-key preview=sk-…h8</code></li></ul>
+  <h4>Recommendation</h4>
+  <p>Keep long-lived credentials out of JavaScript-readable storage; use HttpOnly/Secure cookies or memory-only short-lived tokens, and rotate what is already stored.</p>
+</article>
+<article class="finding sev-high">
+  <header><span class="badge">high</span><h3>Secret-like parameter in URL</h3><code class="rule">secret-in-url</code></header>
+  <p>A URL contains a query parameter whose name indicates a token, key, password or session identifier. URLs leak through history, referrer headers, logs and screenshots.</p>
+  <p class="muted small">1 occurrences</p>
+  <h4>Evidence (redacted)</h4>
+  <ul class="evidence"><li><code>exchange GET https://shop.example.com/api/profile — url=https://shop.example.com/api/profile param=access_token value=QUE…56</code></li></ul>
+  <h4>Recommendation</h4>
+  <p>Move secrets out of URLs into headers or HttpOnly cookies; if a third-party API requires a URL key, restrict it by referrer/IP and rotate it.</p>
+</article>
+<article class="finding sev-medium">
+  <header><span class="badge">medium</span><h3>Cookie readable by JavaScript (no HttpOnly)</h3><code class="rule">cookie-no-httponly</code></header>
+  <p>A captured cookie lacks HttpOnly, so any XSS can steal it via document.cookie.</p>
+  <p class="muted small">3 occurrences</p>
+  <h4>Evidence (redacted)</h4>
+  <ul class="evidence"><li><code>cookies:cookies — cookie=&quot;sessionid&quot; domain=.shop.example.com httpOnly=false</code></li><li><code>cookies:cookies — cookie=&quot;theme&quot; domain=shop.example.com httpOnly=false</code></li><li><code>set-cookie — cookie=&quot;theme&quot; domain=api.openai.com httpOnly=false</code></li></ul>
+  <h4>Recommendation</h4>
+  <p>Mark session and authentication cookies HttpOnly; keep only non-sensitive UI preferences readable by scripts.</p>
+</article>
+<article class="finding sev-medium">
+  <header><span class="badge">medium</span><h3>Cookie without Secure flag</h3><code class="rule">cookie-no-secure</code></header>
+  <p>A captured cookie is missing the Secure attribute, so the browser may send it over plain HTTP.</p>
+  <p class="muted small">2 occurrences</p>
+  <h4>Evidence (redacted)</h4>
+  <ul class="evidence"><li><code>cookies:cookies — cookie=&quot;sessionid&quot; domain=.shop.example.com secure=false</code></li><li><code>set-cookie — cookie=&quot;sessionid&quot; domain=api.openai.com secure=false</code></li></ul>
+  <h4>Recommendation</h4>
+  <p>Set Secure on all cookies (and __Host-/__Secure- prefixes where applicable).</p>
+</article>
+<article class="finding sev-medium">
+  <header><span class="badge">medium</span><h3>Cross-origin script/stylesheet without Subresource Integrity</h3><code class="rule">missing-sri</code></header>
+  <p>A cross-origin script or stylesheet is loaded without an integrity attribute. If the third-party host or CDN is compromised, the browser executes modified code.</p>
+  <p class="muted small">2 occurrences</p>
+  <h4>Evidence (redacted)</h4>
+  <ul class="evidence"><li><code>html:https://shop.example.com/account — &lt;script&gt; cross-origin source=https://cdn.jsdelivr.net/npm/lib.js has no integrity attribute</code></li><li><code>html:https://shop.example.com/account — &lt;link&gt; cross-origin source=https://fonts.example.net/style.css has no integrity attribute</code></li></ul>
+  <h4>Recommendation</h4>
+  <p>Pin cross-origin assets with SHA-384 integrity + crossorigin=&quot;anonymous&quot; and versioned URLs, or self-host them.</p>
+</article>
+<article class="finding sev-medium">
+  <header><span class="badge">medium</span><h3>HTTPS page requests insecure HTTP/WS endpoint</h3><code class="rule">mixed-content-request</code></header>
+  <p>A captured request from an HTTPS page targets http:// or ws://. Modern browsers block active mixed requests, and legacy paths expose data in cleartext.</p>
+  <p class="muted small">2 occurrences</p>
+  <h4>Evidence (redacted)</h4>
+  <ul class="evidence"><li><code>network:start GET http://api.insecure.test/data — target protocol=http:</code></li><li><code>network:failed GET http://api.insecure.test/data — target protocol=http:</code></li></ul>
+  <h4>Recommendation</h4>
+  <p>Switch the endpoint to https:// or wss:// and redirect HTTP at the edge.</p>
+</article>
+<article class="finding sev-medium">
+  <header><span class="badge">medium</span><h3>Sensitive-looking browser storage key</h3><code class="rule">secret-in-storage-key</code></header>
+  <p>A storage key name suggests it holds authentication or secret material (value not shown).</p>
+  <p class="muted small">2 occurrences</p>
+  <h4>Evidence (redacted)</h4>
+  <ul class="evidence"><li><code>localStorage:inventory — key=&quot;auth_token&quot; valueLength=92 valueHidden=true</code></li><li><code>sessionStorage:inventory — key=&quot;api_key&quot; valueLength=24 valueHidden=true</code></li></ul>
+  <h4>Recommendation</h4>
+  <p>Confirm what is stored under this key, move real credentials to HttpOnly cookies, and remove stale token-like entries.</p>
+</article>
+<article class="finding sev-medium">
+  <header><span class="badge">medium</span><h3>Source map requested or captured</h3><code class="rule">source-map-exposed</code></header>
+  <p>A .map file request was observed. Public source maps can expose original source code, comments, internal endpoints and occasionally secrets.</p>
+  <p class="muted small">2 occurrences</p>
+  <h4>Evidence (redacted)</h4>
+  <ul class="evidence"><li><code>network:start — url=https://cdn.example.net/app.js.map</code></li><li><code>network:complete — url=https://cdn.example.net/app.js.map</code></li></ul>
+  <h4>Recommendation</h4>
+  <p>Do not publish production source maps publicly (use hidden-source-map + private upload to error tracking), or restrict .map files by auth/IP.</p>
+</article>
+<article class="finding sev-medium">
+  <header><span class="badge">medium</span><h3>Weak Content-Security-Policy in meta tag</h3><code class="rule">weak-csp</code></header>
+  <p>A CSP meta tag allows &#39;unsafe-inline&#39;, &#39;unsafe-eval&#39; or broad wildcards/schemes, weakening XSS mitigation.</p>
+  <p class="muted small">1 occurrences</p>
+  <h4>Evidence (redacted)</h4>
+  <ul class="evidence"><li><code>html:https://shop.example.com/account — directives allow: &#39;unsafe-inline&#39;</code></li></ul>
+  <h4>Recommendation</h4>
+  <p>Prefer a server-set CSP header with nonces/hashes, avoid unsafe-inline/unsafe-eval and restrict script-src/default-src to trusted origins.</p>
+</article>
+<article class="finding sev-low">
+  <header><span class="badge">low</span><h3>Cookie without explicit SameSite</h3><code class="rule">cookie-no-samesite</code></header>
+  <p>A captured cookie has no explicit SameSite attribute. Browser defaults vary, so CSRF exposure should be verified explicitly.</p>
+  <p class="muted small">1 occurrences</p>
+  <h4>Evidence (redacted)</h4>
+  <ul class="evidence"><li><code>cookies:cookies — cookie=&quot;sessionid&quot; domain=.shop.example.com sameSite=unspecified</code></li></ul>
+  <h4>Recommendation</h4>
+  <p>Set SameSite=Lax (or Strict) explicitly on cookies that do not need cross-site use.</p>
+</article>
+<article class="finding sev-low">
+  <header><span class="badge">low</span><h3>Cookie with SameSite=None</h3><code class="rule">cookie-samesite-none</code></header>
+  <p>A captured cookie uses SameSite=None and is therefore sent in cross-site contexts; it must be Secure and minimal.</p>
+  <p class="muted small">1 occurrences</p>
+  <h4>Evidence (redacted)</h4>
+  <ul class="evidence"><li><code>cookies:cookies — cookie=&quot;prefs&quot; domain=shop.example.com sameSite=None</code></li></ul>
+  <h4>Recommendation</h4>
+  <p>Confirm cross-site use is required, keep SameSite=None cookies Secure and narrowly scoped, and prefer partitioned cookies (Partitioned; Secure).</p>
+</article>
+<article class="finding sev-low">
+  <header><span class="badge">low</span><h3>HTML response missing common security headers</h3><code class="rule">missing-security-headers</code></header>
+  <p>Captured HTML responses (via fetch/XHR response headers) lack one or more baseline headers: X-Content-Type-Options, Referrer-Policy, X-Frame-Options/frame-ancestors, or Content-Security-Policy. Main document headers may not be captured by BBTR; verify with curl or DevTools.</p>
+  <p class="muted small">1 occurrences</p>
+  <h4>Evidence (redacted)</h4>
+  <ul class="evidence"><li><code>exchange GET https://shop.example.com/dashboard — missing: x-content-type-options, referrer-policy, frame protection (CSP frame-ancestors / x-frame-options), content-security-policy</code></li></ul>
+  <h4>Recommendation</h4>
+  <p>Add X-Content-Type-Options: nosniff, Referrer-Policy: strict-origin-when-cross-origin, frame protection (CSP frame-ancestors or X-Frame-Options) and a strict CSP.</p>
+</article>
+<article class="finding sev-low">
+  <header><span class="badge">low</span><h3>Passive mixed content in HTTPS page</h3><code class="rule">mixed-passive-content</code></header>
+  <p>An HTTPS page embeds a passive resource (image, media) over plain HTTP. It can be blocked as mixed content or tampered with on the network.</p>
+  <p class="muted small">1 occurrences</p>
+  <h4>Evidence (redacted)</h4>
+  <ul class="evidence"><li><code>html:https://shop.example.com/account — &lt;img&gt; over http:// source=http://img.insecure.test/pixel.png</code></li></ul>
+  <h4>Recommendation</h4>
+  <p>Serve images and media over HTTPS.</p>
+</article>
+<article class="finding sev-low">
+  <header><span class="badge">low</span><h3>sourceMappingURL reference in JavaScript</h3><code class="rule">source-map-reference</code></header>
+  <p>A captured JavaScript body references a source map. Even if not fetched during the recording, the map may be publicly reachable.</p>
+  <p class="muted small">1 occurrences</p>
+  <h4>Evidence (redacted)</h4>
+  <ul class="evidence"><li><code>exchange GET https://cdn.example.net/app.js — response body contains sourceMappingURL</code></li></ul>
+  <h4>Recommendation</h4>
+  <p>Check whether the referenced map is publicly accessible and remove sourceMappingURL comments from production bundles if sources should stay private.</p>
+</article>
+<article class="finding sev-low">
+  <header><span class="badge">low</span><h3>target=&quot;_blank&quot; link without noopener</h3><code class="rule">unsafe-blank</code></header>
+  <p>A new-tab link does not set rel=&quot;noopener&quot; or rel=&quot;noreferrer&quot;. Modern browsers isolate opener by default, but older engines and embedded webviews may allow tabnabbing or referrer leakage.</p>
+  <p class="muted small">1 occurrences</p>
+  <h4>Evidence (redacted)</h4>
+  <ul class="evidence"><li><code>html:https://shop.example.com/account — target=_blank without noopener href=https://external.example.org/help</code></li></ul>
+  <h4>Recommendation</h4>
+  <p>Add rel=&quot;noopener noreferrer&quot; to every target=&quot;_blank&quot; link.</p>
+</article>
+<article class="finding sev-info">
+  <header><span class="badge">info</span><h3>Browser-side LLM API traffic observed</h3><code class="rule">client-side-llm-api</code></header>
+  <p>The page talks to an AI/LLM provider directly from the browser. Prompts and model outputs are observable by the user and client-side scripts.</p>
+  <p class="muted small">1 occurrences</p>
+  <h4>Evidence (redacted)</h4>
+  <ul class="evidence"><li><code>host=api.openai.com endpoint=https://api.openai.com/v1/chat/completions — provider endpoint called from browser (method=POST)</code></li></ul>
+  <h4>Recommendation</h4>
+  <p>Treat prompts as public client data, never embed system secrets in prompts, and use a backend proxy when you need provider keys, moderation, quotas or logging.</p>
+</article>
+<article class="finding sev-info">
+  <header><span class="badge">info</span><h3>Server software banner disclosed</h3><code class="rule">server-banner</code></header>
+  <p>A response exposes Server or X-Powered-By details, helping attackers fingerprint the stack and target known versions.</p>
+  <p class="muted small">3 occurrences</p>
+  <h4>Evidence (redacted)</h4>
+  <ul class="evidence"><li><code>exchange POST https://api.openai.com/v1/chat/completions — header=server value=nginx/1.24.0</code></li><li><code>exchange GET https://shop.example.com/dashboard — header=x-powered-by value=Express</code></li><li><code>exchange GET https://cdn.example.net/app.js — header=server value=cloudflare</code></li></ul>
+  <h4>Recommendation</h4>
+  <p>Suppress or genericise Server and X-Powered-By headers at the proxy/web server and keep software patched.</p>
+</article>
+</section>
+<section aria-labelledby="inventory-h">
+  <h2 id="inventory-h">Observed inventory</h2>
+  <div class="inv">
+    <div><h3>Origins</h3><ul class="compact"><li>https://shop.example.com</li></ul></div>
+    <div><h3>Third-party domains</h3><ul class="compact"><li>api.insecure.test</li><li>api.openai.com</li><li>cdn.example.net</li><li>cdn.insecure.test</li><li>cdn.jsdelivr.net</li><li>fonts.example.net</li><li>img.insecure.test</li></ul></div>
+    <div><h3>Script domains</h3><ul class="compact"><li>cdn.insecure.test</li><li>cdn.jsdelivr.net</li></ul></div>
+    <div><h3>Captured exchanges</h3><p>4</p></div>
+    <div><h3>Distinct cookies</h3><p>3</p></div>
+    <div><h3>Form snapshots/submits</h3><p>2</p></div>
+    <div><h3>Frameworks</h3><ul class="compact"><li>next</li><li>react</li></ul></div>
+  </div>
+</section>
+<section aria-labelledby="limits-h">
+  <h2 id="limits-h">Limitations &amp; scope</h2>
+  <ul class="limits"><li>Passive review only: BBTR never sends requests, exploits findings or verifies exploitability. Confirm each finding manually.</li><li>Evidence is limited to data captured by the extension; truncated snapshots, disabled options and unloaded pages may hide issues.</li><li>Main-document HTTP response headers are usually not captured; missing-header findings for the root page must be verified with curl/DevTools.</li><li>Heuristic secret detection can miss obfuscated values and can rarely flag non-secret lookalikes; rotate anything real.</li><li>Static HTML findings are based on regex parsing of captured markup, not a full browser DOM/CSSOM evaluation.</li><li>Only test sites you own or are explicitly authorized to assess; never use this report as an attack tool against third parties.</li></ul>
+</section>
+<footer>Passive analysis only. Use BBTR exclusively on sites you own or are explicitly authorized to test. Values are masked; rotate any real credential that was captured.</footer>
+</main>
+</body>
+</html>

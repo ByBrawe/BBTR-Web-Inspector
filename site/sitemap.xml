@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://bybrawe.github.io/BBTR-Web-Inspector/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://bybrawe.github.io/BBTR-Web-Inspector/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bybrawe.github.io/BBTR-Web-Inspector/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bybrawe.github.io/BBTR-Web-Inspector/"/>
+  </url>
+  <url>
+    <loc>https://bybrawe.github.io/BBTR-Web-Inspector/en/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://bybrawe.github.io/BBTR-Web-Inspector/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bybrawe.github.io/BBTR-Web-Inspector/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bybrawe.github.io/BBTR-Web-Inspector/"/>
+  </url>
+  <url>
+    <loc>https://bybrawe.github.io/BBTR-Web-Inspector/ornek-rapor.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://bybrawe.github.io/BBTR-Web-Inspector/en/sample-report.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+</urlset>
