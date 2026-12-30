@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "bbtr-web-inspector": {
+      "command": "node",
+      "args": ["mcp/server.mjs"],
+      "env": {
+        "BBTR_ARCHIVE_DIR": "./archives"
+      }
+    }
+  }
+}

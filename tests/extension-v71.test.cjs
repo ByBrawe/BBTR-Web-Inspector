@@ -15,7 +15,7 @@ test("core v8: all options default on, sensitive defaults, manifest, popup label
   assert.equal(BBTR.hasSensitive(BBTR.DEFAULTS), true);
   assert.equal(BBTR.hasSensitive(Object.fromEntries(Object.keys(BBTR.DEFAULTS).filter(k => typeof BBTR.DEFAULTS[k] === "boolean").map(k => [k, false]))), false);
   const m = JSON.parse(fs.readFileSync(root + "manifest.json", "utf8"));
-  assert.equal(m.version, "8.2.0");
+  assert.equal(m.version, "8.3.0");
   assert.ok(m.permissions.includes("downloads"));
   const popup = fs.readFileSync(root + "popup.js", "utf8");
   assert.ok(popup.includes("Cache/OPFS/Service Worker/Web Locks (hassas)"));

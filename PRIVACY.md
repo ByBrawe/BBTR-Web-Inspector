@@ -1,6 +1,6 @@
 # Privacy Policy
 
-**BBTR Web Inspector v8.2.0 — effective 2026-12-30**
+**BBTR Web Inspector v8.3.0 — effective 2026-12-30**
 
 BBTR Web Inspector is designed to keep your data on your own device. This policy explains what the extension, MCP server, CLI and documentation site do with data.
 
@@ -38,7 +38,7 @@ Depending on the capture options you enable, the extension reads and stores in y
 
 ### Site access
 
-The extension declares broad host permissions so it can run on any HTTP(S) site the user chooses to inspect. It only records sessions you explicitly start, and the popup asks for the project origin(s) you intend to test. Use it only on sites you own or are authorized to test.
+The extension declares broad host permissions so it can run on any HTTP(S) site the user chooses to inspect. It only records sessions you explicitly start. The popup's project address fields are optional and empty by default: when left blank, the session records all HTTP(S) pages and tabs in the browser; when addresses are entered, capture is limited to those origins. The **Kaydı başlatınca yeni Chrome penceresi aç** option (on by default) opens a new Chrome window when recording starts; HTTP(S) tabs opened in that window or later join the same local session. Use it only on sites you own or are authorized to test.
 
 ## 2. MCP server, audit CLI and reports
 

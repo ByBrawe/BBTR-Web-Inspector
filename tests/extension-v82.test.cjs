@@ -39,9 +39,9 @@ test("core v8.2: capture modes, defaults, options validation, popup/viewer/versi
   assert.equal(BBTR.options({ captureMode: "hafif" }).captureMode, "hafif");
 
   const m = JSON.parse(fs.readFileSync(root + "manifest.json", "utf8"));
-  assert.equal(m.version, "8.2.0");
+  assert.equal(m.version, "8.3.0");
   assert.ok(m.permissions.includes("downloads"));
-  assert.ok(fs.readFileSync(root + "export.js", "utf8").includes('version:"8.2.0"'));
+  assert.ok(fs.readFileSync(root + "export.js", "utf8").includes('version:"8.3.0"'));
   const html = fs.readFileSync(root + "popup.html", "utf8");
   assert.match(html, /id="captureMode"/);
   assert.match(html, /id="modeHint"/);

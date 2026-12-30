@@ -1,5 +1,6 @@
 // Standalone report renderers for BBTR passive security audit results (HTML + Markdown).
 // Everything is escaped; reports contain no scripts and load no external resources.
+import { labelsForLang } from "./i18n.mjs";
 
 const L = {
   en: {
@@ -77,7 +78,7 @@ function safeJson(v) {
 }
 
 function labelsFor(result) {
-  return L[result?.lang === "tr" ? "tr" : "en"];
+  return labelsForLang(result?.lang);
 }
 
 function listHtml(items, emptyText) {
@@ -154,7 +155,7 @@ export function toHtml(result) {
     : `<p class="ok">${esc(t.noFindings)}</p>`;
 
   return `<!doctype html>
-<html lang="${esc(t.lang)}">
+<html lang="${esc(t.lang)}"${t.dir === "rtl" ? ' dir="rtl"' : ""}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">

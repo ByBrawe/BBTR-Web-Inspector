@@ -8,18 +8,19 @@ import readline from "node:readline";
 import { fileURLToPath } from "node:url";
 import { loadArchive, archiveMeta, listCategories, ArchiveError } from "./lib/archive.mjs";
 import { auditArchive, listAuditRules, SEVERITIES, maskValue } from "./lib/audit.mjs";
+import { normalizeLang, isSupportedLang, LANGUAGE_CODES, languageInfo } from "./lib/i18n.mjs";
 import { renderReport, toMarkdown } from "./lib/report.mjs";
 
-const SERVER_INFO = { name: "bbtr-web-inspector", version: "8.2.0" };
+const SERVER_INFO = { name: "bbtr-web-inspector", version: "8.3.0" };
 const SUPPORTED_PROTOCOLS = ["2025-06-18", "2025-03-26", "2024-11-05"];
 const DEFAULT_PROTOCOL = "2025-06-18";
 const SENSITIVE_OPTIONS = ["storageValues", "cookies", "httpBodies", "formValues", "frameworkState", "indexedDb", "extendedStorage", "htmlSnapshot"];
 
-const INSTRUCTIONS = `BBTR Web Inspector MCP server v8.2.0: offline tools for analyzing session archives (.zip exported by the BBTR Web Inspector extension, or an extracted archive folder).
+const INSTRUCTIONS = `BBTR Web Inspector MCP server v8.3.0: offline tools for analyzing session archives (.zip exported by the BBTR Web Inspector extension, or an extracted archive folder).
 
 Typical workflow:
 1. bbtr_open_archive — inspect session metadata, options, categories and files.
-2. bbtr_security_audit — run the passive security audit (lang "en" or "tr").
+2. bbtr_security_audit — run the passive security audit (lang: one of ${LANGUAGE_CODES.join(", ")}; default "en").
 3. Drill down with bbtr_network, bbtr_storage, bbtr_forms, bbtr_framework, bbtr_query_events and bbtr_search to collect evidence for each finding.
 4. bbtr_export_report — write a standalone HTML and/or Markdown report when the user asks for a file.
 
@@ -62,6 +63,13 @@ function optEnum(args, name, allowed, fallback) {
   const v = String(args[name]).toLowerCase();
   if (!allowed.includes(v)) throw new Error(`"${name}" must be one of: ${allowed.join(", ")}.`);
   return v;
+}
+
+function optLang(args, name = "lang") {
+  const raw = args?.[name];
+  if (raw === undefined || raw === null || raw === "") return "en";
+  if (!isSupportedLang(raw)) throw new Error(`"${name}" must be one of: ${LANGUAGE_CODES.join(", ")}.`);
+  return normalizeLang(raw);
 }
 
 function optNumber(args, name, fallback, min, max) {
@@ -695,7 +703,7 @@ function toolFramework(args) {
 
 function toolSecurityAudit(args) {
   const archive = loadArchive(archivePathArg(args));
-  const lang = optEnum(args, "lang", ["en", "tr", "tr-tr", "en-us"], "en").startsWith("tr") ? "tr" : "en";
+  const lang = optLang(args);
   const minSeverity = optEnum(args, "minSeverity", SEVERITIES, "info");
   const format = optEnum(args, "format", ["json", "md"], "json");
   const result = auditArchive(archive, { lang, minSeverity });
@@ -713,7 +721,7 @@ function ensureOutsideArchiveFolder(archive, target) {
 function toolExportReport(args) {
   const archive = loadArchive(archivePathArg(args));
   const outRaw = reqString(args, "outPath");
-  const lang = optEnum(args, "lang", ["en", "tr", "tr-tr", "en-us"], "en").startsWith("tr") ? "tr" : "en";
+  const lang = optLang(args);
   const minSeverity = optEnum(args, "minSeverity", SEVERITIES, "info");
   const format = optEnum(args, "format", ["both", "html", "md"], "both");
   const resolved = resolveUserPath(outRaw);
@@ -869,13 +877,13 @@ const TOOLS = [
   },
   {
     name: "bbtr_security_audit",
-    description: "Run the passive, offline security audit on a BBTR archive. Detects exposed secrets, client-side LLM keys, mixed content, missing SRI/CSP/security headers, insecure cookies, CORS misconfigurations, unsafe links, source maps and more. Evidence is always masked. Supports English and Turkish.",
+    description: "Run the passive, offline security audit on a BBTR archive. Detects exposed secrets, client-side LLM keys, mixed content, missing SRI/CSP/security headers, insecure cookies, CORS misconfigurations, unsafe links, source maps and more. Evidence is always masked. Supports 20 report languages; rule details are fully translated in English and Turkish and fall back to English for the other 18 languages.",
     annotations: { title: "Run passive security audit", readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
     inputSchema: {
       type: "object",
       properties: {
         archive: ARCHIVE_PROP,
-        lang: { type: "string", enum: ["en", "tr"], description: "Report language (default en)." },
+        lang: { type: "string", enum: LANGUAGE_CODES, description: "Report language code (20 languages, default en)." },
         minSeverity: { type: "string", enum: ["critical", "high", "medium", "low", "info"], description: "Minimum severity to include (default info)." },
         format: { type: "string", enum: ["json", "md"], description: "Return JSON structure (default) or Markdown text." }
       },
@@ -892,7 +900,7 @@ const TOOLS = [
         archive: ARCHIVE_PROP,
         outPath: { type: "string", description: "Output file path or directory. For format=both, a directory (or extension-less path) receives bbtr-security-report.html/.md; a file path base receives <base>.html/.md." },
         format: { type: "string", enum: ["both", "html", "md"], description: "Output format (default both)." },
-        lang: { type: "string", enum: ["en", "tr"], description: "Report language (default en)." },
+        lang: { type: "string", enum: LANGUAGE_CODES, description: "Report language code (20 languages, default en)." },
         minSeverity: { type: "string", enum: ["critical", "high", "medium", "low", "info"], description: "Minimum severity to include (default info)." }
       },
       required: ["archive", "outPath"], additionalProperties: false
@@ -920,7 +928,7 @@ BBTR Web Inspector is a Chrome extension (Manifest V3) that records browser sess
 ## Recommended workflow
 
 1. \`bbtr_open_archive\` — confirm origin, capture mode, enabled options, sensitive-data flags and available categories.
-2. \`bbtr_security_audit\` — run the audit (\`lang: "tr"\` for Turkish, \`"en"\` for English).
+2. \`bbtr_security_audit\` — run the audit. \`lang\` accepts 20 language codes (${LANGUAGE_CODES.join(", ")}); default \`"en"\`. English and Turkish include full rule descriptions/recommendations; other languages localize the report UI and fall back to English rule text.
 3. \`bbtr_network\` — inspect requests, slow/error endpoints, domains, realtime channels and exchanges for evidence.
 4. \`bbtr_storage\` / \`bbtr_forms\` / \`bbtr_framework\` — inspect cookies, storage, IndexedDB, forms, React/Vue/Angular state and Next.js \`__NEXT_DATA__\`. Values are redacted by default.
 5. \`bbtr_query_events\` / \`bbtr_search\` — pull exact events; use category/kind filters and pagination.
@@ -940,11 +948,11 @@ BBTR Web Inspector is a Chrome extension (Manifest V3) that records browser sess
 - \`node mcp/audit.mjs <archive> --lang tr --format html --out rapor.html\` — audit without an MCP client.
 `;
 
-const ARCHIVE_FORMAT_MD = `# BBTR archive format (v8.2.0)
+const ARCHIVE_FORMAT_MD = `# BBTR archive format (v8.3.0)
 
 A BBTR export is a ZIP archive (STORE method, optionally ZIP64 for large reassembled parts) or an extracted folder with:
 
-- \`session.json\` — session metadata: id, origin, origins, options (including captureMode), startedAt, endedAt, count, dropped, categories.
+- \`session.json\` — session metadata: id, origin, origins, options (including captureMode), startedAt, endedAt, count, dropped, categories. All-pages recordings (blank project address) store \`origin: null\` and \`origins: []\`.
 - \`events.json\` — array of events: \`{id, at, tabId, category, kind, data}\`.
 - \`summary.json\`, \`network.har\`, \`ANALYZE.md\`/\`ANALIZ.md\` (extension uses \`ANALIZ.md\`), \`report.html\`, \`categories/<category>.json\`, \`screenshots/<id>.png\`.
 
@@ -977,7 +985,7 @@ const PROMPTS = [
     description: "Run a passive security review of a BBTR archive: audit, verify top findings with evidence, and propose prioritized fixes with tests. Own/authorized sites only.",
     arguments: [
       { name: "archive", description: "Path to the BBTR archive ZIP or extracted folder.", required: true },
-      { name: "lang", description: "Response/report language: en or tr (default en).", required: false }
+      { name: "lang", description: `Response/report language code (${LANGUAGE_CODES.join(", ")}; default en).`, required: false }
     ]
   },
   {
@@ -985,7 +993,7 @@ const PROMPTS = [
     description: "Debug a captured web session: summarize network errors/slow requests, console/errors, storage and framework state, and suggest likely causes.",
     arguments: [
       { name: "archive", description: "Path to the BBTR archive ZIP or extracted folder.", required: true },
-      { name: "lang", description: "Response language: en or tr (default en).", required: false }
+      { name: "lang", description: `Response language code (${LANGUAGE_CODES.join(", ")}; default en).`, required: false }
     ]
   }
 ];
@@ -993,7 +1001,8 @@ const PROMPTS = [
 function buildPrompt(name, args) {
   const archive = typeof args?.archive === "string" && args.archive.trim() ? args.archive.trim() : "";
   if (!archive) throw new Error(`Prompt "${name}" requires the "archive" argument.`);
-  const lang = typeof args?.lang === "string" && /^tr/i.test(args.lang) ? "tr" : "en";
+  const lang = optLang(args);
+  const replyLanguage = languageInfo(lang).name;
   if (name === "security-review") {
     return {
       description: PROMPTS[0].description,
@@ -1001,7 +1010,7 @@ function buildPrompt(name, args) {
         role: "user",
         content: {
           type: "text",
-          text: `Perform a passive security review of my own/authorized BBTR archive at: ${archive}\nReply language: ${lang === "tr" ? "Turkish" : "English"}.\n\nSteps:\n1. Call bbtr_open_archive on the path to confirm origin, capture mode and which sensitive options were enabled.\n2. Call bbtr_security_audit with lang="${lang}" and minSeverity="info".\n3. For the highest-severity findings, verify the evidence using bbtr_network, bbtr_storage, bbtr_forms, bbtr_framework, bbtr_query_events or bbtr_search as needed. Do not print raw cookie/token values; pass includeValues only if strictly necessary and never echo secrets.\n4. Return: (a) a prioritized findings table with severity, rule id, evidence summary and why it matters; (b) concrete remediation steps; (c) security regression tests the developer should add; (d) what could not be verified from the archive alone.\n5. Remind me that this is passive analysis for my own/authorized sites and does not prove exploitability. Offer to export an HTML/Markdown report with bbtr_export_report if I want a file.`
+          text: `Perform a passive security review of my own/authorized BBTR archive at: ${archive}\nReply language: ${replyLanguage}.\n\nSteps:\n1. Call bbtr_open_archive on the path to confirm origin, capture mode and which sensitive options were enabled.\n2. Call bbtr_security_audit with lang="${lang}" and minSeverity="info".\n3. For the highest-severity findings, verify the evidence using bbtr_network, bbtr_storage, bbtr_forms, bbtr_framework, bbtr_query_events or bbtr_search as needed. Do not print raw cookie/token values; pass includeValues only if strictly necessary and never echo secrets.\n4. Return: (a) a prioritized findings table with severity, rule id, evidence summary and why it matters; (b) concrete remediation steps; (c) security regression tests the developer should add; (d) what could not be verified from the archive alone.\n5. Remind me that this is passive analysis for my own/authorized sites and does not prove exploitability. Offer to export an HTML/Markdown report with bbtr_export_report if I want a file.`
         }
       }]
     };
@@ -1013,7 +1022,7 @@ function buildPrompt(name, args) {
         role: "user",
         content: {
           type: "text",
-          text: `Debug the web session in my BBTR archive at: ${archive}\nReply language: ${lang === "tr" ? "Turkish" : "English"}.\n\nSteps:\n1. Call bbtr_open_archive to see origin, time range, capture mode and available data.\n2. Use bbtr_network (errors, slowest, domains), bbtr_query_events for console/errors/performance events, bbtr_storage and bbtr_framework as relevant.\n3. Summarize: what happened, the most likely causes with supporting masked evidence, what data is missing or truncated, and the next concrete checks or fixes. Never print raw secrets or personal data from the archive.`
+          text: `Debug the web session in my BBTR archive at: ${archive}\nReply language: ${replyLanguage}.\n\nSteps:\n1. Call bbtr_open_archive to see origin, time range, capture mode and available data.\n2. Use bbtr_network (errors, slowest, domains), bbtr_query_events for console/errors/performance events, bbtr_storage and bbtr_framework as relevant.\n3. Summarize: what happened, the most likely causes with supporting masked evidence, what data is missing or truncated, and the next concrete checks or fixes. Never print raw secrets or personal data from the archive.`
         }
       }]
     };

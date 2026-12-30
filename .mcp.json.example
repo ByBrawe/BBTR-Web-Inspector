@@ -2,9 +2,9 @@
   "mcpServers": {
     "bbtr-web-inspector": {
       "command": "node",
-      "args": ["C:/tools/BBTR-Web-Inspector/mcp/server.mjs"],
+      "args": ["C:/path/to/BBTR-Web-Inspector/mcp/server.mjs"],
       "env": {
-        "BBTR_ARCHIVE_DIR": "C:/tools/bbtr-archives"
+        "BBTR_ARCHIVE_DIR": "C:/path/to/bbtr-archives"
       }
     }
   }

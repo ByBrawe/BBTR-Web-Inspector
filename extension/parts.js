@@ -82,7 +82,7 @@ $("single").onclick=single;$("save").onclick=saveFolder;$("next").onclick=nextPa
   try{
     session=await BBTRDB.getSession(sessionId);
     if(!session?.endedAt)throw new Error("Tamamlanmış kayıt bulunamadı.");
-    $("sessionInfo").textContent=session.origin+" · "+session.count+" olay · "+fmtBytes(session.bytes);
+    $("sessionInfo").textContent=((session.origins&&session.origins.length?session.origins:session.origin?[session.origin]:[]).join(" · ")||"Tüm sayfalar")+" · "+session.count+" olay · "+fmtBytes(session.bytes);
     const directory=typeof window.showDirectoryPicker==="function";
     $("directoryBox").hidden=!directory;$("sequentialBox").hidden=directory;
     status(directory?"Klasör seçerek veya tek ZIP indirerek dışa aktarabilirsin.":"Klasör seçimi bu tarayıcıda yok; tek ZIP veya parçalı indirebilirsin.");

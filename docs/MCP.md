@@ -4,7 +4,7 @@
 
 > **Scope:** Only analyze archives from sites you own or are explicitly authorized to test. The tool is passive; it sends no requests, does not exploit anything, and is not built to harvest or transfer third-party session cookies or tokens. Findings do not prove exploitability.
 
-[Türkçe sürüm](MCP.tr.md) · [README](../README.en.md)
+[Türkçe sürüm](MCP.tr.md) · [README](../README.md) · [Coding agent setup](CLIENTS.md)
 
 ## Contents
 
@@ -56,6 +56,8 @@ node "C:\tools\BBTR-Web-Inspector\mcp\server.mjs"
 ## Client configuration
 
 The command is the same in every client: `node <absolute-path>/mcp/server.mjs`. Using `/` as the path separator avoids JSON escaping issues on Windows.
+
+Fastest setup: run `node scripts/setup-mcp.mjs --client <name>` (or `--client all`) to print ready configs for Claude Code, Claude Desktop, Cursor, VS Code, Codex CLI, Gemini CLI, Windsurf, Cline and Zed. Add `--write --root <project>` to create or merge `.mcp.json`, `.cursor/mcp.json` and `.vscode/mcp.json`. Full guide: [docs/CLIENTS.md](CLIENTS.md).
 
 ### Claude Desktop
 
@@ -231,7 +233,7 @@ Runs the 29-rule passive security audit.
 | Parameter | Type / values | Default |
 | --- | --- | --- |
 | `archive` | string (required) | — |
-| `lang` | `en`, `tr` | `en` |
+| `lang` | 20 codes: `en`, `tr`, `de`, `fr`, `es`, `pt`, `it`, `nl`, `pl`, `ru`, `uk`, `ar`, `fa`, `hi`, `zh`, `ja`, `ko`, `id`, `vi`, `sv` (locale aliases accepted) | `en` |
 | `minSeverity` | `critical`, `high`, `medium`, `low`, `info` | `info` |
 | `format` | `json`, `md` | `json` |
 
@@ -246,7 +248,7 @@ Writes the audit result as an offline, script-free, escaped, print-friendly HTML
 | `archive` | string (required) | — |
 | `outPath` | string (required) | — |
 | `format` | `both`, `html`, `md` | `both` |
-| `lang` | `en`, `tr` | `en` |
+| `lang` | 20 codes: `en`, `tr`, `de`, `fr`, `es`, `pt`, `it`, `nl`, `pl`, `ru`, `uk`, `ar`, `fa`, `hi`, `zh`, `ja`, `ko`, `id`, `vi`, `sv` (locale aliases accepted) | `en` |
 | `minSeverity` | `critical`, `high`, `medium`, `low`, `info` | `info` |
 
 `outPath` behaviour:
@@ -271,8 +273,8 @@ Resources are read with `resources/list` and `resources/read`. An unknown resour
 
 | Prompt | Arguments | Purpose |
 | --- | --- | --- |
-| `security-review` | `archive`, `lang` (`en`/`tr`, default `en`) | Agent workflow that opens the archive, runs the audit, verifies findings with evidence and proposes prioritized fixes plus regression tests |
-| `session-debug` | `archive`, `lang` (`en`/`tr`, default `en`) | Debugging-oriented workflow (network errors, console, form flow, state) |
+| `security-review` | `archive`, `lang` (20 languages, default `en`) | Agent workflow that opens the archive, runs the audit, verifies findings with evidence and proposes prioritized fixes plus regression tests |
+| `session-debug` | `archive`, `lang` (20 languages, default `en`) | Debugging-oriented workflow (network errors, console, form flow, state) |
 
 Prompts are fetched with `prompts/get`; the client passes the text to the agent, which then makes the tool calls.
 
@@ -310,7 +312,7 @@ An archive is a ZIP file or a folder. The ZIP loader:
 - Reads `session.json`, `events.json` and `summary.json` first. If `events.json` is missing or invalid, it tries to combine events from `categories/*.json`.
 - Applies the same rules to folder archives.
 
-Expected entries: `session.json`, `summary.json`, `events.json`, `report.html`, `ANALIZ.md`, `network.har`, `categories/<category>.json`, `screenshots/<id>.png`. Tools keep working with the available data if screenshots or some fields are missing and report what is absent.
+Expected entries: `session.json`, `summary.json`, `events.json`, `report.html`, `ANALIZ.md`, `network.har`, `categories/<category>.json`, `screenshots/<id>.png`. All-pages sessions recorded with blank address fields store `origin: null` and `origins: []` in `session.json`; the loader accepts this shape and audit origin-based checks are skipped when no session origin is present. Tools keep working with the available data if screenshots or some fields are missing and report what is absent.
 
 The extension's split export for large sessions (`index.json` + `part-00001.zip`, ...) is not a single archive; merge it first:
 
@@ -321,11 +323,11 @@ python integrations/merge-parts.py <parts-folder> merged.zip
 ## CLI usage (without an MCP client)
 
 ```bash
-node mcp/audit.mjs <session.zip | archive-folder> [--format md|html|json] [--lang en|tr] [--min-severity <level>] [--out <file>] [--fail-on <level>]
+node mcp/audit.mjs <session.zip | archive-folder> [--format md|html|json] [--lang <code>] [--min-severity <level>] [--out <file>] [--fail-on <level>]
 ```
 
 - `--format`: `md` (default), `html`, `json`.
-- `--lang`: `en` (default), `tr`.
+- `--lang`: 20 languages — `en` (default), `tr`, `de`, `fr`, `es`, `pt`, `it`, `nl`, `pl`, `ru`, `uk`, `ar`, `fa`, `hi`, `zh`, `ja`, `ko`, `id`, `vi`, `sv`; locale aliases such as `en-US`, `tr-TR`, `pt-BR`, `zh-CN` are accepted. English and Turkish include full rule translations; the other 18 localize report UI labels and RTL direction (Arabic, Persian) and fall back to English for rule descriptions and limitations.
 - `--min-severity`: `critical`, `high`, `medium`, `low`, `info` (default `info`).
 - `--out <file>`: writes the report to a file (creates parent folders); otherwise prints to stdout.
 - `--fail-on <level>`: exit code `2` when any finding is at or above this level.
@@ -352,4 +354,4 @@ node mcp/audit.mjs <session.zip | archive-folder> [--format md|html|json] [--lan
 | Too much / raw data returned | Lower `limit`, `maxChars`, `maxValueChars`, `maxBodyChars`; keep `includeValues` and `includeBodies` at their default `false`. |
 | Report cannot be written | `outPath` may be inside the archive folder; choose a path outside it. |
 
-See also: [README](../README.en.md) · [Integrations](INTEGRATIONS.md).
+See also: [README](../README.md) · [Coding agent setup](CLIENTS.md) · [Integrations](INTEGRATIONS.md).

@@ -2,6 +2,7 @@
   "use strict";
   const json=x=>JSON.stringify(x,null,2);
   const esc=BBTR.escapeHtml;
+  const scopeLabel=s=>(s.origins&&s.origins.length?s.origins:s.origin?[s.origin]:[]).join(" · ")||"Tüm sayfalar";
   function summary(session,events){
     const map=new Map();
     for(const e of events){if(e.category==="network"){const key=e.tabId+":"+e.data.requestId;if(e.kind==="start")map.set(key,e);else if(map.has(key)){const start=map.get(key);e.data.durationMs=Math.max(0,Math.round(e.at-start.at));map.delete(key);}}}
@@ -15,7 +16,7 @@
     const statsRows=Object.entries(stats.byCategory).map(([k,v])=>'<li>'+esc(k)+': <strong>'+esc(v)+'</strong></li>').join("");
     const sensitive=BBTR.hasSensitive(s.options);
     const disclosure=sensitive?'<p style="background:#fef3c7;border:1px solid #f59e0b;padding:12px;border-radius:8px"><strong>Hassas veri:</strong> Bu arşiv çerez, oturum tokenı, storage/IndexedDB kaydı, Cache Storage/OPFS/Service Worker verisi, form değeri, framework state, ham HTML veya HTTP başlık/gövdesi içerir. Paylaşmadan önce incele.</p>':'<p style="background:#ecfdf5;border:1px solid #6ee7b7;padding:12px;border-radius:8px">Hassas kayıt seçenekleri kapalıydı; bu arşiv ham kimlik doğrulama bilgilerini içermez.</p>';
-    return '<!doctype html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'"><title>BBTR Oturum Raporu</title><style>body{font-family:system-ui,sans-serif;background:#f3f5f8;color:#172132;margin:32px}h1{margin-bottom:5px}section{background:white;border:1px solid #dbe2ec;border-radius:12px;padding:20px;margin:20px 0}.stats{display:flex;gap:25px;flex-wrap:wrap}table{border-collapse:collapse;width:100%;font-size:13px}th,td{border-bottom:1px solid #dbe2ec;padding:8px;text-align:left;vertical-align:top}pre{margin:0;white-space:pre-wrap;word-break:break-word;max-width:700px}.wrap{overflow:auto}</style><h1>BBTR Web Inspector</h1><p>'+esc(s.origin)+' · '+esc(new Date(s.startedAt).toISOString())+'</p>'+disclosure+'<section><h2>Özet</h2><div class="stats"><span>Olay: <b>'+stats.events+'</b></span><span>HTTP tamamlanan: <b>'+stats.requests+'</b></span><span>Hatalı HTTP: <b>'+stats.httpErrors+'</b></span><span>P95: <b>'+esc(stats.p95Ms??"—")+' ms</b></span><span>Atlanan: <b>'+s.dropped+'</b></span></div><ul>'+statsRows+'</ul></section><section><h2>Zaman çizelgesi</h2><p>İlk '+Math.min(events.length,3000)+' olay. Tam kayıt JSON dosyalarında yer alır.</p><div class="wrap"><table><thead><tr><th>Zaman (UTC)</th><th>Sekme</th><th>Kategori</th><th>Olay</th><th>Özet</th></tr></thead><tbody>'+rows+'</tbody></table></div></section></html>';
+    return '<!doctype html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'"><title>BBTR Oturum Raporu</title><style>body{font-family:system-ui,sans-serif;background:#f3f5f8;color:#172132;margin:32px}h1{margin-bottom:5px}section{background:white;border:1px solid #dbe2ec;border-radius:12px;padding:20px;margin:20px 0}.stats{display:flex;gap:25px;flex-wrap:wrap}table{border-collapse:collapse;width:100%;font-size:13px}th,td{border-bottom:1px solid #dbe2ec;padding:8px;text-align:left;vertical-align:top}pre{margin:0;white-space:pre-wrap;word-break:break-word;max-width:700px}.wrap{overflow:auto}</style><h1>BBTR Web Inspector</h1><p>'+esc(scopeLabel(s))+' · '+esc(new Date(s.startedAt).toISOString())+'</p>'+disclosure+'<section><h2>Özet</h2><div class="stats"><span>Olay: <b>'+stats.events+'</b></span><span>HTTP tamamlanan: <b>'+stats.requests+'</b></span><span>Hatalı HTTP: <b>'+stats.httpErrors+'</b></span><span>P95: <b>'+esc(stats.p95Ms??"—")+' ms</b></span><span>Atlanan: <b>'+s.dropped+'</b></span></div><ul>'+statsRows+'</ul></section><section><h2>Zaman çizelgesi</h2><p>İlk '+Math.min(events.length,3000)+' olay. Tam kayıt JSON dosyalarında yer alır.</p><div class="wrap"><table><thead><tr><th>Zaman (UTC)</th><th>Sekme</th><th>Kategori</th><th>Olay</th><th>Özet</th></tr></thead><tbody>'+rows+'</tbody></table></div></section></html>';
   }
   const headerList=headers=>Object.entries(headers&&typeof headers==="object"?headers:{}).slice(0,120).map(([name,value])=>({name:String(name),value:String(value)}));
   const headerValue=(headers,name)=>{for(const [k,v] of Object.entries(headers||{}))if(k.toLowerCase()===name)return String(v);return"";};
@@ -95,10 +96,10 @@
       entries.push(entry);
     }
     entries.sort((a,b)=>String(a.startedDateTime).localeCompare(String(b.startedDateTime)));
-    return {log:{version:"1.2",creator:{name:"BBTR Web Inspector",version:"8.2.0"},entries,_bbtrRealtime:realtime}};
+    return {log:{version:"1.2",creator:{name:"BBTR Web Inspector",version:"8.3.0"},entries,_bbtrRealtime:realtime}};
   }
   function markdown(s,stats,events){
-    const lines=["# BBTR Web Inspector",s.origin,new Date(s.startedAt).toISOString()];
+    const lines=["# BBTR Web Inspector",scopeLabel(s),new Date(s.startedAt).toISOString()];
     if(BBTR.hasSensitive(s.options))lines.push("","> **Hassas veri:** Bu arşiv çerez, oturum tokenı, storage/IndexedDB kaydı, Cache Storage/OPFS/Service Worker verisi, form değeri, framework state, ham HTML veya HTTP başlık/gövdesi içerir. Paylaşmadan önce incele.");
     lines.push("","## Oturum özeti",json(stats),"","## En yavaş 20 istek");
     const slow=events.filter(e=>e.category==="network"&&Number.isFinite(e.data.durationMs)).sort((a,b)=>b.data.durationMs-a.data.durationMs).slice(0,20);

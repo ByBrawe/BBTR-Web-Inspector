@@ -4,7 +4,7 @@
 
 > **Kullanım sınırı:** Yalnızca sahibi olduğunuz veya açıkça test etmeye yetkili olduğunuz sitelerin arşivlerini inceleyin. Araç pasiftir; istek göndermez, sömürü denemez, üçüncü taraf oturum çerezlerini/tokenlarını toplamak veya aktarmak için tasarlanmamıştır. Bulgular sömürülebilirliği kanıtlamaz.
 
-[English version](MCP.md) · [README](../README.md)
+[English version](MCP.md) · [README](../README.tr.md) · [Kodlama araçları kurulumu](CLIENTS.tr.md)
 
 ## İçindekiler
 
@@ -56,6 +56,8 @@ node "C:\tools\BBTR-Web-Inspector\mcp\server.mjs"
 ## İstemci yapılandırması
 
 Sunucu komutu her istemcide aynıdır: `node <mutlak-yol>/mcp/server.mjs`. Yol ayırıcı olarak `/` kullanmak Windows'ta da JSON kaçış sorunlarını önler.
+
+En hızlı kurulum: `node scripts/setup-mcp.mjs --client <ad>` (veya `--client all`) komutu Claude Code, Claude Desktop, Cursor, VS Code, Codex CLI, Gemini CLI, Windsurf, Cline ve Zed için kopyalanmaya hazır ayarlar yazdırır. `--write --root <proje>` eklenince `.mcp.json`, `.cursor/mcp.json` ve `.vscode/mcp.json` dosyalarını oluşturur veya birleştirir. Ayrıntılar: [docs/CLIENTS.tr.md](CLIENTS.tr.md).
 
 ### Claude Desktop
 
@@ -231,7 +233,7 @@ React, Vue 2/3, Angular ve Next.js framework snapshot'larını döndürür.
 | Parametre | Tür / değer | Varsayılan |
 | --- | --- | --- |
 | `archive` | string (zorunlu) | — |
-| `lang` | `en`, `tr` | `en` |
+| `lang` | 20 kod: `en`, `tr`, `de`, `fr`, `es`, `pt`, `it`, `nl`, `pl`, `ru`, `uk`, `ar`, `fa`, `hi`, `zh`, `ja`, `ko`, `id`, `vi`, `sv` (yerel ayar takma adları kabul edilir) | `en` |
 | `minSeverity` | `critical`, `high`, `medium`, `low`, `info` | `info` |
 | `format` | `json`, `md` | `json` |
 
@@ -246,7 +248,7 @@ Denetim sonucunu çevrimdışı, betiksiz, kaçışlı ve yazdırmaya uygun HTML
 | `archive` | string (zorunlu) | — |
 | `outPath` | string (zorunlu) | — |
 | `format` | `both`, `html`, `md` | `both` |
-| `lang` | `en`, `tr` | `en` |
+| `lang` | 20 kod: `en`, `tr`, `de`, `fr`, `es`, `pt`, `it`, `nl`, `pl`, `ru`, `uk`, `ar`, `fa`, `hi`, `zh`, `ja`, `ko`, `id`, `vi`, `sv` (yerel ayar takma adları kabul edilir) | `en` |
 | `minSeverity` | `critical`, `high`, `medium`, `low`, `info` | `info` |
 
 `outPath` davranışı:
@@ -271,8 +273,8 @@ Kaynaklar `resources/list` ve `resources/read` ile okunur. Bilinmeyen kaynak URI
 
 | İstem | Argümanlar | Amaç |
 | --- | --- | --- |
-| `security-review` | `archive`, `lang` (`en`/`tr`, varsayılan `en`) | Arşivi açıp denetim çalıştıran, bulguları kanıtla doğrulayan ve önceliklendirilmiş düzeltme + regresyon testi öneren ajan akışı |
-| `session-debug` | `archive`, `lang` (`en`/`tr`, varsayılan `en`) | Oturumu hata ayıklama odaklı inceleyen (ağ hataları, konsol, form akışı, state) ajan akışı |
+| `security-review` | `archive`, `lang` (20 dil, varsayılan `en`) | Arşivi açıp denetim çalıştıran, bulguları kanıtla doğrulayan ve önceliklendirilmiş düzeltme + regresyon testi öneren ajan akışı |
+| `session-debug` | `archive`, `lang` (20 dil, varsayılan `en`) | Oturumu hata ayıklama odaklı inceleyen (ağ hataları, konsol, form akışı, state) ajan akışı |
 
 İstemler `prompts/get` ile çağrılır; istemci metni ajana iletir, araç çağrılarını ajan yapar.
 
@@ -310,7 +312,7 @@ Arşiv bir ZIP dosyası veya klasördür. ZIP yükleyici:
 - Öncelikle `session.json`, `events.json` ve `summary.json` okur. `events.json` yoksa veya bozuksa `categories/*.json` dosyalarından olayları birleştirmeye çalışır.
 - Klasör arşivlerinde de aynı mantık uygulanır.
 
-Beklenen girdiler: `session.json`, `summary.json`, `events.json`, `report.html`, `ANALIZ.md`, `network.har`, `categories/<kategori>.json`, `screenshots/<id>.png`. Ekran görüntüleri ve bazı alanlar eksikse araçlar mevcut veriyle çalışır ve eksikliği belirtir.
+Beklenen girdiler: `session.json`, `summary.json`, `events.json`, `report.html`, `ANALIZ.md`, `network.har`, `categories/<kategori>.json`, `screenshots/<id>.png`. Adres alanları boş bırakılan tüm sayfalar oturumları `session.json` içinde `origin: null` ve `origins: []` saklar; yükleyici bu biçimi kabul eder ve oturum origin'i yoksa denetimin origin'e bağlı kontrolleri atlanır. Ekran görüntüleri ve bazı alanlar eksikse araçlar mevcut veriyle çalışır ve eksikliği belirtir.
 
 Büyük oturumlarda eklentinin parçalı dışa aktarımı (`index.json` + `part-00001.zip`, ...) tek bir arşiv değildir; önce birleştirin:
 
@@ -321,11 +323,11 @@ python integrations/merge-parts.py <parca-klasoru> birlesik.zip
 ## CLI ile kullanım (MCP istemcisi olmadan)
 
 ```bash
-node mcp/audit.mjs <oturum.zip | arsiv-klasoru> [--format md|html|json] [--lang en|tr] [--min-severity <düzey>] [--out <dosya>] [--fail-on <düzey>]
+node mcp/audit.mjs <oturum.zip | arsiv-klasoru> [--format md|html|json] [--lang <kod>] [--min-severity <düzey>] [--out <dosya>] [--fail-on <düzey>]
 ```
 
 - `--format`: `md` (varsayılan), `html`, `json`.
-- `--lang`: `en` (varsayılan), `tr`.
+- `--lang`: 20 dil — `en` (varsayılan), `tr`, `de`, `fr`, `es`, `pt`, `it`, `nl`, `pl`, `ru`, `uk`, `ar`, `fa`, `hi`, `zh`, `ja`, `ko`, `id`, `vi`, `sv`; `en-US`, `tr-TR`, `pt-BR`, `zh-CN` gibi takma adlar kabul edilir. İngilizce ve Türkçe tam kural çevirisi içerir; diğer 18 dil rapor arayüzünü ve RTL yönünü (Arapça, Farsça) yerelleştirir, kural açıklamaları ve sınırlamalarda İngilizceye döner.
 - `--min-severity`: `critical`, `high`, `medium`, `low`, `info` (varsayılan `info`).
 - `--out <dosya>`: raporu dosyaya yazar (üst klasörleri oluşturur); aksi halde stdout'a basar.
 - `--fail-on <düzey>`: bu düzey veya üzerinde bulgu varsa çıkış kodu `2`.
@@ -352,4 +354,4 @@ node mcp/audit.mjs <oturum.zip | arsiv-klasoru> [--format md|html|json] [--lang 
 | Çok fazla/ham veri dönüyor | `limit`, `maxChars`, `maxValueChars`, `maxBodyChars` düşürün; `includeValues` ve `includeBodies` varsayılan `false` kalsın. |
 | Rapor yazılamıyor | `outPath` arşiv klasörünün içinde olabilir; arşiv klasörü dışında bir yol verin. |
 
-Ek bağlam: [README](../README.md) · [Entegrasyonlar](INTEGRATIONS.md).
+Ek bağlam: [README](../README.tr.md) · [Kodlama araçları kurulumu](CLIENTS.tr.md) · [Entegrasyonlar](INTEGRATIONS.md).

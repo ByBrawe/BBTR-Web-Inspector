@@ -14,7 +14,7 @@ test("core v7: sensitive option defaults, all-site manifest, popup labels", () =
   }
   assert.equal(BBTR.hasSensitive(BBTR.DEFAULTS), true);
   const m = JSON.parse(fs.readFileSync(root + "manifest.json", "utf8"));
-  assert.equal(m.version, "8.2.0");
+  assert.equal(m.version, "8.3.0");
   assert.deepEqual(m.host_permissions, ["http://*/*", "https://*/*"]);
   assert.ok(m.permissions.includes("cookies"));
   const popup = fs.readFileSync(root + "popup.js", "utf8");

@@ -169,7 +169,7 @@ test("audit CLI: markdown, html, json, --out, --fail-on, errors", () => {
   assert.equal(r.status, 0, r.stderr);
   assert.ok(fs.readFileSync(outFile, "utf8").includes("<!doctype html>"));
   r = run("--version");
-  assert.equal(r.stdout.trim(), "8.2.0");
+  assert.equal(r.stdout.trim(), "8.3.0");
   r = run("--help");
   assert.ok(r.stdout.includes("Usage:"));
   r = run(fixture.zipPath, "--format", "xml");

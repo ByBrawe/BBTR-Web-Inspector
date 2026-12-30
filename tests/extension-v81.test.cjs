@@ -28,7 +28,7 @@ function downloadHarness(chromeMock) {
 
 test("v8.1 static: manifest, mobile HTML/CSS, guarded APIs, download helper usage", () => {
   const m = JSON.parse(fs.readFileSync(root + "manifest.json", "utf8"));
-  assert.equal(m.version, "8.2.0");
+  assert.equal(m.version, "8.3.0");
   assert.ok(m.permissions.includes("downloads"));
   assert.ok(m.permissions.includes("cookies"));
   assert.deepEqual(m.host_permissions, ["http://*/*", "https://*/*"]);
@@ -64,7 +64,7 @@ test("v8.1 static: manifest, mobile HTML/CSS, guarded APIs, download helper usag
   assert.ok(viewer.includes("/^screenshots\\/[0-9]+\\.png$/"));
   const exportJs = fs.readFileSync(root + "export.js", "utf8");
   assert.ok(exportJs.includes("e.data={file:name}"));
-  assert.ok(exportJs.includes('version:"8.2.0"'));
+  assert.ok(exportJs.includes('version:"8.3.0"'));
 });
 
 test("v8.1 download.js: safe names and anchor fallback", async () => {

@@ -4,11 +4,11 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { loadArchive, ArchiveError } from "./lib/archive.mjs";
-import { auditArchive, SEVERITIES } from "./lib/audit.mjs";
+import { auditArchive, SEVERITIES, normalizeLang, isSupportedLang, LANGUAGE_CODES } from "./lib/audit.mjs";
 import { renderReport } from "./lib/report.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
-const VERSION = "8.2.0";
+const VERSION = "8.3.0";
 
 const HELP = `BBTR Web Inspector · passive security audit CLI ${VERSION}
 
@@ -17,7 +17,7 @@ Usage:
 
 Options:
   --format <markdown|md|html|json>  Output format (default: md)
-  --lang <en|tr>                    Report language (default: en)
+  --lang <code>                     Report language, 20 supported: ${LANGUAGE_CODES.join(", ")} (default: en)
   --min-severity <critical|high|medium|low|info>  Minimum severity to include (default: info)
   --out <file>                      Write to file instead of stdout
   --fail-on <severity>              Exit with code 2 when findings at or above severity exist
@@ -73,8 +73,8 @@ function main() {
     process.exitCode = 1;
     return;
   }
-  if (!["en", "tr"].includes(String(opts.lang).toLowerCase())) {
-    process.stderr.write(`Error: unsupported language "${opts.lang}". Use en or tr.\n`);
+  if (opts.lang && !isSupportedLang(opts.lang)) {
+    process.stderr.write(`Error: unsupported language "${opts.lang}". Use one of: ${LANGUAGE_CODES.join(", ")}.\n`);
     process.exitCode = 1;
     return;
   }
@@ -90,7 +90,7 @@ function main() {
   }
   try {
     const archive = loadArchive(opts.archive);
-    const result = auditArchive(archive, { lang: opts.lang, minSeverity: opts.minSeverity });
+    const result = auditArchive(archive, { lang: normalizeLang(opts.lang), minSeverity: opts.minSeverity });
     const rendered = renderReport(result, format);
     if (opts.out) {
       const outPath = path.resolve(opts.out);

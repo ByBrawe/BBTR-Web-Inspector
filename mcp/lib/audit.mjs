@@ -2,6 +2,8 @@
 // Read-only heuristics over captured client-side evidence. Never emits raw secrets/cookie values.
 // Scope reminder: use only on your own sites or sites you are explicitly authorized to test.
 
+import { normalizeLang, isSupportedLang, LANGUAGE_CODES, LANGUAGES } from "./i18n.mjs";
+
 export const SEVERITIES = ["critical", "high", "medium", "low", "info"];
 const SEV_RANK = Object.fromEntries(SEVERITIES.map((s, i) => [s, i]));
 const MAX_EVIDENCE = 15;
@@ -173,9 +175,7 @@ const LIMITATIONS = {
   ]
 };
 
-function normalizeLang(lang) {
-  return typeof lang === "string" && /^tr/i.test(lang.trim()) ? "tr" : "en";
-}
+// normalizeLang() comes from ./i18n.mjs (20-language registry).
 
 function maskValue(v) {
   const s = String(v ?? "");
@@ -723,7 +723,7 @@ export function auditArchive(archive, opts = {}) {
 
   return {
     generatedAt: new Date().toISOString(),
-    tool: { name: "BBTR Web Inspector passive security audit", version: "8.2.0", mode: "passive-offline" },
+    tool: { name: "BBTR Web Inspector passive security audit", version: "8.3.0", mode: "passive-offline" },
     archive: archive?.archivePath || null,
     lang,
     session: {
@@ -748,7 +748,7 @@ export function auditArchive(archive, opts = {}) {
       forms: formsCount,
       frameworks: [...frameworks].sort()
     },
-    limitations: LIMITATIONS[lang]
+    limitations: LIMITATIONS[lang] || LIMITATIONS.en
   };
 }
 
@@ -758,14 +758,17 @@ export function formatAuditJson(result) {
 
 export function listAuditRules(lang = "en") {
   const l = normalizeLang(lang);
-  return Object.entries(RULES).map(([rule, meta]) => ({
-    rule,
-    severity: meta.severity,
-    category: meta.category,
-    title: meta[l].title,
-    description: meta[l].description,
-    recommendation: meta[l].recommendation
-  }));
+  return Object.entries(RULES).map(([rule, meta]) => {
+    const loc = meta[l] || meta.en;
+    return {
+      rule,
+      severity: meta.severity,
+      category: meta.category,
+      title: loc.title,
+      description: loc.description,
+      recommendation: loc.recommendation
+    };
+  });
 }
 
-export { normalizeLang, maskValue };
+export { normalizeLang, isSupportedLang, LANGUAGE_CODES, LANGUAGES, maskValue };

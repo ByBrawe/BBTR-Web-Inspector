@@ -198,7 +198,9 @@ function finalize(session, events, files, archivePath, kind, warnings) {
   if (!session || typeof session !== "object" || Array.isArray(session)) {
     throw new ArchiveError('Archive file "session.json" must contain a JSON object.');
   }
-  if (typeof session.origin !== "string" || !session.origin) {
+  const hasOrigin = typeof session.origin === "string" && session.origin.length > 0;
+  const allPages = session.origin == null && Array.isArray(session.origins) && session.origins.length === 0;
+  if (!hasOrigin && !allPages) {
     throw new ArchiveError('Archive file "session.json" is missing "origin".');
   }
   return {

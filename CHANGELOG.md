@@ -2,6 +2,26 @@
 
 All notable changes to BBTR Web Inspector are documented in this file. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## [8.3.0] — 2026-12-30
+
+### Extension
+
+- Project address fields in the popup are now optional and empty by default (no automatic fill from the active tab). Leaving them blank records all HTTP(S) pages and tabs; entering one or more addresses limits capture to those origins as before. Worker scope, network metadata, cookies, screenshots, BATCH events and tab joining all support originless all-pages sessions.
+- Added the **Kaydı başlatınca yeni Chrome penceresi aç** checkbox (checked by default, preference saved with settings). Starting a recording opens a new Chrome window; with no eligible open tab the session still starts when this option is on, and HTTP(S) tabs opened later join via `tabs.onCreated` / `tabs.onUpdated`.
+- Popup active-session and archive titles show `Tüm sayfalar` for all-pages sessions. Static reports, Markdown analysis, parts page and viewer show the same fallback.
+- HAR creator version updated to 8.3.0.
+
+### MCP, archive loader and audit
+
+- Archive loader accepts `session.json` with `origin: null` and `origins: []` for all-pages sessions. MCP tools, audit, reports and CLI work with these archives; audit origin checks are skipped unless a session origin is present.
+- Added 20-language support (`en`, `tr`, `de`, `fr`, `es`, `pt`, `it`, `nl`, `pl`, `ru`, `uk`, `ar`, `fa`, `hi`, `zh`, `ja`, `ko`, `id`, `vi`, `sv`) with locale aliases (`en-US`, `tr-TR`, `zh-CN`, ...). English and Turkish keep full rule translations; the other 18 localize report headings, table headers, severity/summary labels and RTL direction (Arabic, Persian) with English fallback for rule descriptions and limitations.
+- Added `scripts/setup-mcp.mjs` (`npm run setup:mcp`) generating ready configs for Claude Code, Claude Desktop, Cursor, VS Code, Codex CLI, Gemini CLI, Windsurf, Cline and Zed; `--write` merges project-local `.mcp.json`, `.cursor/mcp.json` and `.vscode/mcp.json` only, `--json` for automation.
+- Added `docs/CLIENTS.md` and `docs/CLIENTS.tr.md` coding-agent and CLI setup guides; English documentation is now the GitHub default (`README.md` English, `README.tr.md` Turkish, `README.en.md` stable pointer).
+
+### Documentation, site and release
+
+- README, privacy policy, site pages, `llms.txt` and `llms-full.txt` updated for optional addresses/all-pages capture, new-window start, 20 languages, coding-agent setup and version 8.3.0.
+
 ## [8.2.0] — 2026-12-30
 
 ### Extension
@@ -43,4 +63,5 @@ These earlier milestones are summarized from the behaviour covered by the retain
 - **7.1 / 8.0** — Raised IndexedDB and extended-storage limits; added IndexedDB schema/row capture, structured-clone value types, row previews with key retention, inventory deduplication, Cache Storage/OPFS/Service Worker capture gating; all feature options default on; raw HTML snapshot on change and richer error capture.
 - **7.0** — Sensitive option defaults and warnings, all-site `http://*/*` and `https://*/*` manifest scope, form value snapshots/submits/field changes, React/Vue/Angular framework state capture, `beacon` handling, ZIP category export and schema `dumpAny` support.
 
+[8.3.0]: https://github.com/ByBrawe/BBTR-Web-Inspector/releases/tag/v8.3.0
 [8.2.0]: https://github.com/ByBrawe/BBTR-Web-Inspector/releases/tag/v8.2.0

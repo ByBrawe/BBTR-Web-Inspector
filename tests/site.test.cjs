@@ -295,7 +295,9 @@ test("robots.txt, sitemap.xml, llms files, security.txt, favicon and OG image ar
   assert.ok(llms.includes(BASE) && llms.includes(BASE + "en/"));
   assert.ok(llms.includes(`${BASE}llms-full.txt`));
   assert.ok(llms.includes("docs/MCP.md") && llms.includes("docs/MCP.tr.md"));
-  assert.ok(llms.includes("README.md") && llms.includes("README.en.md"));
+  assert.ok(llms.includes("docs/CLIENTS.md") && llms.includes("docs/CLIENTS.tr.md"));
+  assert.ok(llms.includes("README.md") && llms.includes("README.tr.md") && llms.includes("README.en.md"));
+  assert.ok(llms.includes("setup-mcp.mjs") && llms.includes("20"));
   assert.ok(llms.includes(`${BASE}download/BBTR-Web-Inspector-${version}.zip`));
   const full = read("llms-full.txt");
   assert.ok(full.includes("29"));
@@ -333,12 +335,12 @@ test("CSS respects the responsive layout checklist and referenced docs exist", (
   assert.ok(!/(?:^|[^-])100vw/.test(css), "never uses 100vw for full-width layout");
   assert.ok(!/@import|url\(\s*["']?https?:/i.test(css), "no external CSS imports");
   const docRefs = [
-    "README.md", "README.en.md", "CHANGELOG.md", "SECURITY.md", "PRIVACY.md", "CONTRIBUTING.md",
-    "docs/MCP.md", "docs/MCP.tr.md", "docs/INTEGRATIONS.md", "LICENSE",
+    "README.md", "README.tr.md", "README.en.md", "CHANGELOG.md", "SECURITY.md", "PRIVACY.md", "CONTRIBUTING.md",
+    "docs/MCP.md", "docs/MCP.tr.md", "docs/CLIENTS.md", "docs/CLIENTS.tr.md", "docs/INTEGRATIONS.md", "LICENSE",
     ".github/workflows/ci.yml", ".github/workflows/pages.yml", ".github/workflows/release.yml",
-    ".mcp.json.example", ".gitignore",
-    "mcp/server.mjs", "mcp/audit.mjs", "mcp/lib/archive.mjs", "mcp/lib/audit.mjs", "mcp/lib/report.mjs",
-    "scripts/pack-extension.mjs", "extension/manifest.json"
+    ".mcp.json", ".mcp.json.example", ".gitignore",
+    "mcp/server.mjs", "mcp/audit.mjs", "mcp/lib/archive.mjs", "mcp/lib/audit.mjs", "mcp/lib/i18n.mjs", "mcp/lib/report.mjs",
+    "scripts/pack-extension.mjs", "scripts/setup-mcp.mjs", "extension/manifest.json"
   ];
   for (const rel of docRefs) assert.ok(fs.existsSync(path.join(root, rel)), `required repository file missing: ${rel}`);
   const gitignore = fs.readFileSync(path.join(root, ".gitignore"), "utf8");

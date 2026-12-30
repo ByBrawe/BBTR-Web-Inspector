@@ -1,13 +1,13 @@
 # BBTR Web Inspector — Full Context for LLMs and AI Agents
 
-> BBTR Web Inspector v8.2.0 is a Chrome Manifest V3 extension that records a web session locally, plus a zero-dependency Node.js MCP server and passive security audit CLI that let AI agents inspect those archives and report security weaknesses. MIT license. Author: ByBrawe (Ömer Nuri TEKTAŞ).
+> BBTR Web Inspector v8.3.0 is a Chrome Manifest V3 extension that records a web session locally, plus a zero-dependency Node.js MCP server and passive security audit CLI that let AI agents inspect those archives and report security weaknesses. MIT license. Author: ByBrawe (Ömer Nuri TEKTAŞ).
 
 Canonical pages:
 - Turkish: https://bybrawe.github.io/BBTR-Web-Inspector/
 - English: https://bybrawe.github.io/BBTR-Web-Inspector/en/
 - Repository: https://github.com/ByBrawe/BBTR-Web-Inspector
-- Release: https://github.com/ByBrawe/BBTR-Web-Inspector/releases/tag/v8.2.0
-- Extension ZIP: https://bybrawe.github.io/BBTR-Web-Inspector/download/BBTR-Web-Inspector-8.2.0.zip
+- Release: https://github.com/ByBrawe/BBTR-Web-Inspector/releases/tag/v8.3.0
+- Extension ZIP: https://bybrawe.github.io/BBTR-Web-Inspector/download/BBTR-Web-Inspector-8.3.0.zip
 
 ## What it is
 
@@ -19,19 +19,23 @@ BBTR Web Inspector captures how a web page behaves in the browser and exports a 
 - DOM and UI: HTML snapshot, DOM skeleton, mutation summaries, user interactions, screenshots, form snapshots/submits, console/errors, performance metrics.
 - Storage: localStorage, sessionStorage, cookie flags and optional values (via chrome.cookies), IndexedDB schema and rows, Cache Storage, OPFS, Service Workers, Web Locks, Storage API estimates.
 - Frameworks: React, Vue 2, Vue 3, Angular component trees with props/state/hooks and `hookKinds` (state, ref, effect, callback, memo); Next.js Pages Router `#__NEXT_DATA__`. Next.js App Router server component state is not available in the browser.
-- 4 capture modes change only row/size/time budgets: hafif (light), dengeli (balanced, v8.1.1 profile), derin (deep), klon (clone, default, highest limits). 21 feature toggles and 8 sensitive options remain independent; sensitive capture requires explicit confirmation.
+- 4 capture modes change only row/size/time budgets: hafif (light: 15 DBs, 60 debug rows, 150 KB HTML/800 nodes, 60 components/12 hooks, 3000 ms), dengeli (balanced: 40 DBs, 120 rows, 300 KB/1200, 120 components/25 hooks, 5000 ms), derin (deep: 50 DBs, 160 rows, 400 KB/1600, 180 components/40 hooks, 7000 ms), klon (clone, default: 60 DBs, 200 rows, 500 KB/2000, 240 components/50 hooks, 10000 ms). 21 feature toggles and 8 sensitive options remain independent; sensitive capture requires explicit confirmation.
+- Popup scope: the project address fields are optional and empty by default. Leaving them blank records all HTTP(S) pages and tabs in the browser; entering addresses limits capture to those origins. Session metadata stores `origin: null` and `origins: []` for all-pages recordings (HAR, reports and MCP tools accept these archives).
+- New Chrome window on start: the "Kaydı başlatınca yeni Chrome penceresi aç" checkbox is checked by default (preference saved). Starting a recording opens a new Chrome window via `chrome.windows.create`; sessions may start with zero joined tabs and HTTP(S) tabs opened later join through `tabs.onCreated` / `tabs.onUpdated`, each using its own per-tab origin.
 - Offline archive contents: session.json, summary.json, events.json, report.html, ANALIZ.md, network.har, categories/<category>.json, screenshots/<id>.png.
 - Privacy: no network backend, no analytics, no telemetry. Recordings live in browser IndexedDB until exported/deleted.
 
 ## Install the extension
 
-1. Download https://bybrawe.github.io/BBTR-Web-Inspector/download/BBTR-Web-Inspector-8.2.0.zip (or the asset on GitHub Releases) and verify SHA256SUMS.txt.
-2. Extract it to get the `BBTR-Web-Inspector-8.2.0/` folder containing manifest.json and extension scripts only.
+1. Download https://bybrawe.github.io/BBTR-Web-Inspector/download/BBTR-Web-Inspector-8.3.0.zip (or the asset on GitHub Releases) and verify SHA256SUMS.txt.
+2. Extract it to get the `BBTR-Web-Inspector-8.3.0/` folder containing manifest.json and extension scripts only.
 3. Open chrome://extensions, enable Developer mode, click "Load unpacked" and choose that folder.
 
 ## MCP server
 
 Repository file: `mcp/server.mjs`. Requires Node.js 22+. Zero npm dependencies. Speaks newline-delimited JSON-RPC 2.0 over stdio. MCP protocol versions supported: 2025-06-18 (default), 2025-03-26, 2024-11-05. Archive paths may be absolute or relative to env `BBTR_ARCHIVE_DIR` (default: server working directory).
+
+Coding-agent setup helper: `node scripts/setup-mcp.mjs --client <name>` (or `--client all`) resolves the absolute server path and prints ready configs for Claude Code, Claude Desktop, Cursor, VS Code, Codex CLI, Gemini CLI, Windsurf, Cline and Zed. Add `--write --root <project>` to create or merge only project-local `.mcp.json`, `.cursor/mcp.json` and `.vscode/mcp.json`; global user configs are print-only. `--archive-dir <dir>` sets `BBTR_ARCHIVE_DIR` (default `$BBTR_ARCHIVE_DIR` or `~/BBTR-archives`); `--json` gives machine-readable output. Full guide: docs/CLIENTS.md and docs/CLIENTS.tr.md.
 
 Example client configuration:
 ```json
@@ -54,8 +58,10 @@ Tools (all read-only except bbtr_export_report, which writes report files; none 
 - `bbtr_storage({archive, section: all|cookies|local|session|indexeddb|cache|opfs|service-workers|web-locks|inventory, includeValues?, limit?, maxValueChars?})` — cookie and storage values are redacted unless includeValues=true is explicitly passed.
 - `bbtr_forms({archive, includeValues?, limit?, maxValueChars?})` — form fields/submits; values redacted by default.
 - `bbtr_framework({archive, framework?, includeData?, limit?, maxChars?})` — latest snapshots per framework.
-- `bbtr_security_audit({archive, lang: en|tr, minSeverity: critical|high|medium|low|info, format: json|md})` — passive audit with masked evidence.
-- `bbtr_export_report({archive, outPath, format: both|html|md, lang, minSeverity})` — writes self-contained escaped HTML and/or Markdown reports outside extracted archive folders.
+- `bbtr_security_audit({archive, lang: en|tr|de|fr|es|pt|it|nl|pl|ru|uk|ar|fa|hi|zh|ja|ko|id|vi|sv, minSeverity: critical|high|medium|low|info, format: json|md})` — passive audit with masked evidence; locale aliases such as en-US, tr-TR, pt-BR, zh-CN are accepted.
+- `bbtr_export_report({archive, outPath, format: both|html|md, lang, minSeverity})` — writes self-contained escaped HTML and/or Markdown reports outside extracted archive folders; `lang` accepts the same 20 language codes.
+
+Report languages: 20 codes plus locale aliases. English and Turkish include fully translated rule titles, descriptions, recommendations and limitations. The other 18 languages localize report headings, table headers, severity and summary labels plus RTL direction for Arabic and Persian (`<html lang="ar" dir="rtl">`), and fall back to English for rule descriptions/recommendations and limitations.
 
 Resources: `bbtr://guide`, `bbtr://archive-format`, `bbtr://audit-rules`.
 Prompts: `security-review` (archive, lang) and `session-debug` (archive, lang).
@@ -63,9 +69,9 @@ Prompts: `security-review` (archive, lang) and `session-debug` (archive, lang).
 ## Audit CLI
 
 ```
-node mcp/audit.mjs <archive.zip | extracted-folder> [--format md|html|json] [--lang en|tr] [--min-severity <level>] [--out <file>] [--fail-on <level>]
+node mcp/audit.mjs <archive.zip | extracted-folder> [--format md|html|json] [--lang <code>] [--min-severity <level>] [--out <file>] [--fail-on <level>]
 ```
-Exit code 0 = success, 1 = error, 2 = findings at or above --fail-on severity. The CLI reads ZIP (store and deflate, including ZIP64) or an extracted folder without writing anything to disk unless --out is used. Never extracts archive contents.
+`--lang` accepts 20 codes: en, tr, de, fr, es, pt, it, nl, pl, ru, uk, ar, fa, hi, zh, ja, ko, id, vi, sv (default en) plus locale aliases (en-US, tr-TR, pt-BR, zh-CN, zh-TW, de-DE, ...). Exit code 0 = success, 1 = error, 2 = findings at or above --fail-on severity. The CLI reads ZIP (store and deflate, including ZIP64) or an extracted folder without writing anything to disk unless --out is used. Never extracts archive contents.
 
 ## Passive audit rules (29)
 
@@ -88,9 +94,11 @@ Detected secret patterns include private key blocks, AWS access key IDs and secr
 
 ## Repository tools
 
-- `mcp/server.mjs` — MCP stdio server (9 tools, 3 resources, 2 prompts).
-- `mcp/audit.mjs` — passive audit CLI (md/html/json, TR/EN, --fail-on).
+- `mcp/server.mjs` — MCP stdio server (9 tools, 3 resources, 2 prompts, 20 language codes).
+- `mcp/audit.mjs` — passive audit CLI (md/html/json, 20 languages, --fail-on).
+- `mcp/lib/i18n.mjs` — shared 20-language registry, locale alias normalization and report UI labels.
 - `scripts/pack-extension.mjs` — builds the release ZIP containing only the 17 extension files plus SHA256SUMS.txt.
-- `tests/` — Node test suites for the extension, MCP server, audit and packaging.
+- `scripts/setup-mcp.mjs` — prints or writes project-local MCP configs for Claude Code, Claude Desktop, Cursor, VS Code, Codex CLI, Gemini CLI, Windsurf, Cline and Zed (`npm run setup:mcp`).
+- `tests/` — Node test suites for the extension, MCP server, audit, 20 languages, all-pages/new-window capture, setup helper and packaging.
 - `integrations/` — optional offline/development integrations (analyze.mjs, diagnostics.mjs, backend.mjs, backend.php, merge-parts.py, pack-assets.py).
-- Docs: README.md (TR), README.en.md (EN), docs/MCP.md, docs/MCP.tr.md, CHANGELOG.md, PRIVACY.md, SECURITY.md, CONTRIBUTING.md.
+- Docs: README.md (EN, default), README.tr.md (TR), README.en.md (pointer), docs/MCP.md, docs/MCP.tr.md, docs/CLIENTS.md, docs/CLIENTS.tr.md, CHANGELOG.md, PRIVACY.md, SECURITY.md, CONTRIBUTING.md.

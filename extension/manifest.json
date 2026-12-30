@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "BBTR Web Inspector",
-  "version": "8.2.0",
+  "version": "8.3.0",
   "description": "Yerel, tüm HTTP(S) sitelerinde çalışabilen web tanılama, oturum ve performans kaydı.",
   "permissions": ["storage", "unlimitedStorage", "scripting", "webRequest", "cookies", "activeTab", "downloads"],
   "host_permissions": ["http://*/*", "https://*/*"],

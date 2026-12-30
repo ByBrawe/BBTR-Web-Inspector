@@ -39,6 +39,7 @@ function setModeUI(key){
   sel.value=BBTR.captureMode(key);updateModeHint(sel.value);
 }
 const formatBytes=b=>b>=1024*1024?(b/1024/1024).toFixed(1)+" MB":Math.round(b/1024)+" KB";
+const sessionTitle=s=>(s.origins&&s.origins.length?s.origins:s.origin?[s.origin]:[]).join(" · ")||"Tüm sayfalar";
 function time(ms){const s=Math.floor(Math.max(0,ms)/1000);return [Math.floor(s/3600),Math.floor(s/60)%60,s%60].map(n=>String(n).padStart(2,"0")).join(":");}
 async function render(){
   if(refreshing)return;refreshing=true;
@@ -47,7 +48,7 @@ async function render(){
     latest=a;
     $("setup").hidden=!!a;$("running").hidden=!a;
     $("status").textContent=a?"● Kayıt aktif":"Hazır";$("status").className=a?"pill active":"pill";
-    if(a){const s=a.session;$("activeOrigin").textContent=(a.origins||[a.origin]).join(" · ");$("activeOrigin").title=$("activeOrigin").textContent;$("elapsed").textContent=time(Date.now()-s.startedAt);$("count").textContent=s.count.toLocaleString("tr");$("tabs").textContent=a.tabs.length;$("size").textContent=formatBytes(s.bytes);$("dropped").textContent=a.writeError||(s.dropped?"Atlanan olay: "+s.dropped:"");$("snapshot").hidden=!a.options.screenshots;}
+    if(a){const s=a.session;$("activeOrigin").textContent=sessionTitle(s);$("activeOrigin").title=$("activeOrigin").textContent;$("elapsed").textContent=time(Date.now()-s.startedAt);$("count").textContent=s.count.toLocaleString("tr");$("tabs").textContent=a.tabs.length;$("size").textContent=formatBytes(s.bytes);$("dropped").textContent=a.writeError||(s.dropped?"Atlanan olay: "+s.dropped:"");$("snapshot").hidden=!a.options.screenshots;}
   }finally{refreshing=false;}
 }
 async function archives(){
@@ -57,7 +58,7 @@ async function archives(){
   for(const s of ended){
     const row=document.createElement("div");row.className="archive";
     const info=document.createElement("div");info.className="info";
-    const title=document.createElement("strong");title.textContent=s.origin;title.title=s.origin;
+    const label=sessionTitle(s),title=document.createElement("strong");title.textContent=label;title.title=label;
     const small=document.createElement("small");small.textContent=new Date(s.startedAt).toLocaleString("tr-TR")+" · "+s.count+" olay · "+formatBytes(s.bytes);
     info.append(title,small);
     if(s.dropped||s.health?.unreachable||s.health?.writeError){const warn=document.createElement("div");warn.textContent="Eksik kayıt olası · kayıp "+s.dropped+" · yanıtsız sekme "+(s.health?.unreachable||0);warn.style.color="#aa1934";info.append(warn);}
@@ -77,21 +78,21 @@ async function action(button,fn){
   try{await fn();await render();await archives();}catch(e){message(e.message,true);}finally{busy=false;button.disabled=false;}
 }
 $("start").onclick=()=>action($("start"),async()=>{
-  const origin=BBTR.parseOrigin($("origin").value),options=getOptions();
+  const rawOrigin=$("origin").value.trim(),extra=$("origins").value.split(/\s+/).filter(Boolean),options=getOptions(),openWindow=$("newWindow").checked;
+  const origins=BBTR.scopes(rawOrigin,extra),origin=origins[0]||null;
   if(BBTR.hasSensitive(options)&&!confirm("Hassas kayıt seçenekleri açık (varsayılan): oturum çerezleri, tokenlar, storage ve IndexedDB kayıtları, Cache Storage/OPFS dosyaları, Service Worker/Web Locks bilgileri, form değerleri (şifre alanları dahil), React/Vue state, ham HTML ile HTTP/WebSocket/SSE başlık ve gövdeleri düz metin olarak kaydedilecek. İstemediğin seçenekleri kapatabilirsin. Arşivi yalnızca kendi projende kullan ve güvenmediğin kişilerle paylaşma. Devam edilsin mi?"))return;
-  const origins=BBTR.scopes(origin,$("origins").value.split(/\s+/));
   let permitted=true;try{if(chrome.permissions&&typeof chrome.permissions.contains==="function")permitted=await chrome.permissions.contains({origins:["http://*/*","https://*/*"]});}catch(_){permitted=true;}
   if(!permitted)throw new Error("Tüm siteler izni verilmedi. Eklentiyi chrome://extensions sayfasından yeniden yükleyip site erişimini tüm siteler yap.");
-  await chrome.storage.local.set({settings:{origin,origins,options}});
-  await api("START",{origin,origins,options});message("Kayıt başladı. Projende gezinmeye devam edebilirsin.");
+  await chrome.storage.local.set({settings:{origin:origin||"",origins,options,openWindow}});
+  await api("START",{origin:origin||"",origins,options,openWindow});
+  message(openWindow?"Kayıt başladı. Yeni Chrome penceresi açıldı; açtığın tüm HTTP(S) sayfaları izleniyor.":(origins.length?"Kayıt başladı. Projende gezinmeye devam edebilirsin.":"Kayıt başladı. Tüm HTTP(S) sayfaları izleniyor."));
 });
 $("stop").onclick=()=>action($("stop"),async()=>{await api("STOP");message("Kayıt durduruldu. ZIP dosyasını aşağıdan indirebilirsin.");});
 $("snapshot").onclick=()=>action($("snapshot"),async()=>{const [tab]=await chrome.tabs.query({active:true,currentWindow:true});await api("SCREENSHOT",{windowId:tab.windowId});message("Ekran görüntüsü kaydedildi.");});
 $("refresh").onclick=()=>archives().catch(e=>message(e.message,true));
 $("reset").onclick=()=>{setOptions(BBTR.DEFAULTS);setModeUI(BBTR.DEFAULTS.captureMode);};
 (async()=>{
-  try{const {settings}=await chrome.storage.local.get("settings");const opts=BBTR.options(settings?.options);setOptions(opts);setModeUI(opts.captureMode);$("origin").value=settings?.origin||"";$("origins").value=(settings?.origins||[]).slice(1).join("\n");
-    if(!settings?.origin){const [t]=await chrome.tabs.query({active:true,currentWindow:true});if(t?.url)try{$("origin").value=BBTR.parseOrigin(t.url);}catch(_){}}
+  try{const {settings}=await chrome.storage.local.get("settings");const opts=BBTR.options(settings?.options);setOptions(opts);setModeUI(opts.captureMode);$("origin").value=settings?.origin||"";$("origins").value=(settings?.origins||[]).slice(1).join("\n");$("newWindow").checked=settings?.openWindow!==false;
     await render();await archives();
   }catch(e){message(e.message,true);}
 })();
