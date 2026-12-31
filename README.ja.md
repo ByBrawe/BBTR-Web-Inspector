@@ -118,7 +118,7 @@ node mcp/audit.mjs merged.zip --lang en --format html --out report.html
 | `summary.json` |イベント数、リクエスト/エラー統計、中央値および p95 タイミング |
 | `events.json` |すべてのイベント (カテゴリ、種類、タイムスタンプ、タブ、データ) |
 | `report.html` |インタラクティブな BBTR ビューア、またはビューアが使用できない場合のスクリプト不要のエスケープ静的レポート。
-| `ANALIZ.md` |マークダウン セッション分析 (機密データの警告を含む) |
+| `ANALYSIS.md` |マークダウン セッション分析 (機密データの警告を含む) |
 | `network.har` | HAR 1.2 (WebSocket/SSE `_bbtrRealtime` エントリを使用) |
 | `categories/<category>.json` |カテゴリごとのイベント (読み込みフォールバックとして使用) |
 | `screenshots/<event-id>.png` |スクリーンショット (イベント内のデータ URL から抽出) |

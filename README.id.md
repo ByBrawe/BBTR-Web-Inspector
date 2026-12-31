@@ -118,7 +118,7 @@ ZIP yang diunduh dengan ekstensi (atau bentuk folder yang diekstraksi) berisi:
 | `summary.json` | Jumlah peristiwa, statistik permintaan/kesalahan, median dan waktu p95 |
 | `events.json` | Semua acara (kategori, jenis, stempel waktu, tab, data) |
 | `report.html` | Penampil BBTR interaktif, atau laporan statis yang lolos tanpa skrip saat penampil tidak tersedia |
-| `ANALIZ.md` | Analisis sesi penurunan harga (termasuk peringatan data sensitif) |
+| `ANALYSIS.md` | Analisis sesi penurunan harga (termasuk peringatan data sensitif) |
 | `network.har` | HAR 1.2 (dengan entri WebSocket/SSE `_bbtrRealtime`) |
 | `categories/<category>.json` | Peristiwa per kategori (digunakan sebagai pemuatan fallback) |
 | `screenshots/<event-id>.png` | Tangkapan layar (diekstraksi dari URL data di acara) |

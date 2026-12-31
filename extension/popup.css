@@ -7,3 +7,12 @@ body.page main{padding:18px}
 body.page h1{font-size:20px;margin:18px 0 6px}
 body.page .hint{font-size:12px}
 .mode-row{margin-bottom:10px}.mode-row .hint{margin:5px 0 8px}select{display:block;width:100%;border:1px solid #cad4e0;border-radius:7px;background:white;padding:8px;font:inherit;color:#182333}select:focus{outline:none;border-color:#165bdc;box-shadow:0 0 0 3px #dbeafe}
+.filter-box{border:1px solid #dbe2ec;border-radius:10px;background:#fff;padding:12px;margin:12px 0}
+.filter-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.filter-head .section-title{margin:0;font-size:13px}
+.filter-actions{display:flex;gap:6px}
+.filter-actions .text-button{border:1px solid #dbe4f0;border-radius:6px;padding:4px 7px;background:#f8faff}
+.category-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:6px;margin-bottom:8px}
+.category-row{margin:0;font-size:11px;padding:7px 8px}
+.category-label{overflow-wrap:anywhere}
+.filter-box .opt{margin:6px 0}

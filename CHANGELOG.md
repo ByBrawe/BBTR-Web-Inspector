@@ -4,6 +4,12 @@ All notable changes to BBTR Web Inspector are documented in this file. The forma
 
 ## [Unreleased]
 
+### Extension
+
+- Export customization on the **Parçalı aktarım** page: choose categories, skip oversized events (`256 KB` / `1 MB` / `5 MB`), truncate large text fields (`16 KB` / `64 KB` / `256 KB`), and optionally omit `report.html` + `ANALYSIS.md`.
+- Large DOM snapshots and source/network text bodies can be written to content-addressed `dom/<sha256>.html` and `sources/<sha256>.<ext>` files with exact duplicate reuse; events keep references, HAR uses `_bbtrFile`, and the original IndexedDB session is unchanged.
+- Filters apply to single ZIP, folder export and sequential mobile parts with empty filtered pages skipped and filtered counts in `session.json`, `summary.json` and `index.json`. `ANALIZ.md` was renamed to `ANALYSIS.md`; legacy archives remain readable.
+
 ### MCP server and audit
 
 - Expanded the passive security audit from 29 to 37 rules with English/Turkish catalogs: cacheable sensitive responses, password/token fields submitted with GET, cross-origin password forms, CORS `null` origin with credentials, exposed stack traces/SQL/debug errors, long-lived or unsigned JWTs, overbroad cookie domains and prefix violations, and requests for sensitive files or backups.

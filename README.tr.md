@@ -116,7 +116,7 @@ Eklentinin indirdiği ZIP arşivi (veya klasör olarak açılmış hali) şu gir
 | `summary.json` | Olay sayıları, istek/hata istatistikleri, medyan ve p95 süreler |
 | `events.json` | Tüm olaylar (kategori, tür, zaman, sekme, veri) |
 | `report.html` | Etkileşimli BBTR görüntüleyicisi; yoksa betiksiz, kaçışlı statik rapor |
-| `ANALIZ.md` | Markdown oturum analizi (hassas veri uyarısı dahil) |
+| `ANALYSIS.md` | Markdown oturum analizi (hassas veri uyarısı dahil) |
 | `network.har` | HAR 1.2 (WebSocket/SSE `_bbtrRealtime` girdileriyle) |
 | `categories/<kategori>.json` | Kategoriye göre olaylar (yedek yükleme için) |
 | `screenshots/<olay-kimliği>.png` | Ekran görüntüleri (olaylardaki data URL'lerden çıkarılır) |

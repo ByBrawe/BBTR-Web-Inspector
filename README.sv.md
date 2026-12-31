@@ -118,7 +118,7 @@ ZIP som laddas ner av tillägget (eller dess extraherade mappform) innehåller:
 | `summary.json` | Antal händelser, förfrågnings-/felstatistik, median- och p95-timing |
 | `events.json` | Alla händelser (kategori, typ, tidsstämpel, flik, data) |
 | `report.html` | Interaktiv BBTR-visare, eller en skriptfri escaped statisk rapport när visningsprogrammet inte är tillgängligt |
-| `ANALIZ.md` | Markdown-sessionsanalys (inklusive varning för känslig data) |
+| `ANALYSIS.md` | Markdown-sessionsanalys (inklusive varning för känslig data) |
 | `network.har` | HAR 1.2 (med WebSocket/SSE `_bbtrRealtime`-poster) |
 | `categories/<category>.json` | Händelser per kategori (används som reservladdning) |
 | `screenshots/<event-id>.png` | Skärmdumpar (extraherade från datawebbadresser i händelser) |

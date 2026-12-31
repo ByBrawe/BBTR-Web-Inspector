@@ -954,7 +954,7 @@ A BBTR export is a ZIP archive (STORE method, optionally ZIP64 for large reassem
 
 - \`session.json\` — session metadata: id, origin, origins, options (including captureMode), startedAt, endedAt, count, dropped, categories. All-pages recordings (blank project address) store \`origin: null\` and \`origins: []\`.
 - \`events.json\` — array of events: \`{id, at, tabId, category, kind, data}\`.
-- \`summary.json\`, \`network.har\`, \`ANALYZE.md\`/\`ANALIZ.md\` (extension uses \`ANALIZ.md\`), \`report.html\`, \`categories/<category>.json\`, \`screenshots/<id>.png\`.
+- \`summary.json\`, \`network.har\`, \`ANALYSIS.md\`, optional \`report.html\`, \`categories/<category>.json\`, \`screenshots/<id>.png\`, and optional extracted \`dom/*.html\` / \`sources/*\` content files referenced from events.
 
 If \`events.json\` is missing, category JSON files are merged automatically. The loader is read-only and never extracts files to disk.
 

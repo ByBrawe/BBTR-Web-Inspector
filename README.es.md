@@ -118,7 +118,7 @@ El ZIP descargado por la extensión (o su formato de carpeta extraída) contiene
 | `summary.json` | Recuentos de eventos, estadísticas de solicitudes/errores, mediana y tiempos de p95 |
 | `events.json` | Todos los eventos (categoría, tipo, marca de tiempo, pestaña, datos) |
 | `report.html` | Visor BBTR interactivo o informe estático de escape sin secuencias de comandos cuando el visor no está disponible |
-| `ANALIZ.md` | Análisis de sesión de rebajas (incluida advertencia de datos confidenciales) |
+| `ANALYSIS.md` | Análisis de sesión de rebajas (incluida advertencia de datos confidenciales) |
 | `network.har` | HAR 1.2 (con entradas WebSocket/SSE `_bbtrRealtime`) |
 | `categories/<category>.json` | Eventos por categoría (utilizados como respaldo de carga) |
 | `screenshots/<event-id>.png` | Capturas de pantalla (extraídas de URL de datos en eventos) |

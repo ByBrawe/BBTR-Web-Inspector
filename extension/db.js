@@ -38,6 +38,38 @@
       };
     });
   }
+  // Aggregate export-preview stats in one cursor pass without loading all rows into memory.
+  function scan(id){
+    return transaction(["events"],"readonly",(t,done)=>{
+      const r=t.objectStore("events").index("session").openCursor(IDBKeyRange.only(id));
+      const out={total:{count:0,bytes:0,extract:0},categories:{}};
+      const MAXS=[262144,1048576,5242880],TEXTS=[16384,65536,262144];
+      const skipKeys=new Set(["url","file","sha256","mimeType"]);
+      const enc=typeof TextEncoder!=="undefined"?new TextEncoder():null;
+      r.onsuccess=()=>{
+        const c=r.result;
+        if(!c){done(out);return;}
+        const row=c.value,cat=row.category||"unknown";
+        const item=out.categories[cat]||(out.categories[cat]={count:0,bytes:0,extract:0,over:{},strings:{}});
+        let bytes=0;
+        try{const text=JSON.stringify(row);bytes=enc?enc.encode(text).length:text.length;}catch(_){}
+        item.count++;item.bytes+=bytes;out.total.count++;out.total.bytes+=bytes;
+        for(const m of MAXS)if(bytes>m)item.over[m]=(item.over[m]||0)+1;
+        (function walk(v,key){
+          if(typeof v==="string"){
+            if(cat==="screenshots"&&key==="png")return;
+            for(const l of TEXTS)if(v.length>l)item.strings[l]=(item.strings[l]||0)+1;
+            const domHtml=cat==="dom"&&key==="html"&&v.length>0;
+            if((domHtml||v.length>=1024)&&!skipKeys.has(key)){item.extract++;out.total.extract++;}
+            return;
+          }
+          if(Array.isArray(v)){for(const x of v)walk(x,key);return;}
+          if(v&&typeof v==="object"){for(const k of Object.keys(v))walk(v[k],k);}
+        })(row.data,"data");
+        c.continue();
+      };
+    });
+  }
   function append(id,events){
     return transaction(["sessions","events"],"readwrite",(t,done)=>{
       const s=t.objectStore("sessions"),es=t.objectStore("events"),r=s.get(id);
@@ -60,5 +92,5 @@
     t.objectStore("sessions").delete(id);const r=t.objectStore("events").index("session").openCursor(IDBKeyRange.only(id));
     r.onsuccess=()=>{const c=r.result;if(c){c.delete();c.continue();}};
   });}
-  g.BBTRDB={page,putSession,getSession,listSessions,getEvents,append,endSession,deleteSession};
+  g.BBTRDB={page,scan,putSession,getSession,listSessions,getEvents,append,endSession,deleteSession};
 })(globalThis);

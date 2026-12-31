@@ -312,7 +312,7 @@ An archive is a ZIP file or a folder. The ZIP loader:
 - Reads `session.json`, `events.json` and `summary.json` first. If `events.json` is missing or invalid, it tries to combine events from `categories/*.json`.
 - Applies the same rules to folder archives.
 
-Expected entries: `session.json`, `summary.json`, `events.json`, `report.html`, `ANALIZ.md`, `network.har`, `categories/<category>.json`, `screenshots/<id>.png`. All-pages sessions recorded with blank address fields store `origin: null` and `origins: []` in `session.json`; the loader accepts this shape and audit origin-based checks are skipped when no session origin is present. Tools keep working with the available data if screenshots or some fields are missing and report what is absent.
+Expected entries: `session.json`, `summary.json`, `events.json`, `network.har`, `categories/<category>.json`, `screenshots/<id>.png`. `report.html` and `ANALYSIS.md` are optional when report generation is off; legacy archives using `ANALIZ.md` remain readable. When large-content extraction is enabled, events reference content-addressed files under `dom/<sha256>.html` and `sources/<sha256>.<ext>` via `{file, bytes, sha256}`; the loader resolves those references from the archive and warns when a referenced file is missing. All-pages sessions recorded with blank address fields store `origin: null` and `origins: []` in `session.json`; the loader accepts this shape and audit origin-based checks are skipped when no session origin is present. Tools keep working with the available data if screenshots or some fields are missing and report what is absent.
 
 The extension's split export for large sessions (`index.json` + `part-00001.zip`, ...) is not a single archive; merge it first:
 

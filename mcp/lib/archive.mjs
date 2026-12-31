@@ -12,6 +12,7 @@ export class ArchiveError extends Error {
 }
 
 const MAX_ARCHIVE_BYTES = 512 * 1024 * 1024;
+const CONTENT_ENTRY_RE = /\.(json|html?|md|txt|har|js|css|mjs|xml|png|jpe?g|webp|gif|svg|map)$/i;
 
 const CRC_TABLE = (() => {
   const table = new Uint32Array(256);
@@ -132,7 +133,7 @@ function readZip(buf, opts = {}) {
     const dataEnd = dataStart + compSize;
     if (dataEnd > buf.length) throw new ArchiveError(`Invalid ZIP archive: data for "${name}" is truncated.`);
     files.push(name);
-    if (!/\.(json|html?|md|txt|har|png|jpe?g|webp|gif|svg|map)$/i.test(name)) {
+    if (!CONTENT_ENTRY_RE.test(name)) {
       skipped.push(name);
       continue;
     }
@@ -162,6 +163,25 @@ function parseJsonEntry(entries, name, required = false) {
   }
 }
 
+function resolveContentRefs(value, entries, warnings, missing) {
+  if (Array.isArray(value)) {
+    for (let i = 0; i < value.length; i++) value[i] = resolveContentRefs(value[i], entries, warnings, missing);
+    return value;
+  }
+  if (!value || typeof value !== "object") return value;
+  if (typeof value.file === "string" && typeof value.sha256 === "string") {
+    const data = entries.get(value.file);
+    if (data) return data.toString("utf8");
+    if (!missing.has(value.file)) {
+      missing.add(value.file);
+      warnings.push(`Missing extracted content file "${value.file}" referenced by events.`);
+    }
+    return value;
+  }
+  for (const key of Object.keys(value)) value[key] = resolveContentRefs(value[key], entries, warnings, missing);
+  return value;
+}
+
 function collectEvents(entries, files, warnings) {
   let events;
   if (entries.has("events.json")) {
@@ -181,12 +201,14 @@ function collectEvents(entries, files, warnings) {
   }
   if (!Array.isArray(events)) throw new ArchiveError('Archive file "events.json" must contain a JSON array.');
   const clean = [];
+  const missing = new Set();
   for (let i = 0; i < events.length; i++) {
     const e = events[i];
     if (!e || typeof e !== "object" || typeof e.category !== "string" || typeof e.kind !== "string") {
       warnings.push(`Skipped malformed event at index ${i}.`);
       continue;
     }
+    if (e.data && typeof e.data === "object") e.data = resolveContentRefs(e.data, entries, warnings, missing);
     clean.push(e);
   }
   const fromCategories = !files.includes("events.json");
@@ -242,7 +264,7 @@ function loadFolder(dir, archivePath) {
   const entries = new Map();
   const warnings = [];
   for (const f of files) {
-    if (!/\.(json|html?|md|txt|har|png|jpe?g|webp|gif|svg|map)$/i.test(f)) continue;
+    if (!CONTENT_ENTRY_RE.test(f)) continue;
     try {
       entries.set(f, fs.readFileSync(path.join(dir, ...f.split("/"))));
     } catch {

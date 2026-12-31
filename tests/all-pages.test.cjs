@@ -44,7 +44,7 @@ test("export labels originless sessions as Tüm sayfalar and emits a valid HAR c
   const entries = Object.fromEntries(ctx.BBTREXPORT.build(session, []));
   assert.ok(entries["report.html"].includes("Tüm sayfalar"));
   assert.ok(!/>null</.test(entries["report.html"]));
-  assert.ok(entries["ANALIZ.md"].startsWith("# BBTR Web Inspector\nTüm sayfalar\n"));
+  assert.ok(entries["ANALYSIS.md"].startsWith("# BBTR Web Inspector\nTüm sayfalar\n"));
   const har = JSON.parse(entries["network.har"]);
   assert.equal(har.log.creator.version, "8.3.0");
   assert.equal(JSON.parse(entries["session.json"]).origin, null);
@@ -72,6 +72,169 @@ test("export keeps unbounded event files compact to avoid Invalid string length"
   assert.equal(entries["categories/storage.json"], JSON.stringify([events[0]]), "category JSON must stay compact");
   assert.equal(entries["network.har"], JSON.stringify(JSON.parse(entries["network.har"])), "network.har must stay compact");
   assert.ok(!entries["events.json"].includes("\n"), "no pretty-print indentation in events.json");
+});
+
+function exportContext() {
+  const ctx = { console, URL, Date, Map, Set, JSON, Object, Array, String, Number, Math, Error, RegExp, atob, Uint8Array };
+  ctx.BBTRZIP = { create: (entries) => entries };
+  vm.createContext(ctx);
+  vm.runInContext(fs.readFileSync(path.join(ext, "core.js"), "utf8"), ctx);
+  vm.runInContext(fs.readFileSync(path.join(ext, "export.js"), "utf8"), ctx);
+  return ctx;
+}
+
+test("export options filter categories, trim large text and skip oversized events", () => {
+  const ctx = exportContext();
+  const events = [
+    { id: 1, at: 1000, tabId: 1, category: "network", kind: "exchange", data: { method: "POST", url: "https://example.com/api", requestBody: "R".repeat(500), responseBody: "ok" } },
+    { id: 2, at: 1100, tabId: 1, category: "console", kind: "log", data: { text: "K".repeat(200) } },
+    { id: 3, at: 1200, tabId: 1, category: "storage", kind: "indexeddb-data", data: { rows: Array.from({ length: 150 }, (_, i) => i) } },
+    { id: 4, at: 1300, tabId: 1, category: "network", kind: "exchange", data: { method: "GET", url: "https://example.com/small", responseBody: "ok" } }
+  ];
+  const session = { id: "s1", origin: "https://example.com", origins: ["https://example.com"], startedAt: 1000, options: {}, categories: { network: 2, console: 1, storage: 1 } };
+  const entries = Object.fromEntries(ctx.BBTREXPORT.build(session, events, { categories: ["network", "storage"], maxEventBytes: 400, textLimit: 100, report: false, extract: false }));
+  const out = JSON.parse(entries["events.json"]);
+  assert.deepEqual(out.map(e => e.id), [1, 4]);
+  assert.ok(out[0].data.requestBody.startsWith("R".repeat(100)));
+  assert.ok(out[0].data.requestBody.includes("…[BBTR: 400 karakter kısaltıldı]"));
+  assert.ok(!entries["report.html"]);
+  assert.ok(!entries["ANALYSIS.md"]);
+  const summary = JSON.parse(entries["summary.json"]);
+  assert.equal(summary.events, 2);
+  assert.deepEqual(JSON.parse(JSON.stringify(summary.byCategory)), { network: 2 });
+  assert.equal(summary.export.scanned, 4);
+  assert.equal(summary.export.categoryExcluded, 1);
+  assert.equal(summary.export.skippedLarge, 1);
+  assert.equal(summary.export.exported, 2);
+  assert.equal(summary.export.trimmedFields, 1);
+  assert.equal(summary.export.trimmedChars, 400);
+  assert.equal(summary.export.maxEventBytes, 400);
+  assert.equal(summary.export.textLimit, 100);
+  assert.equal(summary.export.report, false);
+  assert.equal(summary.export.extract, false);
+  assert.ok(summary.export.originalBytes > summary.export.exportedBytes);
+  assert.ok(summary.export.originalBytes > 500 + 200 + 300);
+  const sess = JSON.parse(entries["session.json"]);
+  assert.equal(sess.count, 2);
+  assert.equal(sess.export.exported, 2);
+  assert.deepEqual(JSON.parse(JSON.stringify(sess.categories)), { network: 2 });
+  assert.deepEqual(JSON.parse(entries["categories/network.json"]).map(e => e.id), [1, 4]);
+  assert.equal(events[0].data.requestBody.length, 500, "original event data must not be mutated");
+  assert.match(entries["ANALYSIS.md"] || "", /^$/);
+});
+
+test("export extracts DOM and source content once, deduplicates repeats and keeps HAR references", () => {
+  const ctx = exportContext();
+  const domHtml = "<!doctype html><html><body>" + "D".repeat(2000) + "</body></html>";
+  const scriptBody = "console.log('" + "S".repeat(2000) + "');";
+  const events = [
+    { id: 1, at: 1000, tabId: 1, category: "dom", kind: "html", data: { url: "https://example.com/", html: domHtml, length: domHtml.length, truncated: false } },
+    { id: 2, at: 1100, tabId: 1, category: "dom", kind: "html", data: { url: "https://example.com/#b", html: domHtml, length: domHtml.length, truncated: false } },
+    { id: 3, at: 1200, tabId: 1, category: "network", kind: "exchange", data: { method: "GET", url: "https://example.com/app.js", requestHeaders: { accept: "*/*" }, responseHeaders: { "content-type": "application/javascript" }, responseType: "text", requestBody: scriptBody, responseBody: scriptBody, durationMs: 12, status: 200, transport: "fetch" } },
+    { id: 4, at: 1300, tabId: 1, category: "network", kind: "exchange", data: { method: "GET", url: "https://example.com/app.js", requestHeaders: {}, responseHeaders: {}, responseType: "text", responseBody: scriptBody, durationMs: 5, status: 200, transport: "fetch" } }
+  ];
+  const session = { id: "s1", origin: "https://example.com", origins: ["https://example.com"], startedAt: 1000, options: {}, categories: { dom: 2, network: 2 } };
+  const rawEntries = ctx.BBTREXPORT.build(session, events, { categories: ["dom", "network"], maxEventBytes: 0, textLimit: 0, report: false, extract: true });
+  const names = rawEntries.map(([n]) => n);
+  assert.ok(!names.includes("report.html"));
+  assert.ok(!names.includes("ANALYSIS.md"));
+  const entries = Object.fromEntries(rawEntries);
+  const parsed = JSON.parse(entries["events.json"]);
+  const domRefs = parsed.filter(e => e.category === "dom").map(e => e.data.html);
+  assert.equal(typeof domRefs[0], "object");
+  assert.match(domRefs[0].file, /^dom\/[0-9a-f]{64}\.html$/);
+  assert.equal(domRefs[0].sha256, domRefs[1].sha256);
+  assert.equal(domRefs[0].file, domRefs[1].file);
+  assert.equal(domRefs[0].bytes, Buffer.byteLength(domHtml, "utf8"));
+  assert.equal(domRefs[0].length, domHtml.length);
+  assert.equal(domRefs[0].truncated, false);
+  assert.equal(events[0].data.html, domHtml, "original DOM event must not be mutated");
+  assert.equal(Buffer.from(entries[domRefs[0].file]).toString("utf8"), domHtml);
+  const net = parsed.find(e => e.id === 3);
+  assert.equal(typeof net.data.requestBody, "object");
+  assert.match(net.data.requestBody.file, /^sources\/[0-9a-f]{64}\.js$/);
+  assert.equal(net.data.requestBody.file, net.data.responseBody.file);
+  assert.equal(net.data.requestBody.file, parsed.find(e => e.id === 4).data.responseBody.file);
+  assert.equal("length" in net.data.requestBody, false, "source references match {file, bytes, sha256}");
+  assert.equal(names.filter(n => n.startsWith("dom/")).length, 1);
+  assert.equal(names.filter(n => n.startsWith("sources/")).length, 1);
+  assert.equal(Buffer.from(entries[net.data.requestBody.file]).toString("utf8"), scriptBody);
+  const summary = JSON.parse(entries["summary.json"]);
+  assert.equal(summary.export.extractedFields, 5);
+  assert.equal(summary.export.contentFiles, 2);
+  assert.equal(summary.export.contentReused, 3);
+  const sess = JSON.parse(entries["session.json"]);
+  assert.equal(sess.export.contentFiles, 2);
+  assert.equal(sess.export.extract, true);
+  const har = JSON.parse(entries["network.har"]);
+  assert.equal(har.log.entries.length, 2);
+  const withBody = har.log.entries.find(e => e.request.postData);
+  assert.equal(withBody.request.postData._bbtrFile, net.data.requestBody.file);
+  assert.equal(withBody.request.postData.text, undefined);
+  assert.equal(withBody.response.content._bbtrFile, net.data.requestBody.file);
+  assert.equal(withBody.response.content.text, undefined);
+  assert.ok(!entries["events.json"].includes(scriptBody));
+  assert.ok(!entries["events.json"].includes(domHtml));
+});
+
+test("export trims DOM HTML into a truncated reference, keeps reports reference-only and exempts screenshot PNG data", () => {
+  const ctx = exportContext();
+  const screenshot = { id: 9, at: 900, tabId: 1, category: "screenshots", kind: "capture", data: { png: "A".repeat(300) } };
+  const filtered = ctx.BBTREXPORT.filter([screenshot], { categories: ["screenshots"], textLimit: 100, extract: true });
+  assert.equal(filtered.events[0].data.png.length, 300, "screenshot png must not be trimmed");
+  assert.equal(filtered.stats.trimmedFields, 0);
+  const html = "<!doctype html><html><body>" + "Z".repeat(2000) + "</body></html>";
+  const dom = [{ id: 2, at: 1000, tabId: 1, category: "dom", kind: "html", data: { url: "https://example.com/", html, length: html.length, truncated: false } }];
+  const session = { id: "s1", origin: "https://example.com", origins: ["https://example.com"], startedAt: 1000, options: {}, categories: { dom: 1 } };
+  const entries = Object.fromEntries(ctx.BBTREXPORT.build(session, dom, { categories: ["dom"], textLimit: 100, extract: true, report: true }));
+  const out = JSON.parse(entries["events.json"]);
+  const ref = out[0].data.html;
+  const suffix = "…[BBTR: " + (html.length - 100) + " karakter kısaltıldı]";
+  assert.equal(ref.truncated, true);
+  assert.equal(ref.length, 100 + suffix.length);
+  assert.match(ref.file, /^dom\/[0-9a-f]{64}\.html$/);
+  assert.ok(Buffer.from(entries[ref.file]).toString("utf8").endsWith(suffix));
+  assert.equal(dom[0].data.html, html, "original DOM event must not be mutated");
+  assert.equal(dom[0].data.truncated, false, "original capture metadata must not be mutated");
+  const report = entries["report.html"];
+  assert.ok(report && report.includes(ref.file));
+  assert.ok(!report.includes("Z".repeat(100)), "report must not embed extracted raw DOM content");
+  assert.ok(entries["ANALYSIS.md"] && !entries["ANALYSIS.md"].includes("Z".repeat(100)));
+});
+
+test("MCP archive loader resolves extracted dom and source content references", async () => {
+  const archiveMod = await import(pathToFileURL(path.join(mcpDir, "lib", "archive.mjs")).href);
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "bbtr-extract-"));
+  const html = "<html><body>resolved dom</body></html>";
+  const body = "console.log('resolved source');";
+  const session = { id: "s1", origin: "https://example.com", startedAt: 1700000000000, endedAt: 1700000001000, options: {}, categories: {}, count: 2, bytes: 0, dropped: 0, export: { report: false, extract: true } };
+  const events = [
+    { at: 1700000000100, tabId: 1, category: "dom", kind: "html", data: { url: "https://example.com/", length: html.length, html: { file: "dom/abc.html", bytes: html.length, sha256: "abc", length: html.length } } },
+    { at: 1700000000200, tabId: 1, category: "network", kind: "exchange", data: { method: "GET", url: "https://example.com/app.js", responseBody: { file: "sources/def.js", bytes: body.length, sha256: "def", length: body.length } } }
+  ];
+  const zipPath = path.join(tmp, "extracted.zip");
+  fs.writeFileSync(zipPath, makeZip([
+    { name: "session.json", data: JSON.stringify(session) },
+    { name: "summary.json", data: JSON.stringify({ events: 2 }) },
+    { name: "events.json", data: JSON.stringify(events) },
+    { name: "dom/abc.html", data: html },
+    { name: "sources/def.js", data: body }
+  ]));
+  const arc = archiveMod.loadArchive(zipPath);
+  assert.equal(arc.events[0].data.html, html);
+  assert.equal(arc.events[1].data.responseBody, body);
+  assert.ok(!arc.warnings.some(w => /Missing extracted/.test(w)));
+  assert.ok(arc.files.includes("dom/abc.html"));
+  assert.ok(arc.files.includes("sources/def.js"));
+
+  const badPath = path.join(tmp, "missing-ref.zip");
+  fs.writeFileSync(badPath, makeZip([
+    { name: "session.json", data: JSON.stringify(session) },
+    { name: "events.json", data: JSON.stringify([{ at: 1, category: "dom", kind: "html", data: { html: { file: "dom/missing.html", sha256: "x" } } }]) }
+  ]));
+  const bad = archiveMod.loadArchive(badPath);
+  assert.ok(bad.warnings.some(w => /Missing extracted content file "dom\/missing\.html"/.test(w)));
+  assert.equal(typeof bad.events[0].data.html, "object");
 });
 
 function workerHarness(initialTabs) {

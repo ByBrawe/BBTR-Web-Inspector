@@ -118,7 +118,7 @@ node mcp/audit.mjs merged.zip --lang en --format html --out report.html
 | `summary.json` |事件计数、请求/错误统计、中值和 p95 计时 |
 | `events.json` |所有事件（类别、种类、时间戳、选项卡、数据）|
 | `report.html` |交互式 BBTR 查看器，或查看器不可用时的无脚本转义静态报告 |
-| `ANALIZ.md` | Markdown 会话分析（包括敏感数据警告）|
+| `ANALYSIS.md` | Markdown 会话分析（包括敏感数据警告）|
 | `network.har` | HAR 1.2（带有 WebSocket/SSE `_bbtrRealtime` 条目）|
 | `categories/<category>.json` |每个类别的事件（用作加载回退）|
 | `screenshots/<event-id>.png` |屏幕截图（从事件中的数据 URL 中提取）|

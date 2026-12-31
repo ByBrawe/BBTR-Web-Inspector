@@ -118,7 +118,7 @@ ZIP được tiện ích mở rộng tải xuống (hoặc dạng thư mục đ�
 | `summary.json` | Số lượng sự kiện, số liệu thống kê yêu cầu/lỗi, thời gian trung bình và p95 |
 | `events.json` | Tất cả sự kiện (danh mục, loại, dấu thời gian, tab, dữ liệu) |
 | `report.html` | Trình xem BBTR tương tác hoặc báo cáo tĩnh thoát không có tập lệnh khi trình xem không khả dụng |
-| `ANALIZ.md` | Phân tích phiên giảm giá (bao gồm cảnh báo dữ liệu nhạy cảm) |
+| `ANALYSIS.md` | Phân tích phiên giảm giá (bao gồm cảnh báo dữ liệu nhạy cảm) |
 | `network.har` | HAR 1.2 (với các mục WebSocket/SSE `_bbtrRealtime`) |
 | `categories/<category>.json` | Sự kiện cho mỗi danh mục (được sử dụng làm dự phòng tải) |
 | `screenshots/<event-id>.png` | Ảnh chụp màn hình (trích từ URL dữ liệu trong sự kiện) |

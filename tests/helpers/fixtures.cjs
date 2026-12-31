@@ -206,7 +206,7 @@ function writeRichFixture(tempDir) {
   entries.push({ name: "summary.json", data: JSON.stringify({ events: events.length }) });
   entries.push({ name: "events.json", data: JSON.stringify(events) });
   entries.push({ name: "report.html", data: "<!doctype html><title>report</title>" });
-  entries.push({ name: "ANALIZ.md", data: "# analiz" });
+  entries.push({ name: "ANALYSIS.md", data: "# analiz" });
   entries.push({ name: "network.har", data: JSON.stringify({ log: { version: "1.2", entries: [] } }) });
   for (const [cat, rows] of Object.entries(byCat)) entries.push({ name: "categories/" + cat + ".json", data: JSON.stringify(rows) });
   entries.push({ name: "screenshots/1.png", data: Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]), store: true });

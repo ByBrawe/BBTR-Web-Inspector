@@ -146,30 +146,54 @@ test("v8.1 download.js: downloads API success, complete cleanup, error fallback 
   assert.equal(h3.clicks[0].download, "hang.zip");
 });
 
-function partsHarness({ directory = false } = {}) {
+function partsHarness({ directory = false, rows: rowsArg, session: sessionArg, scan, filter } = {}) {
   const buttons = {};
-  for (const id of ["single", "save", "next", "index"]) buttons[id] = { id, disabled: true, hidden: id === "index", textContent: "", onclick: null };
+  for (const id of ["single", "save", "next", "index", "selectAll", "clearAll"]) buttons[id] = { id, disabled: id !== "selectAll" && id !== "clearAll", hidden: id === "index", textContent: "", onclick: null };
   const progress = { textContent: "", className: "" };
   const sessionInfo = { textContent: "" };
   const directoryBox = { hidden: true }, sequentialBox = { hidden: true };
-  const elements = { single: buttons.single, save: buttons.save, next: buttons.next, index: buttons.index, progress, sessionInfo, directoryBox, sequentialBox };
+  const maxEvent = { value: "0", onchange: null };
+  const textLimit = { value: "0", onchange: null };
+  const optReport = { checked: true, onchange: null };
+  const optExtract = { checked: true, onchange: null };
+  const filterSummary = { textContent: "" };
+  const categoryList = { _children: [], _text: "", onchange: null,
+    get children() { return this._children; },
+    get textContent() { return this._text; },
+    set textContent(v) { this._text = v; if (v === "") this._children = []; },
+    appendChild(el) { this._children.push(el); return el; }
+  };
+  const elements = { single: buttons.single, save: buttons.save, next: buttons.next, index: buttons.index, selectAll: buttons.selectAll, clearAll: buttons.clearAll, progress, sessionInfo, directoryBox, sequentialBox, maxEvent, textLimit, optReport, optExtract, filterSummary, categoryList };
   const document = {
     getElementById(id) { return elements[id]; },
-    querySelectorAll(sel) { return sel === "button" ? Object.values(buttons) : []; }
+    querySelectorAll(sel) { return sel === "button" ? Object.values(buttons) : []; },
+    createElement(tag) {
+      return { tag, className: "", textContent: "", value: "", checked: false, type: "", children: [], appendChild(el) { this.children.push(el); return el; } };
+    }
   };
-  const rows = [
+  const rows = rowsArg || [
     { id: 1, at: 1, category: "network", kind: "start", data: {} },
     { id: 2, at: 2, category: "dom", kind: "snapshot", data: {} },
     { id: 3, at: 3, category: "console", kind: "log", data: {} }
   ];
-  const session = { id: "sess1", origin: "https://example.com", startedAt: 1767225600000, endedAt: 1767225660000, count: 3, bytes: 2048, options: {}, categories: {} };
+  const session = sessionArg || { id: "sess1", origin: "https://example.com", startedAt: 1767225600000, endedAt: 1767225660000, count: rows.length, bytes: 2048, options: {}, categories: {} };
   const db = {
     getSession: async id => id === "sess1" ? session : null,
     getEvents: async () => rows.slice(),
     page: async (id, last) => rows.filter(r => r.id > last).slice(0, 2)
   };
+  if (scan) db.scan = async id => (id === "sess1" ? scan : null);
+  const defaultFilter = filter || ((input, opts) => {
+    const cats = Array.isArray(opts?.categories) ? new Set(opts.categories) : null;
+    const events = input.filter(e => !cats || cats.has(e.category)).map(e => ({ ...e, data: { ...e.data } }));
+    const excluded = input.length - events.length;
+    return { events, stats: { scanned: input.length, categoryExcluded: excluded, skippedLarge: 0, exported: events.length, trimmedFields: 0, trimmedChars: 0, originalBytes: 0, exportedBytes: 0, extractedFields: 0, contentFiles: 0, contentReused: 0, contentBytes: 0 } };
+  });
   const buildCalls = [];
-  const BBTREXPORT = { build(s, r) { buildCalls.push({ s, r }); return new Blob([JSON.stringify({ part: s.part, rows: r })], { type: "application/zip" }); } };
+  const BBTREXPORT = {
+    filter(input, opts) { return defaultFilter(input, opts); },
+    build(s, r, o) { buildCalls.push({ s, r, o }); return new Blob([JSON.stringify({ part: s.part, rows: r })], { type: "application/zip" }); }
+  };
   const downloads = [];
   const BBTRDownload = { download: async (blob, filename) => { downloads.push({ blob, filename }); return { ok: true, method: "anchor" }; } };
   const window = {};
@@ -185,8 +209,7 @@ function partsHarness({ directory = false } = {}) {
     })
   };
   if (directory) window.showDirectoryPicker = async () => rootHandle;
-  let search = "?id=sess1";
-  const location = { get search() { return search; }, set search(v) { search = v; }, href: "chrome-extension://x/parts.html" };
+  const location = { search: "?id=sess1", href: "chrome-extension://x/parts.html" };
   const ctx = {
     document, window, location, URLSearchParams, TextEncoder, Blob, console, Promise, Error, String, JSON, Date, Math, Object, Array, Map, Set, Uint8Array,
     BBTRDB: db, BBTREXPORT, BBTRDownload, setTimeout, clearTimeout
@@ -194,7 +217,7 @@ function partsHarness({ directory = false } = {}) {
   ctx.globalThis = ctx;
   vm.createContext(ctx);
   vm.runInContext(fs.readFileSync(root + "parts.js", "utf8"), ctx);
-  return { ctx, buttons, elements, progress, sessionInfo, downloads, buildCalls, files, rows, session };
+  return { ctx, buttons, elements, progress, sessionInfo, downloads, buildCalls, files, rows, session, categoryList, filterSummary };
 }
 
 test("v8.1 parts mobile fallback: sequential per-tap ZIP downloads and index.json", async () => {
@@ -281,4 +304,135 @@ test("v8.1 parts directory mode: writes part files and index.json", async () => 
   assert.equal(index.events, 3);
   assert.match(h.progress.textContent, /2 parça kaydedildi\. Toplam 3 olay/);
   assert.equal(h.buttons.save.disabled, false);
+});
+
+function categoryScan() {
+  return {
+    total: { count: 3, bytes: 2048, extract: 2 },
+    categories: {
+      network: { count: 1, bytes: 1000, extract: 1, over: {}, strings: {} },
+      dom: { count: 1, bytes: 500, extract: 1, over: {}, strings: {} },
+      console: { count: 1, bytes: 548, extract: 0, over: {}, strings: {} }
+    }
+  };
+}
+function categoryCheckbox(h, name) {
+  const row = h.categoryList.children.find(l => l.children[1] && l.children[1].textContent.startsWith(name + " · "));
+  return row && row.children[0];
+}
+
+test("export filters: category selection, zero-selection guard, sequential empty pages and index summary", async () => {
+  const h = partsHarness({ directory: false, scan: categoryScan() });
+  await new Promise(r => setTimeout(r, 5));
+  assert.equal(h.categoryList.children.length, 3);
+  assert.equal(h.buttons.single.disabled, false);
+  assert.match(h.filterSummary.textContent, /Seçili: 3 \/ 3 olay/);
+  h.buttons.clearAll.onclick();
+  assert.equal(h.buttons.single.disabled, true);
+  assert.equal(h.buttons.save.disabled, true);
+  assert.equal(h.buttons.next.disabled, true);
+  assert.equal(h.buttons.index.disabled, true);
+  assert.match(h.filterSummary.textContent, /Hiç kategori seçilmedi/);
+  assert.ok(categoryCheckbox(h, "network") && !categoryCheckbox(h, "network").checked);
+
+  const cb = categoryCheckbox(h, "network");
+  cb.checked = true;
+  cb.onchange();
+  assert.equal(h.buttons.next.disabled, false);
+  assert.match(h.filterSummary.textContent, /Seçili: 1 \/ 3 olay/);
+  assert.match(h.filterSummary.textContent, /Ayrı dosya\/tekrar alanı: ~1/);
+
+  await h.buttons.next.onclick();
+  assert.equal(h.downloads.length, 1);
+  assert.equal(h.buildCalls.length, 1);
+  assert.equal(h.buildCalls[0].r.length, 1);
+  assert.equal(h.buildCalls[0].r[0].category, "network");
+  assert.deepEqual(Array.from(h.buildCalls[0].o.categories), ["network"]);
+  assert.equal(h.buildCalls[0].o.report, true);
+  assert.equal(h.buildCalls[0].o.extract, true);
+  const part = JSON.parse(await h.downloads[0].blob.text());
+  assert.equal(part.rows.length, 1);
+  assert.equal(part.rows[0].category, "network");
+
+  // The next raw page contains only excluded console events; it must be skipped without an empty ZIP.
+  await h.buttons.next.onclick();
+  assert.equal(h.downloads.length, 1);
+  assert.equal(h.buttons.next.hidden, true);
+  assert.equal(h.buttons.index.hidden, false);
+  assert.match(h.progress.textContent, /1 parça indirildi\. Toplam 1 olay/);
+  await h.buttons.index.onclick();
+  const index = JSON.parse(await h.downloads[1].blob.text());
+  assert.equal(index.parts, 1);
+  assert.equal(index.events, 1);
+  assert.equal(index.scannedEvents, 3);
+  assert.deepEqual(Array.from(index.filter.categories), ["network"]);
+  assert.equal(index.filter.categoryExcluded, 2);
+  assert.equal(index.filter.exported, 1);
+});
+
+test("export filters: single ZIP passes mode options and filtered rows", async () => {
+  const h = partsHarness({ directory: false, scan: categoryScan() });
+  await new Promise(r => setTimeout(r, 5));
+  h.elements.maxEvent.value = "262144";
+  h.elements.textLimit.value = "65536";
+  h.elements.optReport.checked = false;
+  h.elements.optExtract.checked = false;
+  h.elements.maxEvent.onchange();
+  h.elements.textLimit.onchange();
+  h.elements.optExtract.onchange();
+  assert.doesNotMatch(h.filterSummary.textContent, /Ayrı dosya\/tekrar alanı/);
+  const cb = categoryCheckbox(h, "dom");
+  cb.checked = false;
+  cb.onchange(); // changes only dom; network+console remain? we want only network -> clear then select
+  h.buttons.clearAll.onclick();
+  const net = categoryCheckbox(h, "network");
+  net.checked = true;
+  net.onchange();
+  await h.buttons.single.onclick();
+  assert.equal(h.downloads.length, 1);
+  const call = h.buildCalls.at(-1);
+  assert.equal(call.s.id, "sess1");
+  assert.equal(call.r.length, 1);
+  assert.equal(call.r[0].category, "network");
+  assert.deepEqual(Array.from(call.o.categories), ["network"]);
+  assert.equal(call.o.maxEventBytes, 262144);
+  assert.equal(call.o.textLimit, 65536);
+  assert.equal(call.o.report, false);
+  assert.equal(call.o.extract, false);
+});
+
+test("export filters: folder mode skips empty filtered pages and writes filtered index", async () => {
+  const rows = [
+    { id: 1, at: 1, category: "network", kind: "start", data: {} },
+    { id: 2, at: 2, category: "console", kind: "log", data: {} },
+    { id: 3, at: 3, category: "network", kind: "complete", data: {} },
+    { id: 4, at: 4, category: "dom", kind: "html", data: { html: "<p>x</p>" } }
+  ];
+  const session = { id: "sess1", origin: "https://example.com", startedAt: 1767225600000, endedAt: 1767225660000, count: 4, bytes: 4096, options: {}, categories: {} };
+  const scan = {
+    total: { count: 4, bytes: 4096 },
+    categories: {
+      network: { count: 2, bytes: 2000, over: {}, strings: {} },
+      console: { count: 1, bytes: 1000, over: {}, strings: {} },
+      dom: { count: 1, bytes: 1096, over: {}, strings: {} }
+    }
+  };
+  const h = partsHarness({ directory: true, rows, session, scan });
+  await new Promise(r => setTimeout(r, 5));
+  h.buttons.clearAll.onclick();
+  const cb = categoryCheckbox(h, "dom");
+  cb.checked = true;
+  cb.onchange();
+  await h.buttons.save.onclick();
+  assert.deepEqual(Object.keys(h.files).sort(), ["index.json", "part-00001.zip"]);
+  const index = JSON.parse(h.files["index.json"]);
+  assert.equal(index.parts, 1);
+  assert.equal(index.events, 1);
+  assert.equal(index.scannedEvents, 4);
+  assert.equal(index.filter.categoryExcluded, 3);
+  assert.equal(index.filter.exported, 1);
+  assert.equal(h.buildCalls.length, 1);
+  assert.equal(h.buildCalls[0].r.length, 1);
+  assert.equal(h.buildCalls[0].r[0].category, "dom");
+  assert.match(h.progress.textContent, /1 parça kaydedildi\. Toplam 1 olay/);
 });

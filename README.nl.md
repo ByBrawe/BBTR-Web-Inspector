@@ -118,7 +118,7 @@ De ZIP die door de extensie wordt gedownload (of de uitgepakte mapvorm) bevat:
 | `summary.json` | Gebeurtenistellingen, verzoek-/foutstatistieken, mediaan en p95-timing |
 | `events.json` | Alle evenementen (categorie, soort, tijdstempel, tabblad, gegevens) |
 | `report.html` | Interactieve BBTR-viewer, of een scriptvrij ontsnapt statisch rapport wanneer de viewer niet beschikbaar is |
-| `ANALIZ.md` | Analyse van prijsverlagingssessies (inclusief waarschuwing voor gevoelige gegevens) |
+| `ANALYSIS.md` | Analyse van prijsverlagingssessies (inclusief waarschuwing voor gevoelige gegevens) |
 | `network.har` | HAR 1.2 (met WebSocket/SSE `_bbtrRealtime`-vermeldingen) |
 | `categories/<category>.json` | Gebeurtenissen per categorie (gebruikt als terugval bij laden) |
 | `screenshots/<event-id>.png` | Schermafbeeldingen (geëxtraheerd uit gegevens-URL's in gebeurtenissen) |

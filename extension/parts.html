@@ -3,6 +3,15 @@
 <h1>Parçalı aktarım</h1>
 <p id="sessionInfo" class="hint">Oturum yükleniyor…</p>
 <p class="hint">Her parça kendi raporu olan bağımsız bir ZIP dosyasıdır. Çok büyük oturumlarda tek ZIP yerine parçaları indir. İşlem bitene kadar sekmeyi açık tut.</p>
+<section id="filters" class="filter-box" aria-labelledby="filtersTitle">
+  <div class="filter-head"><span id="filtersTitle" class="section-title">Aktarım filtreleri</span><span class="filter-actions"><button id="selectAll" class="text-button" type="button">Tümünü seç</button><button id="clearAll" class="text-button" type="button">Temizle</button></span></div>
+  <div id="categoryList" class="category-list" aria-live="polite"><p class="hint">Kategoriler hesaplanıyor…</p></div>
+  <label class="opt">Olay boyutu sınırı <select id="maxEvent"><option value="0">Kapalı</option><option value="262144">256 KB</option><option value="1048576">1 MB</option><option value="5242880">5 MB</option></select></label>
+  <label class="opt">Metin alanlarını kısalt <select id="textLimit"><option value="0">Kapalı</option><option value="16384">16 KB</option><option value="65536">64 KB</option><option value="262144">256 KB</option></select></label>
+  <label class="opt"><input id="optReport" type="checkbox" checked> Rapor oluştur (report.html + ANALYSIS.md)</label>
+  <label class="opt"><input id="optExtract" type="checkbox" checked> Büyük metinleri ayrı dosyalara yaz ve tekrarları ayıkla</label>
+  <p id="filterSummary" class="hint" aria-live="polite"></p>
+</section>
 <button id="single" class="primary" disabled>Tek ZIP indir</button>
 <div id="directoryBox" hidden><p class="hint">Bu tarayıcı klasör seçimini destekliyor. Parçalar seçtiğin klasörün içine yazılır.</p><button id="save" class="primary" disabled>Klasörü seç ve aktar</button></div>
 <div id="sequentialBox" hidden><p class="hint sensitive">Bu tarayıcı klasör seçimini desteklemiyor. Her dokunuşta bir sonraki parça hazırlanır ve indirilir; böylece tarayıcı birden fazla otomatik indirmeyi engellemez.</p><button id="next" class="primary" disabled>1. parçayı indir</button><button id="index" class="secondary" hidden disabled>index.json indir</button></div>

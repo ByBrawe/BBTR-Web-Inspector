@@ -118,7 +118,7 @@ Die von der Erweiterung heruntergeladene ZIP-Datei (oder ihr extrahiertes Ordner
 | `summary.json` | Ereignisanzahl, Anforderungs-/Fehlerstatistiken, Median und p95-Timings |
 | `events.json` | Alle Ereignisse (Kategorie, Art, Zeitstempel, Tab, Daten) |
 | `report.html` | Interaktiver BBTR-Viewer oder ein skriptfreier maskierter statischer Bericht, wenn der Viewer nicht verfügbar ist |
-| `ANALIZ.md` | Markdown-Sitzungsanalyse (einschließlich Warnung vor sensiblen Daten) |
+| `ANALYSIS.md` | Markdown-Sitzungsanalyse (einschließlich Warnung vor sensiblen Daten) |
 | `network.har` | HAR 1.2 (mit WebSocket/SSE `_bbtrRealtime`-Einträgen) |
 | `categories/<category>.json` | Ereignisse pro Kategorie (wird als Lade-Fallback verwendet) |
 | `screenshots/<event-id>.png` | Screenshots (extrahiert aus Daten-URLs in Ereignissen) |

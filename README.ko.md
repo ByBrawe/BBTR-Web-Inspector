@@ -118,7 +118,7 @@ node mcp/audit.mjs merged.zip --lang en --format html --out report.html
 | `summary.json` | 이벤트 수, 요청/오류 통계, 중앙값 및 p95 타이밍 |
 | `events.json` | 모든 이벤트(카테고리, 종류, 타임스탬프, 탭, 데이터) |
 | `report.html` | 대화형 BBTR 뷰어 또는 뷰어를 사용할 수 없는 경우 스크립트가 필요 없는 이스케이프된 정적 보고서 |
-| `ANALIZ.md` | 마크다운 세션 분석(민감한 데이터 경고 포함) |
+| `ANALYSIS.md` | 마크다운 세션 분석(민감한 데이터 경고 포함) |
 | `network.har` | HAR 1.2(WebSocket/SSE `_bbtrRealtime` 항목 포함) |
 | `categories/<category>.json` | 카테고리별 이벤트(폴백 로딩으로 사용) |
 | `screenshots/<event-id>.png` | 스크린샷(이벤트의 데이터 URL에서 추출) |

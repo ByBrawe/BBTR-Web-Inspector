@@ -118,7 +118,7 @@ The ZIP downloaded by the extension (or its extracted folder form) contains:
 | `summary.json` | Event counts, request/error stats, median and p95 timings |
 | `events.json` | All events (category, kind, timestamp, tab, data) |
 | `report.html` | Interactive BBTR viewer, or a script-free escaped static report when the viewer is unavailable |
-| `ANALIZ.md` | Markdown session analysis (including sensitive-data warning) |
+| `ANALYSIS.md` | Markdown session analysis (including sensitive-data warning) |
 | `network.har` | HAR 1.2 (with WebSocket/SSE `_bbtrRealtime` entries) |
 | `categories/<category>.json` | Events per category (used as loading fallback) |
 | `screenshots/<event-id>.png` | Screenshots (extracted from data URLs in events) |

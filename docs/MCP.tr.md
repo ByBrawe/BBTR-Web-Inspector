@@ -312,7 +312,7 @@ Arşiv bir ZIP dosyası veya klasördür. ZIP yükleyici:
 - Öncelikle `session.json`, `events.json` ve `summary.json` okur. `events.json` yoksa veya bozuksa `categories/*.json` dosyalarından olayları birleştirmeye çalışır.
 - Klasör arşivlerinde de aynı mantık uygulanır.
 
-Beklenen girdiler: `session.json`, `summary.json`, `events.json`, `report.html`, `ANALIZ.md`, `network.har`, `categories/<kategori>.json`, `screenshots/<id>.png`. Adres alanları boş bırakılan tüm sayfalar oturumları `session.json` içinde `origin: null` ve `origins: []` saklar; yükleyici bu biçimi kabul eder ve oturum origin'i yoksa denetimin origin'e bağlı kontrolleri atlanır. Ekran görüntüleri ve bazı alanlar eksikse araçlar mevcut veriyle çalışır ve eksikliği belirtir.
+Beklenen girdiler: `session.json`, `summary.json`, `events.json`, `network.har`, `categories/<kategori>.json`, `screenshots/<id>.png`. Rapor oluşturma kapalıyken `report.html` ve `ANALYSIS.md` bulunmayabilir; eski arşivlerde `ANALIZ.md` kullanılabilir ve okunmaya devam eder. Büyük içerik çıkarma açıksa olaylar `dom/<sha256>.html` ve `sources/<sha256>.<uzantı>` altındaki içerik-adresli dosyalara `{file, bytes, sha256}` referansı verir; yükleyici bu referansları arşivden çözümler ve dosya eksikse uyarı verir. Adres alanları boş bırakılan tüm sayfalar oturumları `session.json` içinde `origin: null` ve `origins: []` saklar; yükleyici bu biçimi kabul eder ve oturum origin'i yoksa denetimin origin'e bağlı kontrolleri atlanır. Ekran görüntüleri ve bazı alanlar eksikse araçlar mevcut veriyle çalışır ve eksikliği belirtir.
 
 Büyük oturumlarda eklentinin parçalı dışa aktarımı (`index.json` + `part-00001.zip`, ...) tek bir arşiv değildir; önce birleştirin:
 
