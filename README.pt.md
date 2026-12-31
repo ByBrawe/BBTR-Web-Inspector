@@ -25,7 +25,7 @@ BBTR Web Inspector é uma extensão do Chrome Manifest V3 que registra uma sess�
 
 ## Destaques
 
-- **4 modos de captura** — `hafif` (leve), `dengeli` (balanceado), `derin` (profundo) e o padrão `klon` (clone). Os modos alteram apenas os orçamentos de linha, tamanho e tempo; 21 alternâncias de recursos e 8 opções de dados confidenciais permanecem independentes.
+- **4 modos de captura** — **Leve**, **Equilibrado**, **Profundo** e o padrão **Clone**. Os modos alteram apenas os orçamentos de linha, tamanho e tempo; 21 alternâncias de recursos e 8 opções de dados confidenciais permanecem independentes.
 - **Endereço opcional do projeto** — os campos de endereço pop-up começam vazios. Deixe-os em branco para registrar todas as páginas e guias HTTP(S); insira endereços para limitar a captura a essas origens.
 - **Iniciar em uma nova janela do Chrome** — a opção padrão abre uma nova janela do Chrome quando a gravação é iniciada, e as guias HTTP(S) abertas lá (ou posteriormente) ingressam na sessão automaticamente.
 - **Captura de sessão abrangente** — solicitações HTTP(S), corpos e cabeçalhos de busca/XHR, eventos WebSocket/SSE, exportação HAR 1.2, snapshot DOM/HTML, campos de formulário e envios, localStorage/sessionStorage, sinalizadores de cookies (com valores opcionais), IndexedDB, armazenamento em cache, OPFS, Service Workers, Web Locks, desempenho, console e logs de erros, capturas de tela.
@@ -80,7 +80,7 @@ Traduções README: [English](README.md) · [Türkçe](README.tr.md) · [Deutsch
 4. **Abrir uma nova janela do Chrome quando a gravação começar** está marcado por padrão. Clicar em **Iniciar gravação** abre uma nova janela do Chrome; as páginas que você abre lá ou em guias HTTP(S) posteriores são registradas. Desmarque para continuar trabalhando nas guias existentes. Durante a gravação, você pode usar **Capturar uma captura de tela desta guia** para anexar uma captura de tela da guia atual.
 5. Clique em **Parar gravação**. Na lista **Arquivo da sessão**, use **Baixar ZIP** para baixar o arquivo; **Excluir** remove a gravação local. As sessões de todas as páginas são listadas como **Todas as páginas**.
 
-> Os rótulos pop-up acima são traduzidos para o inglês para facilitar a leitura; a UI pop-up atual vem com rótulos turcos (por exemplo **Kaydı başlat**).
+> Os rótulos pop-up acima estão localizados para facilitar a leitura; a interface pop-up ao vivo atualmente vem com rótulos turcos.
 
 **Sessões grandes.** Quando uma sessão excede o limite de evento ou tamanho, a extensão abre sua página de download (`parts.html`). A partir daí você pode baixar um único ZIP, gravar partes e `index.json` em uma pasta em navegadores que suportam `showDirectoryPicker` ou baixar arquivos sequencialmente. Para mesclar partes da pasta em um arquivo ZIP64 que o servidor MCP/CLI possa ler:
 
@@ -97,10 +97,10 @@ Os modos alteram apenas limites e tempos limite. Alternadores de recursos (21 op
 
 | Modo | Melhor para | IndexadoDB | DOM HTML / nós | Estrutura | Tempo limite |
 | --- | --- | --- | --- | --- | --- |
-| `hafif` (leve) | Capturas rápidas e com poucos recursos | 15 bancos de dados · 60 linhas de depuração | 150KB/800 | 60 componentes · 12 ganchos · Próximos dados 30 KB | 3000ms |
-| `dengeli` (balanceado) | Desenvolvimento e depuração diários | 40 bancos de dados · 120 linhas de depuração | 300KB/1200 | 120 componentes · 25 ganchos · Próximos dados 60 KB | 5000ms |
-| `derin` (profundo) | SPAs complexos e páginas com muitos dados | 50 bancos de dados · 160 linhas de depuração | 400KB/1600 | 180 componentes · 40 ganchos · Próximos dados 100 KB | 7000ms |
-| `klon` (clone) **(padrão)** | Arquivo mais completo | 60 bancos de dados · 200 linhas de depuração | 500KB/2000 | 240 componentes · 50 ganchos · Próximos dados 160 KB | 10.000ms |
+| Luz | Capturas rápidas e com poucos recursos | 15 bancos de dados · 60 linhas de depuração | 150KB/800 | 60 componentes · 12 ganchos · Próximos dados 30 KB | 3000ms |
+| Equilibrado | Desenvolvimento e depuração diários | 40 bancos de dados · 120 linhas de depuração | 300KB/1200 | 120 componentes · 25 ganchos · Próximos dados 60 KB | 5000ms |
+| Profundo | SPAs complexos e páginas com muitos dados | 50 bancos de dados · 160 linhas de depuração | 400KB/1600 | 180 componentes · 40 ganchos · Próximos dados 100 KB | 7000ms |
+| Clonar **(padrão)** | Arquivo mais completo | 60 bancos de dados · 200 linhas de depuração | 500KB/2000 | 240 componentes · 50 ganchos · Próximos dados 160 KB | 10.000ms |
 
 Orçamentos adicionais (linhas IndexedDB, armazenamento em cache, OPFS, intervalo de snapshot da estrutura) são definidos na tabela `CAPTURE_MODES` em `extension/core.js` e verificados por `tests/extension-v82.test.cjs`.
 

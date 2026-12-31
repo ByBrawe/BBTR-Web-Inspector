@@ -25,7 +25,7 @@ BBTR Web Inspector es una extensión de Chrome Manifest V3 que registra una sesi
 
 ## Reflejos
 
-- **4 modos de captura**: `hafif` (ligero), `dengeli` (equilibrado), `derin` (profundo) y el `klon` predeterminado (clon). Los modos cambian sólo los presupuestos de fila, tamaño y tiempo; 21 alternancias de funciones y 8 opciones de datos confidenciales permanecen independientes.
+- **4 modos de captura**: **Ligero**, **Equilibrado**, **Profundo** y el predeterminado **Clonar**. Los modos cambian sólo los presupuestos de fila, tamaño y tiempo; 21 alternancias de funciones y 8 opciones de datos confidenciales permanecen independientes.
 - **Dirección de proyecto opcional**: los campos de dirección emergente comienzan vacíos. Déjelos en blanco para registrar todas las páginas y pestañas HTTP(S); introduzca direcciones para limitar la captura a esos orígenes.
 - **Comenzar en una nueva ventana de Chrome**: la opción predeterminada abre una nueva ventana de Chrome cuando comienza la grabación, y las pestañas HTTP(S) abiertas allí (o más tarde) se unen a la sesión automáticamente.
 - **Captura de sesión completa**: solicitudes HTTP(S), cuerpos y encabezados de recuperación/XHR, eventos WebSocket/SSE, exportación HAR 1.2, instantánea DOM/HTML, campos y envíos de formulario, almacenamiento local/almacenamiento de sesiones, indicadores de cookies (con valores opcionales), IndexedDB, almacenamiento en caché, OPFS, trabajadores de servicios, bloqueos web, rendimiento, registros de errores y de consola, capturas de pantalla.
@@ -80,7 +80,7 @@ Léame traducciones: [English](README.md) · [Türkçe](README.tr.md) · [Deutsc
 4. **Abrir una nueva ventana de Chrome cuando comience la grabación** está marcado de forma predeterminada. Al hacer clic en **Iniciar grabación** se abre una nueva ventana de Chrome; Se registran las páginas que abre allí o en pestañas HTTP(S) posteriores. Desmárquelo para seguir trabajando en sus pestañas existentes. Durante la grabación, puede utilizar **Capturar una captura de pantalla de esta pestaña** para adjuntar una captura de pantalla de la pestaña actual.
 5. Haga clic en **Detener grabación**. En la lista **Archivo de sesión**, utilice **Descargar ZIP** para descargar el archivo; **Eliminar** elimina la grabación local. Las sesiones de todas las páginas aparecen como **Todas las páginas**.
 
-> Las etiquetas emergentes anteriores están traducidas al inglés para facilitar su lectura; la interfaz de usuario emergente actual se envía con etiquetas turcas (por ejemplo, **Kaydı başlat**).
+> Las etiquetas emergentes anteriores están traducidas para facilitar la lectura; La interfaz de usuario emergente en vivo actualmente se envía con etiquetas turcas.
 
 **Sesiones grandes.** Cuando una sesión excede el umbral de evento o tamaño, la extensión abre su página de descarga (`parts.html`). Desde allí puede descargar un único ZIP, escribir partes y `index.json` en una carpeta en navegadores que admitan `showDirectoryPicker` o descargar archivos secuencialmente. Para fusionar partes de una carpeta en un archivo ZIP64 que el servidor MCP/CLI pueda leer:
 
@@ -97,10 +97,10 @@ Los modos cambian solo los límites y los tiempos de espera. Las funciones alter
 
 | Modo | Lo mejor para | DB indexado | DOM HTML/nodos | Marco | Tiempo de espera |
 | --- | --- | --- | --- | --- | --- |
-| `hafif` (ligero) | Capturas rápidas y con pocos recursos | 15 bases de datos · 60 filas de depuración | 150 KB / 800 | 60 componentes · 12 ganchos · Datos siguientes 30 KB | 3000 ms |
-| `dengeli` (equilibrado) | Desarrollo y depuración diarios | 40 bases de datos · 120 filas de depuración | 300 KB / 1200 | 120 componentes · 25 ganchos · Datos siguientes 60 KB | 5000 ms |
-| `derin` (profundo) | SPA complejos y páginas con gran cantidad de datos | 50 bases de datos · 160 filas de depuración | 400 KB / 1600 | 180 componentes · 40 ganchos · Datos siguientes 100 KB | 7000 ms |
-| `klon` (clon) **(predeterminado)** | Archivo más completo | 60 bases de datos · 200 filas de depuración | 500 KB / 2000 | 240 componentes · 50 ganchos · Datos siguientes 160 KB | 10000 ms |
+| Luz | Capturas rápidas y con pocos recursos | 15 bases de datos · 60 filas de depuración | 150 KB / 800 | 60 componentes · 12 ganchos · Datos siguientes 30 KB | 3000 ms |
+| Equilibrado | Desarrollo y depuración diarios | 40 bases de datos · 120 filas de depuración | 300 KB / 1200 | 120 componentes · 25 ganchos · Datos siguientes 60 KB | 5000 ms |
+| Profundo | SPA complejos y páginas con gran cantidad de datos | 50 bases de datos · 160 filas de depuración | 400 KB / 1600 | 180 componentes · 40 ganchos · Datos siguientes 100 KB | 7000 ms |
+| Clonar **(predeterminado)** | Archivo más completo | 60 bases de datos · 200 filas de depuración | 500 KB / 2000 | 240 componentes · 50 ganchos · Datos siguientes 160 KB | 10000 ms |
 
 Los presupuestos adicionales (filas IndexedDB, almacenamiento en caché, OPFS, intervalo de instantáneas del marco) se definen en la tabla `CAPTURE_MODES` en `extension/core.js` y `tests/extension-v82.test.cjs` los verifica.
 

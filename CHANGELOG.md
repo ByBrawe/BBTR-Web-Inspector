@@ -26,7 +26,7 @@ All notable changes to BBTR Web Inspector are documented in this file. The forma
 
 ### Extension
 
-- Added four capture modes — `hafif` (light), `dengeli` (balanced), `derin` (deep) and `klon` (clone, default) — that adjust IndexedDB, Cache Storage, OPFS, HTML/DOM, framework snapshot and extension timeout budgets. Feature checkboxes and the 8 sensitive-data options stay independent in every mode.
+- Added four capture modes — Light, Balanced, Deep and Clone (default) — that adjust IndexedDB, Cache Storage, OPFS, HTML/DOM, framework snapshot and extension timeout budgets. Feature checkboxes and the 8 sensitive-data options stay independent in every mode.
 - Added `hookKinds` (`state`, `ref`, `effect`, `callback`, `memo`) to React hook capture.
 - Added Next.js Pages Router state extraction from `#__NEXT_DATA__` (bounded by mode `nextDataMax`).
 - Widened the popup layout for the capture mode selector, option groups and session archive list.

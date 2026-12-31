@@ -25,7 +25,7 @@ BBTR Web Inspector è un'estensione Chrome Manifest V3 che registra una sessione
 
 ## Punti salienti
 
-- **4 modalità di acquisizione**: `hafif` (leggera), `dengeli` (bilanciata), `derin` (profonda) e `klon` predefinita (clone). Le modalità cambiano solo i budget di riga, dimensione e tempo; 21 opzioni di attivazione/disattivazione delle funzionalità e 8 opzioni per i dati sensibili rimangono indipendenti.
+- **4 modalità di acquisizione**: **Leggera**, **Bilanciata**, **Profonda** e la modalità predefinita **Clone**. Le modalità cambiano solo i budget di riga, dimensione e tempo; 21 opzioni di attivazione/disattivazione delle funzionalità e 8 opzioni per i dati sensibili rimangono indipendenti.
 - **Indirizzo progetto facoltativo**: i campi dell'indirizzo popup iniziano vuoti. Lasciarli vuoti per registrare tutte le pagine e le schede HTTP(S); inserire gli indirizzi per limitare l'acquisizione a quelle origini.
 - **Avvia in una nuova finestra di Chrome**: l'opzione predefinita apre una nuova finestra di Chrome all'avvio della registrazione e le schede HTTP(S) aperte lì (o successivamente) si uniscono automaticamente alla sessione.
 - **Acquisizione completa della sessione**: richieste HTTP(S), corpi e intestazioni fetch/XHR, eventi WebSocket/SSE, esportazione HAR 1.2, snapshot DOM/HTML, campi e invii modulo, localStorage/sessionStorage, flag cookie (con valori facoltativi), IndexedDB, archiviazione cache, OPFS, Service Worker, Web Locks, prestazioni, console e log degli errori, screenshot.
@@ -80,7 +80,7 @@ Traduzioni README: [English](README.md) · [Türkçe](README.tr.md) · [Deutsch]
 4. **Apri una nuova finestra di Chrome all'avvio della registrazione** è selezionato per impostazione predefinita. Facendo clic su **Avvia registrazione** si apre una nuova finestra di Chrome; vengono registrate le pagine che apri lì o nelle schede HTTP(S) successive. Deselezionalo per continuare a lavorare nelle schede esistenti. Durante la registrazione puoi utilizzare **Cattura uno screenshot di questa scheda** per allegare uno screenshot della scheda corrente.
 5. Fai clic su **Interrompi registrazione**. Nell'elenco **Archivio sessioni**, utilizza **Scarica ZIP** per scaricare l'archivio; **Elimina** rimuove la registrazione locale. Le sessioni di tutte le pagine sono elencate come **Tutte le pagine**.
 
-> Le etichette popup sopra sono tradotte in inglese per facilitarne la leggibilità; l'attuale interfaccia utente popup viene fornita con etichette turche (ad esempio **Kaydı başlat**).
+> Le etichette popup sopra sono localizzate per garantire la leggibilità; l'interfaccia utente popup live viene attualmente fornita con etichette turche.
 
 **Sessioni di grandi dimensioni.** Quando una sessione supera la soglia dell'evento o della dimensione, l'estensione apre la relativa pagina di download (`parts.html`). Da lì puoi scaricare un singolo ZIP, scrivere parti e `index.json` in una cartella nei browser che supportano `showDirectoryPicker` o scaricare i file in sequenza. Per unire parti di cartelle in un unico archivio ZIP64 che il server MCP/CLI può leggere:
 
@@ -97,10 +97,10 @@ Le modalità cambiano solo i limiti e i timeout. I commutatori di funzionalità 
 
 | Modalità | Ideale per | DB indicizzato | DOM HTML/nodi | Quadro | Timeout |
 | --- | --- | --- | --- | --- | --- |
-| `hafif` (chiaro) | Acquisizioni veloci e con poche risorse | 15 DB · 60 righe di debug | 150KB / 800 | 60 componenti · 12 ganci · Dati successivi 30 KB | 3000ms |
-| `dengeli` (bilanciato) | Sviluppo e debug quotidiano | 40 DB · 120 righe di debug | 300KB / 1200 | 120 componenti · 25 ganci · Dati successivi 60 KB | 5000ms |
-| `derin` (profondo) | SPA complesse e pagine ad alto contenuto di dati | 50 DB · 160 righe di debug | 400KB / 1600 | 180 componenti · 40 ganci · Dati successivi 100 KB | 7000ms |
-| `klon` (clone) **(predefinito)** | Archivio più completo | 60 DB · 200 righe di debug | 500KB / 2000 | 240 componenti · 50 ganci · Dati successivi 160 KB | 10000ms |
+| Luce | Acquisizioni veloci e con poche risorse | 15 DB · 60 righe di debug | 150KB / 800 | 60 componenti · 12 ganci · Dati successivi 30 KB | 3000ms |
+| Equilibrato | Sviluppo e debug quotidiano | 40 DB · 120 righe di debug | 300KB / 1200 | 120 componenti · 25 ganci · Dati successivi 60 KB | 5000ms |
+| Profondo | SPA complesse e pagine ad alto contenuto di dati | 50 DB · 160 righe di debug | 400KB / 1600 | 180 componenti · 40 ganci · Dati successivi 100 KB | 7000ms |
+| Clona **(predefinito)** | Archivio più completo | 60 DB · 200 righe di debug | 500KB / 2000 | 240 componenti · 50 ganci · Dati successivi 160 KB | 10000ms |
 
 Budget aggiuntivi (righe IndexedDB, archiviazione cache, OPFS, intervallo snapshot del framework) sono definiti nella tabella `CAPTURE_MODES` in `extension/core.js` e verificati da `tests/extension-v82.test.cjs`.
 

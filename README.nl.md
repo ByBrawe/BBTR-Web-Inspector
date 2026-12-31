@@ -25,7 +25,7 @@ BBTR Web Inspector is een Chrome Manifest V3-extensie die een websessie **lokaal
 
 ## Hoogtepunten
 
-- **4 opnamemodi** — `hafif` (licht), `dengeli` (gebalanceerd), `derin` (diep) en de standaard `klon` (kloon). Modi veranderen alleen rij-, grootte- en tijdbudgetten; 21 functieschakelaars en 8 gevoelige gegevensopties blijven onafhankelijk.
+- **4 opnamemodi** — **Licht**, **Gebalanceerd**, **Diep** en de standaard **Kloon**. Modi veranderen alleen rij-, grootte- en tijdbudgetten; 21 functieschakelaars en 8 gevoelige gegevensopties blijven onafhankelijk.
 - **Optioneel projectadres** — de pop-upadresvelden beginnen leeg. Laat ze leeg om alle HTTP(S)-pagina's en tabbladen vast te leggen; voer adressen in om de opname tot die oorsprong te beperken.
 - **Start in een nieuw Chrome-venster**: de standaard ingeschakelde optie opent een nieuw Chrome-venster wanneer de opname start, en HTTP(S)-tabbladen die daar (of later) worden geopend, nemen automatisch deel aan de sessie.
 - **Uitgebreide sessieregistratie** — HTTP(S)-verzoeken, fetch/XHR-teksten en headers, WebSocket/SSE-gebeurtenissen, HAR 1.2-export, DOM/HTML-snapshot, formuliervelden en -inzendingen, localStorage/sessionStorage, cookievlaggen (met optionele waarden), IndexedDB, Cache Storage, OPFS, Service Workers, Web Locks, prestatie-, console- en foutlogboeken, schermafbeeldingen.
@@ -80,7 +80,7 @@ README-vertalingen: [English](README.md) · [Türkçe](README.tr.md) · [Deutsch
 4. **Een nieuw Chrome-venster openen wanneer de opname start** is standaard aangevinkt. Als u op **Opname starten** klikt, wordt een nieuw Chrome-venster geopend; pagina's die u daar of op latere HTTP(S)-tabbladen opent, worden vastgelegd. Schakel het uit om op uw bestaande tabbladen te blijven werken. Tijdens de opname kunt u **Maak een screenshot van dit tabblad** gebruiken om een ​​screenshot van het huidige tabblad toe te voegen.
 5. Klik op **Opname stoppen**. Gebruik in de lijst **Sessiearchief** **ZIP downloaden** om het archief te downloaden; **Verwijderen** verwijdert de lokale opname. Sessies met alle pagina's worden vermeld als **Alle pagina's**.
 
-> De bovenstaande pop-uplabels zijn voor de leesbaarheid in het Engels vertaald; de huidige pop-up-UI wordt geleverd met Turkse labels (bijvoorbeeld **Kaydı başlat**).
+> De bovenstaande pop-uplabels zijn gelokaliseerd voor leesbaarheid; de live pop-up-gebruikersinterface wordt momenteel geleverd met Turkse labels.
 
 **Grote sessies.** Wanneer een sessie de gebeurtenis- of groottedrempel overschrijdt, opent de extensie de downloadpagina (`parts.html`). Van daaruit kunt u een enkele ZIP downloaden, onderdelen en `index.json` naar een map schrijven in browsers die `showDirectoryPicker` ondersteunen, of bestanden opeenvolgend downloaden. Om mapdelen samen te voegen tot één ZIP64-archief dat de MCP-server/CLI kan lezen:
 
@@ -97,10 +97,10 @@ Modi veranderen alleen limieten en time-outs. Functieschakelaars (21 Booleaanse 
 
 | Modus | Beste voor | GeïndexeerdeDB | DOM HTML / knooppunten | Kader | Time-out |
 | --- | --- | --- | --- | --- | --- |
-| `hafif` (licht) | Snelle opnames met weinig middelen | 15 DB's · 60 debug-rijen | 150 KB / 800 | 60 onderdelen · 12 haken · Volgende gegevens 30 KB | 3000 ms |
-| `dengeli` (gebalanceerd) | Dagelijkse ontwikkeling en foutopsporing | 40 DB's · 120 debug-rijen | 300 KB / 1200 | 120 onderdelen · 25 haken · Volgende gegevens 60 KB | 5000 ms |
-| `derin` (diep) | Complexe SPA's en pagina's die veel gegevens bevatten | 50 DB's · 160 debug-rijen | 400 KB / 1600 | 180 onderdelen · 40 haken · Volgende gegevens 100 KB | 7000 ms |
-| `klon` (kloon) **(standaard)** | Meest complete archief | 60 DB's · 200 foutopsporingsrijen | 500 KB / 2000 | 240 onderdelen · 50 haken · Volgende gegevens 160 KB | 10000 ms |
+| Licht | Snelle opnames met weinig middelen | 15 DB's · 60 debug-rijen | 150 KB / 800 | 60 onderdelen · 12 haken · Volgende gegevens 30 KB | 3000 ms |
+| Evenwichtig | Dagelijkse ontwikkeling en foutopsporing | 40 DB's · 120 debug-rijen | 300 KB / 1200 | 120 onderdelen · 25 haken · Volgende gegevens 60 KB | 5000 ms |
+| Diep | Complexe SPA's en pagina's die veel gegevens bevatten | 50 DB's · 160 debug-rijen | 400 KB / 1600 | 180 onderdelen · 40 haken · Volgende gegevens 100 KB | 7000 ms |
+| Klonen **(standaard)** | Meest complete archief | 60 DB's · 200 foutopsporingsrijen | 500 KB / 2000 | 240 onderdelen · 50 haken · Volgende gegevens 160 KB | 10000 ms |
 
 Extra budgetten (IndexedDB-rijen, Cache Storage, OPFS, framework snapshot-interval) worden gedefinieerd in de `CAPTURE_MODES`-tabel in `extension/core.js` en geverifieerd door `tests/extension-v82.test.cjs`.
 

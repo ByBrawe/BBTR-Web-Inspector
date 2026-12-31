@@ -25,7 +25,7 @@ BBTR Web Inspector adalah ekstensi Chrome Manifest V3 yang mencatat sesi web **s
 
 ## Highlight
 
-- **4 mode pengambilan** — `hafif` (ringan), `dengeli` (seimbang), `derin` (dalam) dan `klon` default (klon). Mode hanya mengubah anggaran baris, ukuran dan waktu; 21 fitur matikan dan 8 opsi data sensitif tetap independen.
+- **4 mode pengambilan** — **Ringan**, **Seimbang**, **Dalam** dan **Klon** default. Mode hanya mengubah anggaran baris, ukuran dan waktu; 21 fitur matikan dan 8 opsi data sensitif tetap independen.
 - **Alamat proyek opsional** — kolom alamat popup mulai kosong. Biarkan kosong untuk mencatat semua halaman dan tab HTTP(S); masukkan alamat untuk membatasi pengambilan pada asal tersebut.
 - **Mulai di jendela Chrome baru** — opsi aktif default membuka jendela Chrome baru saat perekaman dimulai, dan tab HTTP(S) yang dibuka di sana (atau lebih baru) bergabung dengan sesi secara otomatis.
 - **Pengambilan sesi komprehensif** — Permintaan HTTP(S), badan dan header pengambilan/XHR, peristiwa WebSocket/SSE, ekspor HAR 1.2, snapshot DOM/HTML, bidang formulir dan pengiriman, localStorage/sessionStorage, tanda cookie (dengan nilai opsional), IndexedDB, Penyimpanan Cache, OPFS, Service Worker, Kunci Web, kinerja, konsol dan log kesalahan, tangkapan layar.
@@ -80,7 +80,7 @@ Terjemahan README: [English](README.md) · [Türkçe](README.tr.md) · [Deutsch]
 4. **Buka jendela Chrome baru saat perekaman dimulai** dicentang secara default. Mengklik **Mulai merekam** akan membuka jendela Chrome baru; halaman yang Anda buka di sana atau di tab HTTP(S) yang lebih baru dicatat. Hapus centang untuk tetap bekerja di tab yang ada. Selama perekaman, Anda dapat menggunakan **Capture a screenshot of this tab** untuk melampirkan screenshot dari tab saat ini.
 5. Klik **Berhenti merekam**. Dalam daftar **Sesi arsip**, gunakan **Unduh ZIP** untuk mengunduh arsip; **Hapus** menghapus rekaman lokal. Sesi semua halaman tercantum sebagai **Semua halaman**.
 
-> Label popup di atas diterjemahkan ke dalam bahasa Inggris agar mudah dibaca; UI popup saat ini dikirimkan dengan label Turki (misalnya **Kaydı başlat**).
+> Label popup di atas dilokalkan agar mudah dibaca; UI popup langsung saat ini dikirimkan dengan label Turki.
 
 **Sesi besar.** Saat sesi melebihi ambang batas peristiwa atau ukuran, ekstensi akan membuka halaman downloadnya (`parts.html`). Dari sana Anda dapat mengunduh satu ZIP, menulis bagian dan `index.json` ke dalam folder di browser yang mendukung `showDirectoryPicker`, atau mengunduh file secara berurutan. Untuk menggabungkan bagian-bagian folder menjadi satu arsip ZIP64 yang dapat dibaca oleh server MCP/CLI:
 
@@ -97,10 +97,10 @@ Mode hanya mengubah batas dan batas waktu. Pengalihan fitur (21 opsi boolean) da
 
 | Modus | Terbaik untuk | DB Terindeks | DOM HTML/node | Kerangka | Batas waktu |
 | --- | --- | --- | --- | --- | --- |
-| `hafif` (ringan) | Pengambilan gambar yang cepat dan hemat sumber daya | 15 DB · 60 baris debug | 150 KB / 800 | 60 komponen · 12 kait · Data berikutnya 30 KB | 3000 ms |
-| `dengeli` (seimbang) | Pengembangan dan debugging sehari-hari | 40 DB · 120 baris debug | 300 KB / 1200 | 120 komponen · 25 kait · Data berikutnya 60 KB | 5000 ms |
-| `derin` (dalam) | SPA yang kompleks dan halaman yang banyak data | 50 DB · 160 baris debug | 400 KB / 1600 | 180 komponen · 40 kait · Data berikutnya 100 KB | 7000 ms |
-| `klon` (klon) **(default)** | Arsip terlengkap | 60 DB · 200 baris debug | 500KB/2000 | 240 komponen · 50 kait · Data berikutnya 160 KB | 10.000 ms |
+| Cahaya | Pengambilan gambar yang cepat dan hemat sumber daya | 15 DB · 60 baris debug | 150 KB / 800 | 60 komponen · 12 kait · Data berikutnya 30 KB | 3000 ms |
+| Seimbang | Pengembangan dan debugging sehari-hari | 40 DB · 120 baris debug | 300 KB / 1200 | 120 komponen · 25 kait · Data berikutnya 60 KB | 5000 ms |
+| Dalam | SPA yang kompleks dan halaman yang banyak data | 50 DB · 160 baris debug | 400 KB / 1600 | 180 komponen · 40 kait · Data berikutnya 100 KB | 7000 ms |
+| Klon **(default)** | Arsip terlengkap | 60 DB · 200 baris debug | 500KB/2000 | 240 komponen · 50 kait · Data berikutnya 160 KB | 10.000 ms |
 
 Anggaran tambahan (baris IndexedDB, Penyimpanan Cache, OPFS, interval snapshot kerangka kerja) ditentukan dalam tabel `CAPTURE_MODES` di `extension/core.js` dan diverifikasi oleh `tests/extension-v82.test.cjs`.
 

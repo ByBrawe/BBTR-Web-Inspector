@@ -25,7 +25,7 @@ BBTR Web Inspector là tiện ích mở rộng Chrome Manifest V3 ghi lại phi�
 
 ## Điểm nổi bật
 
-- **4 chế độ chụp** — `hafif` (nhẹ), `dengeli` (cân bằng), `derin` (sâu) và `klon` mặc định (bản sao). Các chế độ chỉ thay đổi ngân sách hàng, kích thước và thời gian; 21 nút chuyển đổi tính năng và 8 tùy chọn dữ liệu nhạy cảm luôn độc lập.
+- **4 chế độ chụp** — **Nhẹ**, **Cân bằng**, **Sâu** và mặc định **Sao**. Các chế độ chỉ thay đổi ngân sách hàng, kích thước và thời gian; 21 nút chuyển đổi tính năng và 8 tùy chọn dữ liệu nhạy cảm luôn độc lập.
 - **Địa chỉ dự án tùy chọn** — các trường địa chỉ bật lên bắt đầu trống. Để trống chúng để ghi lại tất cả các trang và tab HTTP(S); nhập địa chỉ để hạn chế chụp vào những nguồn gốc đó.
 - **Bắt đầu trong cửa sổ Chrome mới** — tùy chọn bật mặc định sẽ mở một cửa sổ Chrome mới khi quá trình ghi bắt đầu và các tab HTTP(S) được mở ở đó (hoặc mới hơn) sẽ tự động tham gia phiên.
 - **Ghi phiên toàn diện** — Yêu cầu HTTP(S), nội dung và tiêu đề tìm nạp/XHR, sự kiện WebSocket/SSE, xuất HAR 1.2, ảnh chụp nhanh DOM/HTML, trường biểu mẫu và gửi, localStorage/sessionStorage, cờ cookie (với các giá trị tùy chọn), IndexedDB, Bộ nhớ đệm, OPFS, Service Workers, Web Lock, hiệu suất, bảng điều khiển và nhật ký lỗi, ảnh chụp màn hình.
@@ -80,7 +80,7 @@ Bản dịch README: [English](README.md) · [Türkçe](README.tr.md) · [Deutsc
 4. **Mở cửa sổ Chrome mới khi bắt đầu ghi** được chọn theo mặc định. Nhấp vào **Bắt đầu ghi** sẽ mở ra một cửa sổ Chrome mới; các trang bạn mở ở đó hoặc trong các tab HTTP(S) sau này đều được ghi lại. Bỏ chọn nó để tiếp tục hoạt động trong các tab hiện có của bạn. Trong quá trình ghi, bạn có thể sử dụng **Chụp ảnh màn hình của tab này** để đính kèm ảnh chụp màn hình của tab hiện tại.
 5. Nhấp vào **Dừng ghi**. Trong danh sách **Session archive**, sử dụng **Download ZIP** để tải xuống kho lưu trữ; **Xóa** xóa bản ghi cục bộ. Phiên tất cả các trang được liệt kê là **Tất cả các trang**.
 
-> Các nhãn bật lên ở trên được dịch sang tiếng Anh để dễ đọc; giao diện người dùng bật lên hiện tại có nhãn tiếng Thổ Nhĩ Kỳ (ví dụ **Kaydı başlat**).
+> Các nhãn bật lên ở trên được bản địa hóa để dễ đọc; giao diện người dùng bật lên trực tiếp hiện có nhãn Thổ Nhĩ Kỳ.
 
 **Phiên lớn.** Khi một phiên vượt quá ngưỡng sự kiện hoặc kích thước, tiện ích mở rộng sẽ mở trang tải xuống (`parts.html`). Từ đó, bạn có thể tải xuống một ZIP duy nhất, viết các phần và `index.json` vào một thư mục trong các trình duyệt hỗ trợ `showDirectoryPicker` hoặc tải xuống các tệp tuần tự. Để hợp nhất các phần thư mục vào một kho lưu trữ ZIP64 mà máy chủ MCP/CLI có thể đọc:
 
@@ -97,10 +97,10 @@ Chế độ chỉ thay đổi giới hạn và thời gian chờ. Chuyển đổ
 
 | Chế độ | Tốt nhất cho | IndexedDB | DOM HTML / nút | Khung | Hết giờ |
 | --- | --- | --- | --- | --- | --- |
-| `hafif` (nhẹ) | Chụp nhanh, tốn ít tài nguyên | 15 DB · 60 hàng gỡ lỗi | 150 KB / 800 | 60 thành phần · 12 móc · Dữ liệu tiếp theo 30 KB | 3000 mili giây |
-| `dengeli` (cân bằng) | Phát triển và gỡ lỗi hàng ngày | 40 DB · 120 hàng gỡ lỗi | 300 KB / 1200 | 120 thành phần · 25 móc · Dữ liệu tiếp theo 60 KB | 5000 mili giây |
-| `derin` (sâu) | SPA phức tạp và các trang nặng dữ liệu | 50 DB · 160 hàng gỡ lỗi | 400 KB / 1600 | 180 thành phần · 40 móc · Dữ liệu tiếp theo 100 KB | 7000 mili giây |
-| `klon` (bản sao) **(mặc định)** | Kho lưu trữ đầy đủ nhất | 60 DB · 200 hàng gỡ lỗi | 500 KB / 2000 | 240 thành phần · 50 móc · Dữ liệu tiếp theo 160 KB | 10000 mili giây |
+| Ánh sáng | Chụp nhanh, tốn ít tài nguyên | 15 DB · 60 hàng gỡ lỗi | 150 KB / 800 | 60 thành phần · 12 móc · Dữ liệu tiếp theo 30 KB | 3000 mili giây |
+| Cân bằng | Phát triển và gỡ lỗi hàng ngày | 40 DB · 120 hàng gỡ lỗi | 300 KB / 1200 | 120 thành phần · 25 móc · Dữ liệu tiếp theo 60 KB | 5000 mili giây |
+| Sâu | SPA phức tạp và các trang nặng dữ liệu | 50 DB · 160 hàng gỡ lỗi | 400 KB / 1600 | 180 thành phần · 40 móc · Dữ liệu tiếp theo 100 KB | 7000 mili giây |
+| Sao chép **(mặc định)** | Kho lưu trữ đầy đủ nhất | 60 DB · 200 hàng gỡ lỗi | 500 KB / 2000 | 240 thành phần · 50 móc · Dữ liệu tiếp theo 160 KB | 10000 mili giây |
 
 Ngân sách bổ sung (các hàng IndexedDB, Bộ nhớ đệm, OPFS, khoảng thời gian chụp nhanh khung) được xác định trong bảng `CAPTURE_MODES` trong `extension/core.js` và được `tests/extension-v82.test.cjs` xác minh.
 

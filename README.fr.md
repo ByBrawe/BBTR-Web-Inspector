@@ -25,7 +25,7 @@ BBTR Web Inspector est une extension Chrome Manifest V3 qui enregistre une sessi
 
 ## Points forts
 
-- **4 modes de capture** — `hafif` (léger), `dengeli` (équilibré), `derin` (profond) et `klon` par défaut (clone). Les modes modifient uniquement les budgets de lignes, de taille et de temps ; 21 fonctionnalités et 8 options de données sensibles restent indépendantes.
+- **4 modes de capture** : **Léger**, **Équilibré**, **Profond** et **Clone** par défaut. Les modes modifient uniquement les budgets de lignes, de taille et de temps ; 21 fonctionnalités et 8 options de données sensibles restent indépendantes.
 - **Adresse du projet facultative** — les champs d'adresse contextuels commencent vides. Laissez-les vides pour enregistrer toutes les pages et onglets HTTP(S) ; saisissez des adresses pour limiter la capture à ces origines.
 - **Démarrer dans une nouvelle fenêtre Chrome** : l'option activée par défaut ouvre une nouvelle fenêtre Chrome lorsque l'enregistrement démarre et les onglets HTTP(S) ouverts ici (ou ultérieurement) rejoignent automatiquement la session.
 - **Capture complète de session** — Requêtes HTTP(S), corps et en-têtes de récupération/XHR, événements WebSocket/SSE, exportation HAR 1.2, instantané DOM/HTML, champs de formulaire et soumissions, localStorage/sessionStorage, indicateurs de cookies (avec valeurs facultatives), IndexedDB, stockage de cache, OPFS, Service Workers, Web Locks, performances, console et journaux d'erreurs, captures d'écran.
@@ -80,7 +80,7 @@ Traductions README : [English](README.md) · [Türkçe](README.tr.md) · [Deuts
 4. **Ouvrir une nouvelle fenêtre Chrome au démarrage de l'enregistrement** est coché par défaut. Cliquer sur **Démarrer l'enregistrement** ouvre une nouvelle fenêtre Chrome ; les pages que vous ouvrez ici ou dans les onglets HTTP(S) ultérieurs sont enregistrées. Décochez-la pour continuer à travailler dans vos onglets existants. Pendant l'enregistrement, vous pouvez utiliser **Capturer une capture d'écran de cet onglet** pour joindre une capture d'écran de l'onglet actuel.
 5. Cliquez sur **Arrêter l'enregistrement**. Dans la liste **Archive de session**, utilisez **Télécharger ZIP** pour télécharger l'archive ; **Supprimer** supprime l'enregistrement local. Les sessions toutes pages sont répertoriées sous **Toutes les pages**.
 
-> Les étiquettes contextuelles ci-dessus sont traduites en anglais pour plus de lisibilité ; l'interface utilisateur contextuelle actuelle est livrée avec des étiquettes turques (par exemple **Kaydı başlat**).
+> Les étiquettes contextuelles ci-dessus sont localisées pour plus de lisibilité ; l'interface utilisateur contextuelle en direct est actuellement livrée avec des étiquettes turques.
 
 **Grandes sessions.** Lorsqu'une session dépasse le seuil d'événement ou de taille, l'extension ouvre sa page de téléchargement (`parts.html`). À partir de là, vous pouvez télécharger un seul ZIP, écrire des pièces et `index.json` dans un dossier dans les navigateurs prenant en charge `showDirectoryPicker` ou télécharger des fichiers de manière séquentielle. Pour fusionner des parties de dossier en une seule archive ZIP64 que le serveur MCP/CLI peut lire :
 
@@ -97,10 +97,10 @@ Les modes modifient uniquement les limites et les délais d'attente. Les fonctio
 
 | Mode | Idéal pour | Base de données indexée | DOM HTML / nœuds | Cadre | Délai d'attente |
 | --- | --- | --- | --- | --- | --- |
-| `hafif` (léger) | Captures rapides et nécessitant peu de ressources | 15 bases de données · 60 lignes de débogage | 150 Ko / 800 | 60 composants · 12 crochets · Données suivantes 30 Ko | 3000 ms |
-| `dengeli` (équilibré) | Développement et débogage quotidiens | 40 bases de données · 120 lignes de débogage | 300 Ko / 1200 | 120 composants · 25 crochets · Données suivantes 60 KB | 5000 ms |
-| `derin` (profond) | SPA complexes et pages riches en données | 50 bases de données · 160 lignes de débogage | 400 Ko / 1600 | 180 composants · 40 crochets · Données suivantes 100 Ko | 7000 ms |
-| `klon` (clone) **(par défaut)** | Archives les plus complètes | 60 bases de données · 200 lignes de débogage | 500 Ko / 2000 | 240 composants · 50 crochets · Données suivantes 160 Ko | 10 000 ms |
+| Lumière | Captures rapides et nécessitant peu de ressources | 15 bases de données · 60 lignes de débogage | 150 Ko / 800 | 60 composants · 12 crochets · Données suivantes 30 Ko | 3000 ms |
+| Équilibré | Développement et débogage quotidiens | 40 bases de données · 120 lignes de débogage | 300 Ko / 1200 | 120 composants · 25 crochets · Données suivantes 60 KB | 5000 ms |
+| Profond | SPA complexes et pages riches en données | 50 bases de données · 160 lignes de débogage | 400 Ko / 1600 | 180 composants · 40 crochets · Données suivantes 100 Ko | 7000 ms |
+| Cloner **(par défaut)** | Archives les plus complètes | 60 bases de données · 200 lignes de débogage | 500 Ko / 2000 | 240 composants · 50 crochets · Données suivantes 160 Ko | 10 000 ms |
 
 Des budgets supplémentaires (lignes IndexedDB, stockage en cache, OPFS, intervalle d'instantané du framework) sont définis dans la table `CAPTURE_MODES` dans `extension/core.js` et vérifiés par `tests/extension-v82.test.cjs`.
 

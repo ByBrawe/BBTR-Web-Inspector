@@ -25,7 +25,7 @@ BBTR Web Inspector is a Chrome Manifest V3 extension that records a web session 
 
 ## Highlights
 
-- **4 capture modes** — `hafif` (light), `dengeli` (balanced), `derin` (deep) and the default `klon` (clone). Modes change only row, size and time budgets; 21 feature toggles and 8 sensitive-data options stay independent.
+- **4 capture modes** — **Light**, **Balanced**, **Deep** and the default **Clone**. Modes change only row, size and time budgets; 21 feature toggles and 8 sensitive-data options stay independent.
 - **Optional project address** — the popup address fields start empty. Leave them blank to record all HTTP(S) pages and tabs; enter addresses to limit capture to those origins.
 - **Start in a new Chrome window** — the default-on option opens a fresh Chrome window when recording starts, and HTTP(S) tabs opened there (or later) join the session automatically.
 - **Comprehensive session capture** — HTTP(S) requests, fetch/XHR bodies and headers, WebSocket/SSE events, HAR 1.2 export, DOM/HTML snapshot, form fields and submits, localStorage/sessionStorage, cookie flags (with optional values), IndexedDB, Cache Storage, OPFS, Service Workers, Web Locks, performance, console and error logs, screenshots.
@@ -80,7 +80,7 @@ README translations: [English](README.md) · [Türkçe](README.tr.md) · [Deutsc
 4. **Open a new Chrome window when recording starts** is checked by default. Clicking **Start recording** opens a new Chrome window; pages you open there or in later HTTP(S) tabs are recorded. Uncheck it to keep working in your existing tabs. During recording you can use **Capture a screenshot of this tab** to attach a screenshot of the current tab.
 5. Click **Stop recording**. In the **Session archive** list, use **Download ZIP** to download the archive; **Delete** removes the local recording. All-pages sessions are listed as **All pages**.
 
-> The popup labels above are translated into English for readability; the current popup UI ships with Turkish labels (for example **Kaydı başlat**).
+> The popup labels above are localized for readability; the live popup UI currently ships with Turkish labels.
 
 **Large sessions.** When a session exceeds the event or size threshold, the extension opens its download page (`parts.html`). From there you can download a single ZIP, write parts and `index.json` into a folder in browsers that support `showDirectoryPicker`, or download files sequentially. To merge folder parts into one ZIP64 archive that the MCP server/CLI can read:
 
@@ -97,10 +97,10 @@ Modes change only limits and timeouts. Feature toggles (21 boolean options) and 
 
 | Mode | Best for | IndexedDB | DOM HTML / nodes | Framework | Timeout |
 | --- | --- | --- | --- | --- | --- |
-| `hafif` (light) | Fast, low-resource captures | 15 DBs · 60 debug rows | 150 KB / 800 | 60 components · 12 hooks · Next data 30 KB | 3000 ms |
-| `dengeli` (balanced) | Everyday development and debugging | 40 DBs · 120 debug rows | 300 KB / 1200 | 120 components · 25 hooks · Next data 60 KB | 5000 ms |
-| `derin` (deep) | Complex SPAs and data-heavy pages | 50 DBs · 160 debug rows | 400 KB / 1600 | 180 components · 40 hooks · Next data 100 KB | 7000 ms |
-| `klon` (clone) **(default)** | Most complete archive | 60 DBs · 200 debug rows | 500 KB / 2000 | 240 components · 50 hooks · Next data 160 KB | 10000 ms |
+| Light | Fast, low-resource captures | 15 DBs · 60 debug rows | 150 KB / 800 | 60 components · 12 hooks · Next data 30 KB | 3000 ms |
+| Balanced | Everyday development and debugging | 40 DBs · 120 debug rows | 300 KB / 1200 | 120 components · 25 hooks · Next data 60 KB | 5000 ms |
+| Deep | Complex SPAs and data-heavy pages | 50 DBs · 160 debug rows | 400 KB / 1600 | 180 components · 40 hooks · Next data 100 KB | 7000 ms |
+| Clone **(default)** | Most complete archive | 60 DBs · 200 debug rows | 500 KB / 2000 | 240 components · 50 hooks · Next data 160 KB | 10000 ms |
 
 Additional budgets (IndexedDB rows, Cache Storage, OPFS, framework snapshot interval) are defined in the `CAPTURE_MODES` table in `extension/core.js` and verified by `tests/extension-v82.test.cjs`.
 

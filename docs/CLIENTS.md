@@ -31,7 +31,7 @@ Supported `--client` values: `claude` (Claude Code), `claude-desktop`, `cursor`,
 
 ```bash
 # Run directly
-node mcp/audit.mjs archive.zip --format html --lang tr --out rapor.html
+node mcp/audit.mjs archive.zip --format html --lang tr --out report-tr.html
 node mcp/audit.mjs archive.zip --format json --min-severity medium --fail-on high
 node mcp/audit.mjs --list-rules --lang en
 

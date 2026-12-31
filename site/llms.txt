@@ -34,7 +34,7 @@ All 20 language versions of the landing page are live under the same base URL (T
 
 ## Capabilities
 
-- 4 capture modes (hafif/light, dengeli/balanced, derin/deep, klon/clone default) changing only limits and budgets.
+- 4 capture modes (Light, Balanced, Deep, Clone default) changing only limits and budgets.
 - Optional project address fields: blank by default; leaving them empty records all HTTP(S) pages and tabs, entering addresses limits capture to those origins.
 - New Chrome window on start: the "Open a new Chrome window when recording starts" checkbox is on by default; starting a recording opens a new Chrome window and HTTP(S) tabs opened there or later join the session automatically (originless sessions store `origin: null`, `origins: []`).
 - Archive format: ZIP with session.json, summary.json, events.json, report.html, ANALIZ.md, network.har (HAR 1.2), categories/*.json, screenshots/*.png.

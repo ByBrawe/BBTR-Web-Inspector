@@ -25,7 +25,7 @@ BBTR Web Inspector to rozszerzenie Chrome Manifest V3, które rejestruje sesję 
 
 ## Przegląd najważniejszych wydarzeń
 
-- **4 tryby przechwytywania** — `hafif` (jasny), `dengeli` (zrównoważony), `derin` (głęboki) i domyślny `klon` (klon). Tryby zmieniają tylko budżety wierszy, rozmiaru i czasu; 21 przełączników funkcji i 8 opcji dotyczących wrażliwych danych pozostaje niezależnych.
+- **4 tryby przechwytywania** — **Jasny**, **Zrównoważony**, **Głęboki** i domyślny **Klon**. Tryby zmieniają tylko budżety wierszy, rozmiaru i czasu; 21 przełączników funkcji i 8 opcji dotyczących wrażliwych danych pozostaje niezależnych.
 - **Opcjonalny adres projektu** — pola adresu w wyskakującym okienku zaczynają się puste. Pozostaw je puste, aby zarejestrować wszystkie strony i karty HTTP(S); wprowadź adresy, aby ograniczyć przechwytywanie do tych źródeł.
 - **Rozpocznij w nowym oknie Chrome** — opcja domyślnie włączona otwiera nowe okno Chrome po rozpoczęciu nagrywania, a karty HTTP(S) otwarte w tym oknie (lub nowsze) automatycznie dołączają do sesji.
 - **Kompleksowe przechwytywanie sesji** — żądania HTTP(S), treści i nagłówki fetch/XHR, zdarzenia WebSocket/SSE, eksport HAR 1.2, migawki DOM/HTML, pola formularzy i przesłania, localStorage/sessionStorage, flagi plików cookie (z wartościami opcjonalnymi), IndexedDB, pamięć podręczna, OPFS, Service Workers, blokady sieciowe, wydajność, logi konsoli i błędów, zrzuty ekranu.
@@ -80,7 +80,7 @@ PRZECZYTAJ tłumaczenia: [English](README.md) · [Türkçe](README.tr.md) · [De
 4. Domyślnie zaznaczona jest opcja **Otwórz nowe okno Chrome po rozpoczęciu nagrywania**. Kliknięcie **Rozpocznij nagrywanie** otwiera nowe okno Chrome; strony, które otwierasz w tych lub późniejszych zakładkach HTTP(S), są rejestrowane. Odznacz tę opcję, aby kontynuować pracę w istniejących kartach. Podczas nagrywania możesz użyć opcji **Zrób zrzut ekranu tej karty**, aby załączyć zrzut ekranu bieżącej karty.
 5. Kliknij **Zatrzymaj nagrywanie**. Na liście **Archiwum sesji** użyj opcji **Pobierz ZIP**, aby pobrać archiwum; **Usuń** usuwa nagranie lokalne. Sesje obejmujące wszystkie strony są wymienione jako **Wszystkie strony**.
 
-> Powyższe etykiety wyskakujących okienek są przetłumaczone na język angielski, aby były czytelne; bieżący interfejs wyskakującego okienka jest dostarczany z tureckimi etykietami (na przykład **Kaydı başlat**).
+> Powyższe etykiety wyskakujących okienek są zlokalizowane w celu zapewnienia czytelności; wyskakujący interfejs użytkownika na żywo jest obecnie dostarczany z tureckimi etykietami.
 
 **Duże sesje.** Kiedy sesja przekracza próg zdarzenia lub rozmiaru, rozszerzenie otwiera stronę pobierania (`parts.html`). Stamtąd możesz pobrać pojedynczy plik ZIP, zapisać części i `index.json` w folderze w przeglądarkach obsługujących `showDirectoryPicker` lub pobrać pliki sekwencyjnie. Aby połączyć części folderów w jedno archiwum ZIP64, które może odczytać serwer MCP/CLI:
 
@@ -97,10 +97,10 @@ Tryby zmieniają tylko limity i limity czasu. Przełączniki funkcji (21 opcji b
 
 | Tryb | Najlepsze dla | Indeksowana baza danych | DOM HTML / węzły | Ramy | Limit czasu |
 | --- | --- | --- | --- | --- | --- |
-| `hafif` (światło) | Szybkie przechwytywanie przy niewielkich zasobach | 15 baz danych · 60 wierszy debugowania | 150 KB / 800 | 60 elementów · 12 haków · Następne dane 30 KB | 3000 ms |
-| `dengeli` (zbalansowany) | Codzienny rozwój i debugowanie | 40 baz danych · 120 wierszy debugowania | 300 KB / 1200 | 120 elementów · 25 haków · Następne dane 60 KB | 5000 ms |
-| `derin` (głęboki) | Złożone SPA i strony z dużą ilością danych | 50 baz danych · 160 wierszy debugowania | 400 KB / 1600 | 180 elementów · 40 haków · Następne dane 100 KB | 7000 ms |
-| `klon` (klon) **(domyślnie)** | Najbardziej kompletne archiwum | 60 baz danych · 200 wierszy debugowania | 500 KB / 2000 | 240 elementów · 50 haków · Następne dane 160 KB | 10000 ms |
+| Światło | Szybkie przechwytywanie przy niewielkich zasobach | 15 baz danych · 60 wierszy debugowania | 150 KB / 800 | 60 elementów · 12 haków · Następne dane 30 KB | 3000 ms |
+| Zrównoważony | Codzienny rozwój i debugowanie | 40 baz danych · 120 wierszy debugowania | 300 KB / 1200 | 120 elementów · 25 haków · Następne dane 60 KB | 5000 ms |
+| Głęboko | Złożone SPA i strony z dużą ilością danych | 50 baz danych · 160 wierszy debugowania | 400 KB / 1600 | 180 elementów · 40 haków · Następne dane 100 KB | 7000 ms |
+| Klon **(domyślnie)** | Najbardziej kompletne archiwum | 60 baz danych · 200 wierszy debugowania | 500 KB / 2000 | 240 elementów · 50 haków · Następne dane 160 KB | 10000 ms |
 
 Dodatkowe budżety (wiersze IndexedDB, pamięć podręczna, OPFS, interwał migawki frameworku) są zdefiniowane w tabeli `CAPTURE_MODES` w `extension/core.js` i weryfikowane przez `tests/extension-v82.test.cjs`.
 

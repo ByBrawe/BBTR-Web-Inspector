@@ -25,7 +25,7 @@ BBTR Web Inspector ist eine Chrome Manifest V3-Erweiterung, die eine Websitzung 
 
 ## Höhepunkte
 
-- **4 Aufnahmemodi** – `hafif` (leicht), `dengeli` (ausgeglichen), `derin` (tief) und der Standard-`klon` (Klon). Die Modi ändern nur die Anzahl der Reihen, die Größe und das Zeitbudget. 21 Funktionsumschaltungen und 8 Optionen für vertrauliche Daten bleiben unabhängig.
+- **4 Aufnahmemodi** – **Leicht**, **Ausgewogen**, **Tief** und der Standardwert **Klonen**. Die Modi ändern nur die Anzahl der Reihen, die Größe und das Zeitbudget. 21 Funktionsumschaltungen und 8 Optionen für vertrauliche Daten bleiben unabhängig.
 - **Optionale Projektadresse** – die Popup-Adressfelder beginnen leer. Lassen Sie sie leer, um alle HTTP(S)-Seiten und -Registerkarten aufzuzeichnen. Geben Sie Adressen ein, um die Erfassung auf diese Ursprünge zu beschränken.
 - **Starten Sie in einem neuen Chrome-Fenster** – die Standardoption öffnet ein neues Chrome-Fenster, wenn die Aufzeichnung beginnt, und dort (oder später) geöffnete HTTP(S)-Registerkarten nehmen automatisch an der Sitzung teil.
 - **Umfassende Sitzungserfassung** – HTTP(S)-Anfragen, Fetch/XHR-Bodys und Header, WebSocket/SSE-Ereignisse, HAR 1.2-Export, DOM/HTML-Snapshot, Formularfelder und Übermittlungen, localStorage/sessionStorage, Cookie-Flags (mit optionalen Werten), IndexedDB, Cache-Speicher, OPFS, Service Worker, Web-Sperren, Leistung, Konsolen- und Fehlerprotokolle, Screenshots.
@@ -80,7 +80,7 @@ README-Übersetzungen: [English](README.md) · [Türkçe](README.tr.md) · [Deut
 4. **Bei Beginn der Aufnahme ein neues Chrome-Fenster öffnen** ist standardmäßig aktiviert. Wenn Sie auf **Aufzeichnung starten** klicken, wird ein neues Chrome-Fenster geöffnet. Seiten, die Sie dort oder in späteren HTTP(S)-Registerkarten öffnen, werden aufgezeichnet. Deaktivieren Sie es, um weiterhin in Ihren vorhandenen Registerkarten zu arbeiten. Während der Aufnahme können Sie mit **Einen Screenshot dieser Registerkarte aufnehmen** einen Screenshot der aktuellen Registerkarte anhängen.
 5. Klicken Sie auf **Aufnahme beenden**. Verwenden Sie in der Liste **Sitzungsarchiv** die Option **ZIP herunterladen**, um das Archiv herunterzuladen. **Löschen** entfernt die lokale Aufzeichnung. Alle Seitensitzungen werden als **Alle Seiten** aufgeführt.
 
-> Die oben aufgeführten Popup-Beschriftungen wurden zur besseren Lesbarkeit ins Englische übersetzt. Die aktuelle Popup-Benutzeroberfläche wird mit türkischen Bezeichnungen ausgeliefert (z. B. **Kaydı başlat**).
+> Die oben aufgeführten Popup-Beschriftungen sind zur besseren Lesbarkeit lokalisiert. Die Live-Popup-Benutzeroberfläche wird derzeit mit türkischen Labels ausgeliefert.
 
 **Große Sitzungen.** Wenn eine Sitzung den Ereignis- oder Größenschwellenwert überschreitet, öffnet die Erweiterung ihre Download-Seite (`parts.html`). Von dort aus können Sie eine einzelne ZIP-Datei herunterladen, Teile und `index.json` in einen Ordner in Browsern schreiben, die `showDirectoryPicker` unterstützen, oder Dateien nacheinander herunterladen. So führen Sie Ordnerteile in einem ZIP64-Archiv zusammen, das der MCP-Server/CLI lesen kann:
 
@@ -97,10 +97,10 @@ Modi ändern nur Grenzwerte und Zeitüberschreitungen. Die Funktionsumschaltung 
 
 | Modus | Am besten für | IndexedDB | DOM HTML / Knoten | Rahmen | Zeitüberschreitung |
 | --- | --- | --- | --- | --- | --- |
-| `hafif` (hell) | Schnelle, ressourcenschonende Erfassungen | 15 DBs · 60 Debug-Zeilen | 150 KB / 800 | 60 Komponenten · 12 Haken · Nächste Daten 30 KB | 3000 ms |
-| `dengeli` (ausgeglichen) | Tägliche Entwicklung und Fehlerbehebung | 40 DBs · 120 Debug-Zeilen | 300 KB / 1200 | 120 Komponenten · 25 Haken · Nächste Daten 60 KB | 5000 ms |
-| `derin` (tief) | Komplexe SPAs und datenintensive Seiten | 50 DBs · 160 Debug-Zeilen | 400 KB / 1600 | 180 Komponenten · 40 Haken · Nächste Daten 100 KB | 7000 ms |
-| `klon` (Klon) **(Standard)** | Vollständigstes Archiv | 60 DBs · 200 Debug-Zeilen | 500 KB / 2000 | 240 Komponenten · 50 Haken · Nächste Daten 160 KB | 10000 ms |
+| Licht | Schnelle, ressourcenschonende Erfassungen | 15 DBs · 60 Debug-Zeilen | 150 KB / 800 | 60 Komponenten · 12 Haken · Nächste Daten 30 KB | 3000 ms |
+| Ausgewogen | Tägliche Entwicklung und Fehlerbehebung | 40 DBs · 120 Debug-Zeilen | 300 KB / 1200 | 120 Komponenten · 25 Haken · Nächste Daten 60 KB | 5000 ms |
+| Tief | Komplexe SPAs und datenintensive Seiten | 50 DBs · 160 Debug-Zeilen | 400 KB / 1600 | 180 Komponenten · 40 Haken · Nächste Daten 100 KB | 7000 ms |
+| Klonen **(Standard)** | Vollständigstes Archiv | 60 DBs · 200 Debug-Zeilen | 500 KB / 2000 | 240 Komponenten · 50 Haken · Nächste Daten 160 KB | 10000 ms |
 
 Zusätzliche Budgets (IndexedDB-Zeilen, Cache-Speicher, OPFS, Framework-Snapshot-Intervall) werden in der `CAPTURE_MODES`-Tabelle in `extension/core.js` definiert und von `tests/extension-v82.test.cjs` überprüft.
 

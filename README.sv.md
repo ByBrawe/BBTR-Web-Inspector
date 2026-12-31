@@ -25,7 +25,7 @@ BBTR Web Inspector är ett Chrome Manifest V3-tillägg som registrerar en webbse
 
 ## Höjdpunkter
 
-- **4 inspelningslägen** — `hafif` (lätt), `dengeli` (balanserad), `derin` (djup) och standard `klon` (klon). Lägen ändrar endast rad-, storleks- och tidsbudgetar; 21 funktionsknappar och 8 alternativ för känslig data förblir oberoende.
+- **4 inspelningslägen** — **Ljus**, **Balanserad**, **Djup** och standard **Klon**. Lägen ändrar endast rad-, storleks- och tidsbudgetar; 21 funktionsknappar och 8 alternativ för känslig data förblir oberoende.
 - **Valfri projektadress** — popup-adressfälten börjar tomma. Lämna dem tomma för att registrera alla HTTP(S)-sidor och flikar; ange adresser för att begränsa fångst till dessa ursprung.
 - **Börja i ett nytt Chrome-fönster** — standardalternativet öppnar ett nytt Chrome-fönster när inspelningen startar och HTTP(S)-flikar som öppnas där (eller senare) går automatiskt med i sessionen.
 - **Omfattande sessionsfångst** — HTTP(S)-förfrågningar, hämtnings-/XHR-kroppar och rubriker, WebSocket/SSE-händelser, HAR 1.2-export, DOM/HTML-ögonblicksbild, formulärfält och inskickningar, localStorage/sessionStorage, cookie-flaggor (med valfria värden), IndexedDB, Cache-tjänstlagring, WebFS och feltjänstens prestanda, OPFS, konsoler skärmdumpar.
@@ -80,7 +80,7 @@ README-översättningar: [English](README.md) · [Türkçe](README.tr.md) · [De
 4. **Öppna ett nytt Chrome-fönster när inspelningen startar** är markerat som standard. Om du klickar på **Starta inspelning** öppnas ett nytt Chrome-fönster. sidor du öppnar där eller i senare HTTP(S)-flikar registreras. Avmarkera den för att fortsätta arbeta på dina befintliga flikar. Under inspelning kan du använda **Ta en skärmdump av den här fliken** för att bifoga en skärmdump av den aktuella fliken.
 5. Klicka på **Stoppa inspelning**. I listan **Sessionsarkiv** använder du **Ladda ner ZIP** för att ladda ner arkivet; **Radera** tar bort den lokala inspelningen. Sessioner på alla sidor listas som **Alla sidor**.
 
-> Popup-etiketterna ovan är översatta till engelska för läsbarhet; det aktuella popup-gränssnittet levereras med turkiska etiketter (till exempel **Kaydı başlat**).
+> Popup-etiketterna ovan är lokaliserade för läsbarhet; live popup-gränssnittet levereras för närvarande med turkiska etiketter.
 
 **Stora sessioner.** När en session överskrider händelse- eller storlekströskeln öppnar tillägget sin nedladdningssida (`parts.html`). Därifrån kan du ladda ner en enda ZIP, skriva delar och `index.json` till en mapp i webbläsare som stöder `showDirectoryPicker`, eller ladda ner filer sekventiellt. För att slå samman mappdelar till ett ZIP64-arkiv som MCP-servern/CLI kan läsa:
 
@@ -97,10 +97,10 @@ Modes change only limits and timeouts. Funktionsknappar (21 booleska alternativ)
 
 | Läge | Bäst för | IndexeradDB | DOM HTML / noder | Ramverk | Timeout |
 | --- | --- | --- | --- | --- | --- |
-| `hafif` (ljus) | Fast, low-resource captures | 15 DBs · 60 debug rows | 150 KB / 800 | 60 components · 12 hooks · Next data 30 KB | 3000 ms |
-| `dengeli` (balanserad) | Daglig utveckling och felsökning | 40 DBs · 120 felsökningsrader | 300 KB / 1200 | 120 komponenter · 25 krokar · Nästa data 60 KB | 5000 ms |
-| `derin` (djup) | Complex SPAs and data-heavy pages | 50 DBs · 160 debug rows | 400 KB / 1600 | 180 components · 40 hooks · Next data 100 KB | 7000 ms |
-| `klon` (klon) **(standard)** | Mest kompletta arkivet | 60 DBs · 200 felsökningsrader | 500 KB / 2000 | 240 komponenter · 50 krokar · Nästa data 160 KB | 10 000 ms |
+| Ljus | Snabba fångar med låga resurser | 15 DBs · 60 felsökningsrader | 150 KB / 800 | 60 komponenter · 12 krokar · Nästa data 30 KB | 3000 ms |
+| Balanserad | Daglig utveckling och felsökning | 40 DBs · 120 felsökningsrader | 300 KB / 1200 | 120 komponenter · 25 krokar · Nästa data 60 KB | 5000 ms |
+| Djup | Komplexa SPA och datatunga sidor | 50 DBs · 160 felsökningsrader | 400 KB / 1600 | 180 komponenter · 40 krokar · Nästa data 100 KB | 7000 ms |
+| Klon **(standard)** | Mest kompletta arkivet | 60 DBs · 200 felsökningsrader | 500 KB / 2000 | 240 komponenter · 50 krokar · Nästa data 160 KB | 10 000 ms |
 
 Ytterligare budgetar (IndexedDB-rader, cachelagring, OPFS, ramverksögonblicksbildintervall) definieras i `CAPTURE_MODES`-tabellen i `extension/core.js` och verifieras av `tests/extension-v82.test.cjs`.
 
