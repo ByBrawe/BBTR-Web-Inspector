@@ -4,7 +4,7 @@
 
 > **Scope:** Only analyze archives from sites you own or are explicitly authorized to test. The tool is passive; it sends no requests, does not exploit anything, and is not built to harvest or transfer third-party session cookies or tokens. Findings do not prove exploitability.
 
-[Türkçe sürüm](MCP.tr.md) · [README](../README.md) · [Coding agent setup](CLIENTS.md)
+[Turkish version](MCP.tr.md) · [README](../README.md) · [Coding agent setup](CLIENTS.md)
 
 ## Contents
 

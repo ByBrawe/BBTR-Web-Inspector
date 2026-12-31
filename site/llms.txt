@@ -2,12 +2,15 @@
 
 > Local web session recorder (Chrome Manifest V3), passive security audit and stdio MCP server for AI agents. Capture network, DOM, storage, forms, IndexedDB, Cache Storage, OPFS and React/Vue/Angular/Next.js state on your own or authorized sites; analyze archives offline and turn findings into fixes.
 
-Version: 8.3.0 · License: MIT · Author: ByBrawe (Ömer Nuri TEKTAŞ) · Site languages: Turkish, English · Report languages: 20 (en, tr, de, fr, es, pt, it, nl, pl, ru, uk, ar, fa, hi, zh, ja, ko, id, vi, sv)
+Version: 8.3.0 · License: MIT · Author: ByBrawe (Ömer Nuri TEKTAŞ) · Site languages: 20 (en, tr, de, fr, es, pt, it, nl, pl, ru, uk, ar, fa, hi, zh, ja, ko, id, vi, sv; Arabic and Persian RTL) · Report languages: 20 (en, tr, de, fr, es, pt, it, nl, pl, ru, uk, ar, fa, hi, zh, ja, ko, id, vi, sv)
 
 ## Primary pages
 
+All 20 language versions of the landing page are live under the same base URL (Turkish at `/`, English at `/en/`, others at `/<code>/`) with full hreflang alternates and `x-default` pointing to English.
+
 - [Turkish home](https://bybrawe.github.io/BBTR-Web-Inspector/): Product overview, features, security audit, MCP setup, capture modes, install steps, FAQ.
-- [English home](https://bybrawe.github.io/BBTR-Web-Inspector/en/): English version of the same landing page.
+- [English home](https://bybrawe.github.io/BBTR-Web-Inspector/en/): English version of the same landing page (also the x-default).
+- [Deutsch](https://bybrawe.github.io/BBTR-Web-Inspector/de/) · [Français](https://bybrawe.github.io/BBTR-Web-Inspector/fr/) · [Español](https://bybrawe.github.io/BBTR-Web-Inspector/es/) · [Português](https://bybrawe.github.io/BBTR-Web-Inspector/pt/) · [Italiano](https://bybrawe.github.io/BBTR-Web-Inspector/it/) · [Nederlands](https://bybrawe.github.io/BBTR-Web-Inspector/nl/) · [Polski](https://bybrawe.github.io/BBTR-Web-Inspector/pl/) · [Русский](https://bybrawe.github.io/BBTR-Web-Inspector/ru/) · [Українська](https://bybrawe.github.io/BBTR-Web-Inspector/uk/) · [العربية](https://bybrawe.github.io/BBTR-Web-Inspector/ar/) · [فارسی](https://bybrawe.github.io/BBTR-Web-Inspector/fa/) · [हिन्दी](https://bybrawe.github.io/BBTR-Web-Inspector/hi/) · [中文](https://bybrawe.github.io/BBTR-Web-Inspector/zh/) · [日本語](https://bybrawe.github.io/BBTR-Web-Inspector/ja/) · [한국어](https://bybrawe.github.io/BBTR-Web-Inspector/ko/) · [Bahasa Indonesia](https://bybrawe.github.io/BBTR-Web-Inspector/id/) · [Tiếng Việt](https://bybrawe.github.io/BBTR-Web-Inspector/vi/) · [Svenska](https://bybrawe.github.io/BBTR-Web-Inspector/sv/): full landing pages translated into these 18 languages.
 - [Download ZIP v8.3.0](https://bybrawe.github.io/BBTR-Web-Inspector/download/BBTR-Web-Inspector-8.3.0.zip): Release archive containing only the extension files (unzip, then Load unpacked in chrome://extensions).
 - [GitHub repository](https://github.com/ByBrawe/BBTR-Web-Inspector): Source code, tests, MCP server, CLI, workflows, changelog.
 - [GitHub Release v8.3.0](https://github.com/ByBrawe/BBTR-Web-Inspector/releases/tag/v8.3.0): Release assets, SHA-256 checksums.
@@ -15,12 +18,13 @@ Version: 8.3.0 · License: MIT · Author: ByBrawe (Ömer Nuri TEKTAŞ) · Site l
 ## Documentation
 
 - [README (English)](https://github.com/ByBrawe/BBTR-Web-Inspector/blob/main/README.md)
-- [README (Türkçe)](https://github.com/ByBrawe/BBTR-Web-Inspector/blob/main/README.tr.md)
+- [README (Turkish)](https://github.com/ByBrawe/BBTR-Web-Inspector/blob/main/README.tr.md)
 - [README.en.md (English pointer)](https://github.com/ByBrawe/BBTR-Web-Inspector/blob/main/README.en.md)
+- README translations: de, fr, es, pt, it, nl, pl, ru, uk, ar, fa, hi, zh, ja, ko, id, vi, sv — `https://github.com/ByBrawe/BBTR-Web-Inspector/blob/main/README.<code>.md`
 - [MCP guide (English)](https://github.com/ByBrawe/BBTR-Web-Inspector/blob/main/docs/MCP.md)
-- [MCP kılavuzu (Türkçe)](https://github.com/ByBrawe/BBTR-Web-Inspector/blob/main/docs/MCP.tr.md)
+- [MCP guide (Turkish)](https://github.com/ByBrawe/BBTR-Web-Inspector/blob/main/docs/MCP.tr.md)
 - [Coding agent and CLI setup (English)](https://github.com/ByBrawe/BBTR-Web-Inspector/blob/main/docs/CLIENTS.md)
-- [Kodlama araçları ve CLI kurulumu (Türkçe)](https://github.com/ByBrawe/BBTR-Web-Inspector/blob/main/docs/CLIENTS.tr.md)
+- [Coding agent and CLI setup (Turkish)](https://github.com/ByBrawe/BBTR-Web-Inspector/blob/main/docs/CLIENTS.tr.md)
 - [Changelog](https://github.com/ByBrawe/BBTR-Web-Inspector/blob/main/CHANGELOG.md)
 - [Privacy](https://github.com/ByBrawe/BBTR-Web-Inspector/blob/main/PRIVACY.md)
 - [Security policy](https://github.com/ByBrawe/BBTR-Web-Inspector/blob/main/SECURITY.md)
@@ -32,7 +36,7 @@ Version: 8.3.0 · License: MIT · Author: ByBrawe (Ömer Nuri TEKTAŞ) · Site l
 
 - 4 capture modes (hafif/light, dengeli/balanced, derin/deep, klon/clone default) changing only limits and budgets.
 - Optional project address fields: blank by default; leaving them empty records all HTTP(S) pages and tabs, entering addresses limits capture to those origins.
-- New Chrome window on start: the "Kaydı başlatınca yeni Chrome penceresi aç" checkbox is on by default; starting a recording opens a new Chrome window and HTTP(S) tabs opened there or later join the session automatically (originless sessions store `origin: null`, `origins: []`).
+- New Chrome window on start: the "Open a new Chrome window when recording starts" checkbox is on by default; starting a recording opens a new Chrome window and HTTP(S) tabs opened there or later join the session automatically (originless sessions store `origin: null`, `origins: []`).
 - Archive format: ZIP with session.json, summary.json, events.json, report.html, ANALIZ.md, network.har (HAR 1.2), categories/*.json, screenshots/*.png.
 - Passive security audit: 29 rules, 20 report languages (full rule text in English and Turkish; localized report UI and RTL direction for Arabic/Persian with English rule fallback for the other 18), masked evidence, standalone HTML/Markdown/JSON reports.
 - MCP server (`node mcp/server.mjs`, zero dependencies, stdio JSON-RPC 2.0): 9 tools (bbtr_open_archive, bbtr_query_events, bbtr_search, bbtr_network, bbtr_storage, bbtr_forms, bbtr_framework, bbtr_security_audit, bbtr_export_report), 3 resources (bbtr://guide, bbtr://archive-format, bbtr://audit-rules), 2 prompts (security-review, session-debug).

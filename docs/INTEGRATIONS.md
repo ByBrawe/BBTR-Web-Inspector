@@ -2,7 +2,7 @@
 
 The `integrations/` folder contains small, optional, offline/developer tools that are **not** part of the extension release ZIP and are **not** required by the MCP server or audit CLI. They run only on local files and never send data over the network.
 
-[← README (English)](../README.md) · [README (Türkçe)](../README.tr.md) · [Coding agent setup](CLIENTS.md)
+[← README (English)](../README.md) · [README (Turkish)](../README.tr.md) · [Coding agent setup](CLIENTS.md)
 
 ## `merge-parts.py` — reassemble split exports
 

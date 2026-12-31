@@ -1,0 +1,576 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>बीबीटीआर वेब इंस्पेक्टर - वेब सत्र रिकॉर्डर, निष्क्रिय सुरक्षा ऑडिट और एमसीपी सर्वर</title>
+<meta name="description" content="बीबीटीआर वेब इंस्पेक्टर: क्रोम मेनिफेस्ट वी3 एक्सटेंशन के साथ स्थानीय रूप से नेटवर्क, डीओएम, स्टोरेज, फ्रेमवर्क स्थिति और फॉर्म को कैप्चर करें, फिर एआई एजेंटों को अंतर्निहित एमसीपी सर्वर के माध्यम से एक निष्क्रिय सुरक्षा ऑडिट चलाने दें। मुफ़्त, खुला स्रोत, शून्य टेलीमेट्री।">
+<meta name="keywords" content="BBTR Web Inspector, Chrome extension, web inspector, session capture, security testing, passive security audit, MCP server, Model Context Protocol, AI agent, AI security, HAR export, IndexedDB, React state, Next.js __NEXT_DATA__">
+<meta name="author" content="Ömer Nuri TEKTAŞ (ByBrawe)">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="theme-color" content="#07101d">
+<link rel="canonical" href="https://bybrawe.github.io/BBTR-Web-Inspector/hi/">
+<link rel="alternate" hreflang="en" href="https://bybrawe.github.io/BBTR-Web-Inspector/en/">
+<link rel="alternate" hreflang="tr" href="https://bybrawe.github.io/BBTR-Web-Inspector/">
+<link rel="alternate" hreflang="de" href="https://bybrawe.github.io/BBTR-Web-Inspector/de/">
+<link rel="alternate" hreflang="fr" href="https://bybrawe.github.io/BBTR-Web-Inspector/fr/">
+<link rel="alternate" hreflang="es" href="https://bybrawe.github.io/BBTR-Web-Inspector/es/">
+<link rel="alternate" hreflang="pt" href="https://bybrawe.github.io/BBTR-Web-Inspector/pt/">
+<link rel="alternate" hreflang="it" href="https://bybrawe.github.io/BBTR-Web-Inspector/it/">
+<link rel="alternate" hreflang="nl" href="https://bybrawe.github.io/BBTR-Web-Inspector/nl/">
+<link rel="alternate" hreflang="pl" href="https://bybrawe.github.io/BBTR-Web-Inspector/pl/">
+<link rel="alternate" hreflang="ru" href="https://bybrawe.github.io/BBTR-Web-Inspector/ru/">
+<link rel="alternate" hreflang="uk" href="https://bybrawe.github.io/BBTR-Web-Inspector/uk/">
+<link rel="alternate" hreflang="ar" href="https://bybrawe.github.io/BBTR-Web-Inspector/ar/">
+<link rel="alternate" hreflang="fa" href="https://bybrawe.github.io/BBTR-Web-Inspector/fa/">
+<link rel="alternate" hreflang="hi" href="https://bybrawe.github.io/BBTR-Web-Inspector/hi/">
+<link rel="alternate" hreflang="zh" href="https://bybrawe.github.io/BBTR-Web-Inspector/zh/">
+<link rel="alternate" hreflang="ja" href="https://bybrawe.github.io/BBTR-Web-Inspector/ja/">
+<link rel="alternate" hreflang="ko" href="https://bybrawe.github.io/BBTR-Web-Inspector/ko/">
+<link rel="alternate" hreflang="id" href="https://bybrawe.github.io/BBTR-Web-Inspector/id/">
+<link rel="alternate" hreflang="vi" href="https://bybrawe.github.io/BBTR-Web-Inspector/vi/">
+<link rel="alternate" hreflang="sv" href="https://bybrawe.github.io/BBTR-Web-Inspector/sv/">
+<link rel="alternate" hreflang="x-default" href="https://bybrawe.github.io/BBTR-Web-Inspector/en/">
+
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BBTR Web Inspector">
+<meta property="og:locale" content="hi_IN">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="tr_TR">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="pt_PT">
+<meta property="og:locale:alternate" content="it_IT">
+<meta property="og:locale:alternate" content="nl_NL">
+<meta property="og:locale:alternate" content="pl_PL">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:locale:alternate" content="uk_UA">
+<meta property="og:locale:alternate" content="ar_AR">
+<meta property="og:locale:alternate" content="fa_IR">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta property="og:locale:alternate" content="id_ID">
+<meta property="og:locale:alternate" content="vi_VN">
+<meta property="og:locale:alternate" content="sv_SE">
+
+<meta property="og:title" content="बीबीटीआर वेब इंस्पेक्टर - कैप्चर। निरीक्षण करें. कठोर बनाना।">
+<meta property="og:description" content="स्थानीय वेब सत्र कैप्चर, 29-नियम निष्क्रिय सुरक्षा ऑडिट और एआई एजेंटों के लिए एक एमसीपी सर्वर। Chrome MV3 · खुला स्रोत · शून्य टेलीमेट्री।">
+<meta property="og:url" content="https://bybrawe.github.io/BBTR-Web-Inspector/hi/">
+<meta property="og:image" content="https://bybrawe.github.io/BBTR-Web-Inspector/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="बीबीटीआर वेब इंस्पेक्टर - सत्र कैप्चर करें। सुरक्षा अंतराल बंद करें.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="बीबीटीआर वेब इंस्पेक्टर - कैप्चर। निरीक्षण करें. कठोर बनाना।">
+<meta name="twitter:description" content="Chrome MV3 सत्र रिकॉर्डर + निष्क्रिय सुरक्षा ऑडिट + MCP सर्वर। आपकी अपनी और अधिकृत साइटों के लिए.">
+<meta name="twitter:image" content="https://bybrawe.github.io/BBTR-Web-Inspector/assets/og.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://bybrawe.github.io/BBTR-Web-Inspector/hi/#software",
+      "name": "BBTR Web Inspector",
+      "softwareVersion": "8.3.0",
+      "applicationCategory": "DeveloperApplication",
+      "applicationSubCategory": "वेब निरीक्षक एवं सुरक्षा परीक्षण",
+      "operatingSystem": "Chrome, Chromium, Edge (Manifest V3)",
+      "description": "स्थानीय वेब सत्र रिकॉर्डर, निष्क्रिय सुरक्षा ऑडिट और एमसीपी सर्वर। नेटवर्क, DOM, स्टोरेज, फॉर्म और फ्रेमवर्क स्थिति को कैप्चर करता है; एआई एजेंट अभिलेखागार का निरीक्षण कर सकते हैं और सुरक्षा निष्कर्षों की रिपोर्ट कर सकते हैं।",
+      "url": "https://bybrawe.github.io/BBTR-Web-Inspector/hi/",
+      "downloadUrl": "https://github.com/ByBrawe/BBTR-Web-Inspector/releases/tag/v8.3.0",
+      "releaseNotes": "https://github.com/ByBrawe/BBTR-Web-Inspector/blob/main/CHANGELOG.md",
+      "license": "https://opensource.org/license/mit",
+      "isAccessibleForFree": true,
+      "inLanguage": [
+        "en",
+        "tr",
+        "de",
+        "fr",
+        "es",
+        "pt",
+        "it",
+        "nl",
+        "pl",
+        "ru",
+        "uk",
+        "ar",
+        "fa",
+        "hi",
+        "zh",
+        "ja",
+        "ko",
+        "id",
+        "vi",
+        "sv"
+      ],
+      "author": {
+        "@type": "Person",
+        "name": "Ömer Nuri TEKTAŞ",
+        "alternateName": "ByBrawe",
+        "url": "https://github.com/ByBrawe"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "featureList": [
+        "ज़िप निर्यात के साथ स्थानीय HTTP(S) सत्र कैप्चर",
+        "एचएआर 1.2 निर्यात",
+        "4 कैप्चर मोड: हल्का, संतुलित, गहरा, क्लोन",
+        "वैकल्पिक प्रोजेक्ट पता (सभी HTTP(S) पेजों को खाली रिकॉर्ड करता है) और नई Chrome विंडो प्रारंभ होती है",
+        "रिएक्ट, Vue 2/3, Angular और Next.js __NEXT_DATA__ कैप्चर",
+        "IndexedDB, कैश स्टोरेज, OPFS और सर्विस वर्कर कैप्चर",
+        "20 भाषाओं में रिपोर्ट के साथ 29-नियम निष्क्रिय सुरक्षा ऑडिट",
+        "MCP सर्वर stdio प्लस कोडिंग-एजेंट सेटअप हेल्पर पर 9 टूल्स को उजागर कर रहा है",
+        "ऑफ़लाइन HTML और मार्कडाउन सुरक्षा रिपोर्ट"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://bybrawe.github.io/BBTR-Web-Inspector/hi/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "क्या बीबीटीआर वेब इंस्पेक्टर मुफ़्त है?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "हाँ। यह एमआईटी लाइसेंस के तहत खुला स्रोत है। एक्सटेंशन, एमसीपी सर्वर और ऑडिट सीएलआई बिना किसी विज्ञापन, सशुल्क टियर या टेलीमेट्री के मुफ़्त हैं।"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "एमसीपी क्या है और बीबीटीआर वेब इंस्पेक्टर एमसीपी सर्वर के रूप में कैसे काम करता है?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "मॉडल कॉन्टेक्स्ट प्रोटोकॉल (एमसीपी) एआई एजेंटों को एक मानक प्रोटोकॉल के माध्यम से स्थानीय टूल को कॉल करने की सुविधा देता है। रिपॉजिटरी mcp/server.mjs, एक निर्भरता-मुक्त stdio MCP सर्वर को शिप करता है। क्लाउड डेस्कटॉप, कर्सर, वीएस कोड या किसी एमसीपी क्लाइंट में node \u003cpath>/mcp/server.mjs जोड़ें; एजेंट एक संग्रह खोल सकता है, नेटवर्क/स्टोरेज/फॉर्म/फ्रेमवर्क डेटा को क्वेरी कर सकता है और एक निष्क्रिय सुरक्षा ऑडिट चला सकता है।"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "एक्सटेंशन मेरा डेटा कहां भेजता है?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "कहीं नहीं. रिकॉर्डिंग ब्राउज़र-स्थानीय IndexedDB में रहती हैं और निर्यात आपकी डिस्क पर ज़िप फ़ाइलों के रूप में सहेजे जाते हैं। एमसीपी सर्वर और ऑडिट सीएलआई केवल स्थानीय फाइलें पढ़ते हैं, कोई नेटवर्क अनुरोध नहीं भेजते हैं और किसी इंस्टॉलेशन की आवश्यकता नहीं होती है।"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "मैं किन साइटों का परीक्षण कर सकता हूं?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "केवल वे साइटें जिनका स्वामित्व आपके पास है या जिन्हें परीक्षण के लिए स्पष्ट रूप से अधिकृत किया गया है। यह टूल निष्क्रिय समीक्षा के लिए है: यह अनुरोधों को दोबारा नहीं चलाता है, सत्र नहीं चुराता है या तीसरे पक्ष के खातों से कुकीज़/टोकन स्थानांतरित नहीं करता है।"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "क्या सुरक्षा ऑडिट शोषणशीलता साबित करता है?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "नहीं, ऑडिट कैप्चर किए गए क्लाइंट-साइड साक्ष्य पर अनुमानी, निष्क्रिय जांच चलाता है। निष्कर्षों को मैन्युअल रूप से सत्यापित किया जाना चाहिए; मुख्य-दस्तावेज़ प्रतिक्रिया हेडर आमतौर पर कैप्चर नहीं किए जाते हैं, इसलिए गुम-हेडर निष्कर्षों की पुष्टि curl या DevTools से की जानी चाहिए।"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "क्या यह Chrome वेब स्टोर पर है या ज़िप से इंस्टॉल किया गया है?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "रिलीज़ को GitHub रिलीज़ पर ज़िप फ़ाइलों के रूप में प्रकाशित किया जाता है। ज़िप निकालें, chrome://extensions खोलें, डेवलपर मोड सक्षम करें और BBTR-Web-Inspector-8.3.0 फ़ोल्डर का चयन करने के लिए \"लोड अनपैक्ड\" का उपयोग करें।"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "क्या यह सभी पेजों या किसी एक साइट को रिकॉर्ड करता है?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "प्रोजेक्ट पता फ़ील्ड वैकल्पिक हैं और खाली प्रारंभ होते हैं। ब्राउज़र में प्रत्येक HTTP(S) पेज को रिकॉर्ड करने के लिए उन्हें खाली छोड़ दें, या उन साइटों पर कैप्चर सीमित करने के लिए पते दर्ज करें। रिकॉर्डिंग शुरू होने पर एक नई क्रोम विंडो खोलें डिफ़ॉल्ट रूप से चालू है और आपके द्वारा वहां खोले गए पेज रिकॉर्डिंग में शामिल हो जाते हैं।"
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">सामग्री पर जाएं</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="./" aria-label="बीबीटीआर वेब इंस्पेक्टर होम">
+      <img class="brand-mark" src="../assets/favicon.svg" alt="" width="34" height="34">
+      <span><small>ByBrawe</small>BBTR Web Inspector</span>
+    </a>
+    <nav class="site-nav" aria-label="मुख्य नेविगेशन">
+      <a class="nav-section" href="#features">विशेषताएँ</a>
+      <a class="nav-section" href="#security-testing">सुरक्षा परीक्षण</a>
+      <a class="nav-section" href="#mcp">एमसीपी</a>
+      <a class="nav-section" href="#modes">मोड</a>
+      <a class="nav-section" href="#install">स्थापित करना</a>
+      <a class="nav-github" href="https://github.com/ByBrawe/BBTR-Web-Inspector" rel="noopener">GitHub</a>
+
+            <details class="lang-switch">
+        <summary aria-label="भाषा: HI">HI</summary>
+        <ul class="lang-list" aria-label="भाषा">
+            <li><a href="../en/" hreflang="en" lang="en">English</a></li>
+            <li><a href="../" hreflang="tr" lang="tr">Türkçe</a></li>
+            <li><a href="../de/" hreflang="de" lang="de">Deutsch</a></li>
+            <li><a href="../fr/" hreflang="fr" lang="fr">Français</a></li>
+            <li><a href="../es/" hreflang="es" lang="es">Español</a></li>
+            <li><a href="../pt/" hreflang="pt" lang="pt">Português</a></li>
+            <li><a href="../it/" hreflang="it" lang="it">Italiano</a></li>
+            <li><a href="../nl/" hreflang="nl" lang="nl">Nederlands</a></li>
+            <li><a href="../pl/" hreflang="pl" lang="pl">Polski</a></li>
+            <li><a href="../ru/" hreflang="ru" lang="ru">Русский</a></li>
+            <li><a href="../uk/" hreflang="uk" lang="uk">Українська</a></li>
+            <li><a href="../ar/" hreflang="ar" lang="ar">العربية</a></li>
+            <li><a href="../fa/" hreflang="fa" lang="fa">فارسی</a></li>
+            <li><a href="../hi/" hreflang="hi" lang="hi" aria-current="true">हिन्दी</a></li>
+            <li><a href="../zh/" hreflang="zh" lang="zh">中文</a></li>
+            <li><a href="../ja/" hreflang="ja" lang="ja">日本語</a></li>
+            <li><a href="../ko/" hreflang="ko" lang="ko">한국어</a></li>
+            <li><a href="../id/" hreflang="id" lang="id">Bahasa Indonesia</a></li>
+            <li><a href="../vi/" hreflang="vi" lang="vi">Tiếng Việt</a></li>
+            <li><a href="../sv/" hreflang="sv" lang="sv">Svenska</a></li>
+        </ul>
+      </details>
+
+      <a class="nav-cta" href="../download/BBTR-Web-Inspector-8.3.0.zip" download>ज़िप डाउनलोड करें</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow"><span class="dot" aria-hidden="true"></span> Chrome MV3 · v8.3.0 · MCP सक्षम</p>
+        <h1 id="hero-title"><span class="underline">कब्जा</span> सत्र.<br>बंद कर दो <span class="accent">सुरक्षा अंतराल</span>.</h1>
+        <p class="lead">बीबीटीआर वेब इंस्पेक्टर नेटवर्क ट्रैफिक, डीओएम, स्टोरेज, फॉर्म और फ्रेमवर्क स्थिति को रिकॉर्ड करता है <strong>आपके ब्राउज़र में स्थानीय रूप से</strong>. अपने MCP सर्वर के माध्यम से, AI एजेंट निर्यातित संग्रह को खोल सकते हैं, चला सकते हैं <strong>निष्क्रिय सुरक्षा ऑडिट</strong>, सबूतों को सत्यापित करें और प्रतिगमन परीक्षणों के साथ समाधान प्रस्तावित करें।</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="../download/BBTR-Web-Inspector-8.3.0.zip" download>ज़िप · v8.3.0 डाउनलोड करें</a>
+          <a class="btn btn-ghost" href="https://github.com/ByBrawe/BBTR-Web-Inspector" rel="noopener">GitHub पर देखें</a>
+        </div>
+        <ul class="stats" aria-label="मुख्य संख्याएँ">
+          <li><strong>4</strong><span>कैप्चर मोड</span></li>
+          <li><strong>29</strong><span>निष्क्रिय ऑडिट नियम</span></li>
+          <li><strong>9</strong><span>MCP उपकरण</span></li>
+          <li><strong>0</strong><span>टेलीमेट्री</span></li>
+        </ul>
+        <p class="hero-note">केवल उन साइटों पर उपयोग करें जो आपके स्वामित्व में हैं या उन परीक्षण परिवेशों पर उपयोग करें जिनके मूल्यांकन के लिए आप स्पष्ट रूप से अधिकृत हैं।</p>
+      </div>
+
+      <div class="console" aria-hidden="true">
+        <div class="console-bar">
+          <span class="lights"><i></i><i></i><i></i></span>
+          <span>bbtr://session/local-demo</span>
+          <b>clone</b>
+        </div>
+        <ul class="console-rows">
+          <li><span class="tag ok">NET</span><span class="what">POST /api/checkout · 200</span><span class="meta">412 ms</span></li>
+          <li><span class="tag">STORE</span><span class="what">localStorage → 12 keys</span><span class="meta">auth_token*</span></li>
+          <li><span class="tag">IDB</span><span class="what">app-db / users · 48 rows</span><span class="meta">3 stores</span></li>
+          <li><span class="tag">FW</span><span class="what">React · AccountApp</span><span class="meta">state · effect</span></li>
+          <li><span class="tag warn">NEXT</span><span class="what">__NEXT_DATA__ · pageProps</span><span class="meta">12 KB</span></li>
+          <li><span class="tag bad">AUDIT</span><span class="what">sk-… key in HTML</span><span class="meta">high</span></li>
+        </ul>
+        <div class="console-foot">
+          <span class="chip hot">client-side LLM key</span>
+          <span class="chip warm">mixed content</span>
+          <span class="chip warm">weak CSP</span>
+          <span class="chip cool">session.json</span>
+          <span class="chip cool">network.har</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="features" aria-labelledby="features-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">01-यह क्या करता है</span>
+        <h2 id="features-title">एक क्लिक में डीप सेशन कैप्चर, एक कमांड में एआई विश्लेषण</h2>
+        <p>एक सादे "एचएआर के रूप में सहेजें" फ़ाइल से परे: यह पृष्ठ स्थिति, एप्लिकेशन स्थिति और उपयोगकर्ता प्रवाह को एक पोर्टेबल ज़िप संग्रह में पैकेज करता है।</p>
+      </div>
+      <div class="card-grid">
+        <article class="card">
+          <span class="num">01 / network</span>
+          <h3>नेटवर्क ट्रैफ़िक और HAR 1.2</h3>
+          <p>मेटाडेटा, समय, विफलताओं और कैप्चर करने योग्य फ़ेच/एक्सएचआर निकायों का अनुरोध करें; वेबसॉकेट/एसएसई इवेंट। एक मानक <code>network.har</code> फ़ाइल निर्यात करता है।</p>
+        </article>
+        <article class="card">
+          <span class="num">02 / state</span>
+          <h3>भंडारण और ब्राउज़र एपीआई</h3>
+          <p>लोकलस्टोरेज, सेशनस्टोरेज, कुकी फ्लैग, इंडेक्सेडडीबी स्कीमा और पंक्तियाँ, कैश स्टोरेज, ओपीएफएस, सर्विस वर्कर पंजीकरण, वेब लॉक और स्टोरेज एपीआई अनुमान।</p>
+        </article>
+        <article class="card">
+          <span class="num">03 / framework</span>
+          <h3>रिएक्ट, व्यू, एंगुलर और नेक्स्ट.जेएस</h3>
+          <p>घटक वृक्ष, प्रॉप्स, राज्य और हुक मान <code>hookKinds</code> के साथ राज्य/रेफ/प्रभाव/कॉलबैक/मेमो को अलग करते हैं। Next.js पेज राउटर <code>#__NEXT_DATA__</code> निष्कर्षण।</p>
+        </article>
+        <article class="card">
+          <span class="num">04 / inspector</span>
+          <h3>DOM, फॉर्म और उपयोगकर्ता प्रवाह</h3>
+          <p>HTML स्नैपशॉट, DOM स्केलेटन, म्यूटेशन सारांश, फॉर्म फ़ील्ड और सबमिट, क्लिक/नेविगेशन इवेंट, प्रदर्शन मेट्रिक्स, कंसोल और त्रुटि लॉग, स्क्रीनशॉट।</p>
+        </article>
+        <article class="card">
+          <span class="num">05 / audit</span>
+          <h3>निष्क्रिय सुरक्षा ऑडिट</h3>
+          <p>संग्रह पर 29 नियम: क्लाइंट को रहस्य लीक करना, ब्राउज़र से उपयोग की जाने वाली एलएलएम एपीआई कुंजियाँ, मिश्रित सामग्री, गायब एसआरआई/सीएसपी, असुरक्षित कुकीज़, सीओआरएस गलतियाँ और बहुत कुछ।</p>
+        </article>
+        <article class="card">
+          <span class="num">06 / mcp</span>
+          <h3>एजेंटों के लिए एमसीपी सर्वर</h3>
+          <p>एक निर्भरता-मुक्त stdio MCP सर्वर जो 9 टूल, 3 संसाधनों और तैयार संकेतों को प्रदर्शित करता है। <code>scripts/setup-mcp.mjs</code> क्लाउड कोड, क्लाउड डेस्कटॉप, कर्सर, वीएस कोड, कोडेक्स, जेमिनी सीएलआई, विंडसर्फ, क्लाइन और जेड के लिए तैयार कॉन्फ़िगरेशन तैयार करता है।</p>
+        </article>
+        <article class="card">
+          <span class="num">07 / scope</span>
+          <h3>वैकल्पिक पता, नई विंडो</h3>
+          <p>प्रोजेक्ट पता फ़ील्ड खाली प्रारंभ होती हैं; सभी HTTP(S) पृष्ठों को रिकॉर्ड करने के लिए उन्हें खाली छोड़ दें। रिकॉर्डिंग शुरू करने से एक नई क्रोम विंडो खुलती है (डिफ़ॉल्ट रूप से), और टैब वहां खुलते हैं या बाद में सत्र में शामिल हो जाते हैं।</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="security-testing" aria-labelledby="security-title">
+    <div class="wrap split">
+      <div>
+        <span class="kicker">02 - सुरक्षा परीक्षण</span>
+        <h2 id="security-title">एआई को अंतर पाटने के लिए आवश्यक साक्ष्य दीजिए</h2>
+        <p class="lead">बीबीटीआर रिकॉर्ड से अधिक कार्य करता है; यह संग्रह को साक्ष्य में बदल देता है जिसे एआई एजेंट पढ़ सकता है। <code>bbtr_security_audit</code> टूल गंभीरता के आधार पर निष्कर्षों को सूचीबद्ध करता है, हर गुप्त मूल्य को छुपाता है और 20 भाषाओं में रिपोर्ट तैयार करता है (अंग्रेजी और तुर्की में पूर्ण नियम पाठ, अन्य 18 के लिए अंग्रेजी नियम फ़ॉलबैक के साथ स्थानीयकृत रिपोर्ट यूआई)। फिर एजेंट संबंधित घटनाओं के बारे में पूछताछ कर सकता है और सुधार तथा प्रतिगमन परीक्षण का सुझाव दे सकता है।</p>
+        <ul class="check-list">
+          <li><span><strong>गुप्त स्कैनिंग:</strong> AWS, Google, GitHub, Slack, Stripe, OpenAI/Anthropic और HTML में JWT पैटर्न, अनुरोध/प्रतिक्रिया निकाय, हेडर, URL पैरामीटर, लोकलस्टोरेज/सेशनस्टोरेज, IndexedDB और फ्रेमवर्क स्थिति।</span></li>
+          <li><span><strong>LLM API कुंजियाँ:</strong> क्लाइंट-विज़िबल क्रेडेंशियल्स सहित OpenAI, एंथ्रोपिक, जेमिनी, ग्रोक, ओपनराउटर, मिस्ट्रल और समान प्रदाताओं के लिए सीधे ब्राउज़र अनुरोध।</span></li>
+          <li><span><strong>परिवहन सुरक्षा:</strong> सक्रिय/निष्क्रिय मिश्रित सामग्री, HTTP प्रपत्र लक्ष्य, HTTP पृष्ठों पर पासवर्ड फ़ील्ड, असुरक्षित WebSocket/HTTP अनुरोध।</span></li>
+          <li><span><strong>शीर्षक और नीति:</strong> अनुपलब्ध SRI, कमजोर या अनुपलब्ध मेटा CSP, अनुपलब्ध बेसलाइन सुरक्षा हेडर, CORS <code>*</code> + क्रेडेंशियल संयोजन, सर्वर बैनर।</span></li>
+          <li><span><strong>कुकीज़:</strong> सुरक्षित, HttpOnly और सेमसाइट विशेषताएँ गायब हैं; <code>SameSite=None</code> उपयोग.</span></li>
+          <li><span><strong>जानकारी प्रकटीकरण:</strong> सार्वजनिक स्रोत मानचित्र, <code>sourceMappingURL</code> संदर्भ, <code>noopener</code> के बिना <code>target="_blank"</code> लिंक।</span></li>
+        </ul>
+      </div>
+      <div>
+        <div class="card">
+          <h3>नमूना आउटपुट</h3>
+          <pre><code>$ node mcp/audit.mjs session.zip --lang en --format md
+
+# BBTR Web Inspector · Passive Security Report
+| Severity | Findings |
+|----------|---------:|
+| high     |        4 |
+| medium   |        7 |
+
+### [high] LLM provider API key used from the browser
+- host=api.openai.com endpoint=https://api.openai.com/v1/chat/completions
+- provider credential sent in request header (value hidden)
+
+**Recommendation:** Proxy LLM calls through your backend…
+</code></pre>
+          <p class="hero-note">सभी सबूत छिपाए गए हैं: <code>sk-proj-…Kk</code>। रिपोर्ट में कच्ची कुकी या टोकन मान कभी नहीं लिखे जाते हैं।</p>
+          <div class="btn-row">
+            <a class="btn btn-ghost btn-small" href="../en/sample-report.html">नमूना रिपोर्ट खोलें (सिंथेटिक डेटा) →</a>
+          </div>
+        </div>
+        <p class="notice"><strong>सीमा:</strong> ऑडिट निष्क्रिय है; यह कोई अनुरोध नहीं भेजता है, किसी चीज़ का शोषण नहीं करता है और शोषणशीलता साबित नहीं करता है। इसका उपयोग केवल उन साइटों पर करें जिनके मालिक आप हैं या जिन्हें परीक्षण करने और निष्कर्षों को मैन्युअल रूप से सत्यापित करने के लिए अधिकृत किया गया है।</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="mcp" aria-labelledby="mcp-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">03 - एमसीपी सर्वर</span>
+        <h2 id="mcp-title">अपने एआई एजेंट को स्वयं अभिलेखों का निरीक्षण करने दें</h2>
+        <p><code>mcp/server.mjs</code> stdio पर न्यूलाइन-डीलिमिटेड JSON-RPC 2.0 बोलता है और Node.js से परे इसकी निर्भरता शून्य है। एजेंट संग्रह खोलता है, ऑडिट चलाता है, फिर प्रासंगिक उपकरणों के साथ साक्ष्य का सत्यापन करता है।</p>
+      </div>
+      <div class="split">
+        <div>
+          <h3>9 उपकरण · 3 संसाधन · 2 संकेत</h3>
+          <ul class="tool-grid">
+            <li><code>bbtr_open_archive</code>Session मेटाडेटा, विकल्प, श्रेणियां</li>
+            <li><code>bbtr_security_audit</code>29-नियम निष्क्रिय ऑडिट (20 भाषाएँ)</li>
+            <li><code>bbtr_network</code>अनुरोध, एक्सचेंज, त्रुटियां, डोमेन</li>
+            <li><code>bbtr_storage</code>कुकीज़, भंडारण, आईडीबी, कैश, ओपीएफएस</li>
+            <li><code>bbtr_forms</code>फॉर्म फ़ील्ड और सबमिशन</li>
+            <li><code>bbtr_framework</code>React/Vue/Angular/अगला स्नैपशॉट</li>
+            <li><code>bbtr_query_events</code>घटनाओं को श्रेणी/प्रकार/समय के अनुसार फ़िल्टर किया गया</li>
+            <li><code>bbtr_search</code> सभी घटनाओं में पूर्ण-पाठ खोज</li>
+            <li><code>bbtr_export_report</code>ऑफ़लाइन HTML + मार्कडाउन रिपोर्ट</li>
+          </ul>
+          <p class="hero-note">संसाधन: <code>bbtr://guide</code>, <code>bbtr://archive-format</code>, <code>bbtr://audit-rules</code>। संकेत: <code>security-review</code> और <code>session-debug</code>।</p>
+        </div>
+        <div>
+          <div class="code-label"><span>claude_desktop_config.json / mcp.json</span><span><a href="https://github.com/ByBrawe/BBTR-Web-Inspector/blob/main/docs/MCP.md" rel="noopener">एमसीपी गाइड</a> · <a href="https://github.com/ByBrawe/BBTR-Web-Inspector/blob/main/docs/CLIENTS.md" rel="noopener">कोडिंग एजेंट →</a></span></div>
+          <pre><code>{
+  "mcpServers": {
+    "bbtr-web-inspector": {
+      "command": "node",
+      "args": ["C:/path/to/BBTR-Web-Inspector/mcp/server.mjs"],
+      "env": {
+        "BBTR_ARCHIVE_DIR": "C:/path/to/bbtr-archives"
+      }
+    }
+  }
+}</code></pre>
+          <div class="code-label"><span>सीएलआई - एमसीपी क्लाइंट के बिना</span></div>
+          <pre><code>node mcp/audit.mjs session.zip --lang en --format html --out report.html
+node mcp/audit.mjs extracted-folder --format json --min-severity medium --fail-on high</code></pre>
+          <p class="hero-note">पुरालेख पथ <code>BBTR_ARCHIVE_DIR</code> से पूर्ण या सापेक्ष हो सकते हैं। सर्वर केवल स्थानीय फ़ाइलें पढ़ता है और कोई नेटवर्क अनुरोध नहीं करता है। कोडिंग एजेंटों के लिए, <code>node scripts/setup-mcp.mjs --client all</code> तैयार कॉन्फ़िगरेशन प्रिंट करता है।</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="modes" aria-labelledby="modes-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">04 - कैप्चर मोड</span>
+        <h2 id="modes-title">अपनी आवश्यकताओं के लिए आकार और गहराई को संतुलित करें</h2>
+        <p>मोड केवल पंक्ति, आकार और समय बजट बदलते हैं; फ़ीचर चेकबॉक्स स्वतंत्र रहते हैं। डिफ़ॉल्ट <strong>क्लोन</strong> है, जिसकी सीमाएँ उच्चतम हैं।</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <caption>प्रोफ़ाइल कैप्चर करें (v8.3.0). संवेदनशील विकल्प केवल स्पष्ट पुष्टि के बाद ही रिकॉर्ड किए जाते हैं।</caption>
+          <thead>
+            <tr><th scope="col">तरीका</th><th scope="col">के लिए सर्वोत्तम</th><th scope="col">अनुक्रमितडीबी</th><th scope="col">DOM HTML/नोड्स</th><th scope="col">ढाँचे की गहराई</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">हल्का</th><td>तेज़, कम-संसाधन कैप्चर</td><td>15 डीबी · 60 डिबग पंक्तियाँ</td><td>150 केबी/800</td><td>60 घटक · 12 हुक · अगला डेटा 30 केबी</td></tr>
+            <tr><th scope="row">संतुलित</th><td>प्रतिदिन विकास और डिबगिंग</td><td>40 डीबी · 120 डिबग पंक्तियाँ</td><td>300 केबी/1200</td><td>120 घटक · 25 हुक · अगला डेटा 60 केबी</td></tr>
+            <tr><th scope="row">गहरा</th><td>जटिल एसपीए और डेटा-भारी पृष्ठ</td><td>50 डीबी · 160 डिबग पंक्तियाँ</td><td>400 केबी/1600</td><td>180 घटक · 40 हुक · अगला डेटा 100 केबी</td></tr>
+            <tr><th scope="row">क्लोन <span class="tag-default">DEFAULT</span></th><td>सबसे संपूर्ण पुरालेख</td><td>60 डीबी · 200 डिबग पंक्तियाँ</td><td>500 केबी/2000</td><td>240 घटक · 50 हुक · अगला डेटा 160 केबी</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="hero-note">संवेदनशील डेटा चेतावनी: क्लोन मोड में कुकीज़, टोकन, फॉर्म मान, कच्चे HTTP निकाय और फ्रेमवर्क स्थिति शामिल हो सकती है। साझा करने से पहले पुरालेखों की समीक्षा करें; एमसीपी उपकरण डिफ़ॉल्ट रूप से मानों को संशोधित करते हैं।</p>
+    </div>
+  </section>
+
+  <section class="section" id="install" aria-labelledby="install-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">05-स्थापना</span>
+        <h2 id="install-title">इसे तीन चरणों में क्रोम में लोड करें</h2>
+        <p>Chrome वेब स्टोर की आवश्यकता नहीं. रिलीज़ ज़िप में केवल एक्सटेंशन फ़ाइलें हैं; एमसीपी सर्वर और सीएलआई के लिए, रिपॉजिटरी को क्लोन करें या इस रिलीज़ ज़िप का उपयोग करें।</p>
+      </div>
+      <ol class="steps">
+        <li>
+          <h3>डाउनलोड करें और निकालें</h3>
+          <p>डाउनलोड करना <a href="../download/BBTR-Web-Inspector-8.3.0.zip" download>बीबीटीआर-वेब-इंस्पेक्टर-8.3.0.ज़िप</a> और इसे निकालें. इसमें एक शामिल है <code>BBTR-Web-Inspector-8.3.0/</code> फ़ोल्डर.</p>
+        </li>
+        <li>
+          <h3>डेवलपर मोड सक्षम करें</h3>
+          <p>Chrome में <code>chrome://extensions</code> खोलें और ऊपरी दाएं कोने में <strong>डेवलपर मोड</strong> पर स्विच करें।</p>
+        </li>
+        <li>
+          <h3>अनपैक्ड एक्सटेंशन लोड करें</h3>
+          <p><strong>लोड अनपैक्ड</strong> पर क्लिक करें और निकाले गए <code>BBTR-Web-Inspector-8.3.0</code> फ़ोल्डर का चयन करें। आइकन को अपने टूलबार पर पिन करें.</p>
+        </li>
+      </ol>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="../download/BBTR-Web-Inspector-8.3.0.zip" download>एक्सटेंशन ज़िप डाउनलोड करें</a>
+        <a class="btn btn-ghost" href="https://github.com/ByBrawe/BBTR-Web-Inspector/releases/tag/v8.3.0" rel="noopener">GitHub रिलीज़ और SHA-256</a>
+        <a class="btn btn-ghost" href="https://github.com/ByBrawe/BBTR-Web-Inspector/blob/main/README.hi.md" rel="noopener">README (हिन्दी)</a>
+        <a class="btn btn-ghost" href="https://github.com/ByBrawe/BBTR-Web-Inspector/blob/main/docs/CLIENTS.md" rel="noopener">कोडिंग एजेंट सेटअप</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq" aria-labelledby="faq-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">06 - अक्सर पूछे जाने वाले प्रश्न</span>
+        <h2 id="faq-title">अक्सर पूछे जाने वाले प्रश्नों</h2>
+      </div>
+      <div class="faq">
+        <details open>
+          <summary>क्या बीबीटीआर वेब इंस्पेक्टर मुफ़्त है?</summary>
+          <div class="faq-body"><p>हाँ। यह एमआईटी लाइसेंस के तहत खुला स्रोत है। एक्सटेंशन, एमसीपी सर्वर और ऑडिट सीएलआई बिना किसी विज्ञापन, सशुल्क टियर या टेलीमेट्री के मुफ़्त हैं।</p></div>
+        </details>
+        <details>
+          <summary>एमसीपी क्या है और बीबीटीआर वेब इंस्पेक्टर एमसीपी सर्वर के रूप में कैसे काम करता है?</summary>
+          <div class="faq-body"><p>मॉडल कॉन्टेक्स्ट प्रोटोकॉल (एमसीपी) एआई एजेंटों को एक मानक प्रोटोकॉल के माध्यम से स्थानीय टूल को कॉल करने की सुविधा देता है। रिपॉजिटरी <code>mcp/server.mjs</code>, एक निर्भरता-मुक्त stdio MCP सर्वर को शिप करता है। क्लाउड डेस्कटॉप, कर्सर, वीएस कोड या किसी एमसीपी क्लाइंट में <code>node &lt;path&gt;/mcp/server.mjs</code> जोड़ें; एजेंट एक संग्रह खोल सकता है, नेटवर्क/स्टोरेज/फॉर्म/फ्रेमवर्क डेटा को क्वेरी कर सकता है और एक निष्क्रिय सुरक्षा ऑडिट चला सकता है।</p></div>
+        </details>
+        <details>
+          <summary>एक्सटेंशन मेरा डेटा कहां भेजता है?</summary>
+          <div class="faq-body"><p>कहीं नहीं. रिकॉर्डिंग ब्राउज़र-स्थानीय IndexedDB में रहती हैं और निर्यात आपकी डिस्क पर ज़िप फ़ाइलों के रूप में सहेजे जाते हैं। एमसीपी सर्वर और ऑडिट सीएलआई केवल स्थानीय फाइलें पढ़ते हैं, कोई नेटवर्क अनुरोध नहीं भेजते हैं और किसी इंस्टॉलेशन की आवश्यकता नहीं होती है।</p></div>
+        </details>
+        <details>
+          <summary>मैं किन साइटों का परीक्षण कर सकता हूं?</summary>
+          <div class="faq-body"><p>केवल वे साइटें जिनका स्वामित्व आपके पास है या जिन्हें परीक्षण के लिए स्पष्ट रूप से अधिकृत किया गया है। यह टूल निष्क्रिय समीक्षा के लिए है: यह अनुरोधों को दोबारा नहीं चलाता है, सत्र नहीं चुराता है या तीसरे पक्ष के खातों से कुकीज़/टोकन स्थानांतरित नहीं करता है।</p></div>
+        </details>
+        <details>
+          <summary>क्या सुरक्षा ऑडिट शोषणशीलता साबित करता है?</summary>
+          <div class="faq-body"><p>नहीं, ऑडिट कैप्चर किए गए क्लाइंट-साइड साक्ष्य पर अनुमानी, निष्क्रिय जांच चलाता है। निष्कर्षों को मैन्युअल रूप से सत्यापित किया जाना चाहिए; मुख्य-दस्तावेज़ प्रतिक्रिया हेडर आमतौर पर कैप्चर नहीं किए जाते हैं, इसलिए गुम-हेडर निष्कर्षों की पुष्टि <code>curl</code> या DevTools से की जानी चाहिए।</p></div>
+        </details>
+        <details>
+          <summary>क्या यह Chrome वेब स्टोर पर है या ज़िप से इंस्टॉल किया गया है?</summary>
+          <div class="faq-body"><p>रिलीज़ को GitHub रिलीज़ पर ज़िप फ़ाइलों के रूप में प्रकाशित किया जाता है। ज़िप निकालें, <code>chrome://extensions</code> खोलें, डेवलपर मोड सक्षम करें और <code>BBTR-Web-Inspector-8.3.0</code> फ़ोल्डर का चयन करने के लिए "लोड अनपैक्ड" का उपयोग करें।</p></div>
+        </details>
+        <details>
+          <summary>क्या यह सभी पेजों या किसी एक साइट को रिकॉर्ड करता है?</summary>
+          <div class="faq-body"><p>प्रोजेक्ट पता फ़ील्ड वैकल्पिक हैं और खाली प्रारंभ होते हैं। ब्राउज़र में प्रत्येक HTTP(S) पेज को रिकॉर्ड करने के लिए उन्हें खाली छोड़ दें, या उन साइटों पर कैप्चर सीमित करने के लिए पते दर्ज करें। <strong>रिकॉर्डिंग शुरू होने पर एक नई क्रोम विंडो खोलें</strong> डिफ़ॉल्ट रूप से चालू है और आपके द्वारा वहां खोले गए पेज रिकॉर्डिंग में शामिल हो जाते हैं।</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="./">
+          <img class="brand-mark" src="../assets/favicon.svg" alt="" width="34" height="34">
+          <span><small>ByBrawe</small>BBTR Web Inspector</span>
+        </a>
+        <p>स्थानीय वेब सत्र कैप्चर, निष्क्रिय सुरक्षा ऑडिट और एमसीपी सर्वर। एमआईटी लाइसेंस प्राप्त. अपनी स्वयं की साइटों या परीक्षण परिवेशों पर उपयोग करें जिनके मूल्यांकन के लिए आप अधिकृत हैं।</p>
+
+        <ul class="footer-langs" aria-label="भाषा">
+          <li><a href="../en/" hreflang="en" lang="en">English</a></li>
+          <li><a href="../" hreflang="tr" lang="tr">Türkçe</a></li>
+          <li><a href="../de/" hreflang="de" lang="de">Deutsch</a></li>
+          <li><a href="../fr/" hreflang="fr" lang="fr">Français</a></li>
+          <li><a href="../es/" hreflang="es" lang="es">Español</a></li>
+          <li><a href="../pt/" hreflang="pt" lang="pt">Português</a></li>
+          <li><a href="../it/" hreflang="it" lang="it">Italiano</a></li>
+          <li><a href="../nl/" hreflang="nl" lang="nl">Nederlands</a></li>
+          <li><a href="../pl/" hreflang="pl" lang="pl">Polski</a></li>
+          <li><a href="../ru/" hreflang="ru" lang="ru">Русский</a></li>
+          <li><a href="../uk/" hreflang="uk" lang="uk">Українська</a></li>
+          <li><a href="../ar/" hreflang="ar" lang="ar">العربية</a></li>
+          <li><a href="../fa/" hreflang="fa" lang="fa">فارسی</a></li>
+          <li><a href="../hi/" hreflang="hi" lang="hi" aria-current="true">हिन्दी</a></li>
+          <li><a href="../zh/" hreflang="zh" lang="zh">中文</a></li>
+          <li><a href="../ja/" hreflang="ja" lang="ja">日本語</a></li>
+          <li><a href="../ko/" hreflang="ko" lang="ko">한국어</a></li>
+          <li><a href="../id/" hreflang="id" lang="id">Bahasa Indonesia</a></li>
+          <li><a href="../vi/" hreflang="vi" lang="vi">Tiếng Việt</a></li>
+          <li><a href="../sv/" hreflang="sv" lang="sv">Svenska</a></li>
+        </ul></div>
+      <ul class="footer-links">
+        <li><a href="https://github.com/ByBrawe/BBTR-Web-Inspector" rel="noopener">GitHub</a></li>
+        <li><a href="https://github.com/ByBrawe/BBTR-Web-Inspector/releases" rel="noopener">विज्ञप्ति</a></li>
+        <li><a href="https://github.com/ByBrawe/BBTR-Web-Inspector/blob/main/README.hi.md" rel="noopener">README</a></li>
+        <li><a href="https://github.com/ByBrawe/BBTR-Web-Inspector/blob/main/docs/MCP.md" rel="noopener">एमसीपी गाइड</a></li>
+        <li><a href="https://github.com/ByBrawe/BBTR-Web-Inspector/blob/main/docs/CLIENTS.md" rel="noopener">कोडिंग एजेंट</a></li>
+        <li><a href="https://github.com/ByBrawe/BBTR-Web-Inspector/blob/main/PRIVACY.md" rel="noopener">गोपनीयता</a></li>
+        <li><a href="https://github.com/ByBrawe/BBTR-Web-Inspector/blob/main/SECURITY.md" rel="noopener">सुरक्षा</a></li>
+        <li><a href="https://github.com/ByBrawe/BBTR-Web-Inspector/blob/main/LICENSE" rel="noopener">एमआईटी लाइसेंस</a></li>
+        <li><a href="../llms.txt">llms.txt</a></li>
+
+      </ul>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 ByBrawe · BBTR Web Inspector v8.3.0</span>
+      <span>निष्क्रिय विश्लेषण उपकरण; केवल अधिकृत परीक्षण में ही उपयोग करें।</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

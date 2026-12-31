@@ -1,0 +1,576 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BBTR Web Inspector — Trình ghi phiên web, Kiểm tra bảo mật thụ động &amp; Máy chủ MCP</title>
+<meta name="description" content="Trình kiểm tra web BBTR: nắm bắt cục bộ mạng, DOM, bộ lưu trữ, trạng thái khung và biểu mẫu bằng tiện ích mở rộng Chrome Manifest V3, sau đó cho phép các tác nhân AI chạy kiểm tra bảo mật thụ động thông qua máy chủ MCP tích hợp sẵn. Miễn phí, mã nguồn mở, không đo từ xa.">
+<meta name="keywords" content="BBTR Web Inspector, Chrome extension, web inspector, session capture, security testing, passive security audit, MCP server, Model Context Protocol, AI agent, AI security, HAR export, IndexedDB, React state, Next.js __NEXT_DATA__">
+<meta name="author" content="Ömer Nuri TEKTAŞ (ByBrawe)">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="theme-color" content="#07101d">
+<link rel="canonical" href="https://bybrawe.github.io/BBTR-Web-Inspector/vi/">
+<link rel="alternate" hreflang="en" href="https://bybrawe.github.io/BBTR-Web-Inspector/en/">
+<link rel="alternate" hreflang="tr" href="https://bybrawe.github.io/BBTR-Web-Inspector/">
+<link rel="alternate" hreflang="de" href="https://bybrawe.github.io/BBTR-Web-Inspector/de/">
+<link rel="alternate" hreflang="fr" href="https://bybrawe.github.io/BBTR-Web-Inspector/fr/">
+<link rel="alternate" hreflang="es" href="https://bybrawe.github.io/BBTR-Web-Inspector/es/">
+<link rel="alternate" hreflang="pt" href="https://bybrawe.github.io/BBTR-Web-Inspector/pt/">
+<link rel="alternate" hreflang="it" href="https://bybrawe.github.io/BBTR-Web-Inspector/it/">
+<link rel="alternate" hreflang="nl" href="https://bybrawe.github.io/BBTR-Web-Inspector/nl/">
+<link rel="alternate" hreflang="pl" href="https://bybrawe.github.io/BBTR-Web-Inspector/pl/">
+<link rel="alternate" hreflang="ru" href="https://bybrawe.github.io/BBTR-Web-Inspector/ru/">
+<link rel="alternate" hreflang="uk" href="https://bybrawe.github.io/BBTR-Web-Inspector/uk/">
+<link rel="alternate" hreflang="ar" href="https://bybrawe.github.io/BBTR-Web-Inspector/ar/">
+<link rel="alternate" hreflang="fa" href="https://bybrawe.github.io/BBTR-Web-Inspector/fa/">
+<link rel="alternate" hreflang="hi" href="https://bybrawe.github.io/BBTR-Web-Inspector/hi/">
+<link rel="alternate" hreflang="zh" href="https://bybrawe.github.io/BBTR-Web-Inspector/zh/">
+<link rel="alternate" hreflang="ja" href="https://bybrawe.github.io/BBTR-Web-Inspector/ja/">
+<link rel="alternate" hreflang="ko" href="https://bybrawe.github.io/BBTR-Web-Inspector/ko/">
+<link rel="alternate" hreflang="id" href="https://bybrawe.github.io/BBTR-Web-Inspector/id/">
+<link rel="alternate" hreflang="vi" href="https://bybrawe.github.io/BBTR-Web-Inspector/vi/">
+<link rel="alternate" hreflang="sv" href="https://bybrawe.github.io/BBTR-Web-Inspector/sv/">
+<link rel="alternate" hreflang="x-default" href="https://bybrawe.github.io/BBTR-Web-Inspector/en/">
+
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BBTR Web Inspector">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="tr_TR">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="pt_PT">
+<meta property="og:locale:alternate" content="it_IT">
+<meta property="og:locale:alternate" content="nl_NL">
+<meta property="og:locale:alternate" content="pl_PL">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:locale:alternate" content="uk_UA">
+<meta property="og:locale:alternate" content="ar_AR">
+<meta property="og:locale:alternate" content="fa_IR">
+<meta property="og:locale:alternate" content="hi_IN">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta property="og:locale:alternate" content="id_ID">
+<meta property="og:locale:alternate" content="sv_SE">
+
+<meta property="og:title" content="Thanh tra web BBTR — Chụp. Thanh tra. Làm cứng lại.">
+<meta property="og:description" content="Ghi lại phiên web cục bộ, kiểm tra bảo mật thụ động 29 quy tắc và máy chủ MCP cho các tác nhân AI. Chrome MV3 · Mã nguồn mở · Không đo từ xa.">
+<meta property="og:url" content="https://bybrawe.github.io/BBTR-Web-Inspector/vi/">
+<meta property="og:image" content="https://bybrawe.github.io/BBTR-Web-Inspector/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="BBTR Web Inspector — Ghi lại phiên. Đóng các lỗ hổng bảo mật.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Thanh tra web BBTR — Chụp. Thanh tra. Làm cứng lại.">
+<meta name="twitter:description" content="Trình ghi phiên Chrome MV3 + kiểm tra bảo mật thụ động + máy chủ MCP. Đối với các trang web của riêng bạn và được ủy quyền.">
+<meta name="twitter:image" content="https://bybrawe.github.io/BBTR-Web-Inspector/assets/og.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://bybrawe.github.io/BBTR-Web-Inspector/vi/#software",
+      "name": "BBTR Web Inspector",
+      "softwareVersion": "8.3.0",
+      "applicationCategory": "DeveloperApplication",
+      "applicationSubCategory": "Kiểm tra bảo mật & thanh tra web",
+      "operatingSystem": "Chrome, Chromium, Edge (Manifest V3)",
+      "description": "Trình ghi phiên web cục bộ, kiểm tra bảo mật thụ động và máy chủ MCP. Nắm bắt mạng, DOM, lưu trữ, biểu mẫu và trạng thái khung; Tác nhân AI có thể kiểm tra tài liệu lưu trữ và báo cáo các phát hiện bảo mật.",
+      "url": "https://bybrawe.github.io/BBTR-Web-Inspector/vi/",
+      "downloadUrl": "https://github.com/ByBrawe/BBTR-Web-Inspector/releases/tag/v8.3.0",
+      "releaseNotes": "https://github.com/ByBrawe/BBTR-Web-Inspector/blob/main/CHANGELOG.md",
+      "license": "https://opensource.org/license/mit",
+      "isAccessibleForFree": true,
+      "inLanguage": [
+        "en",
+        "tr",
+        "de",
+        "fr",
+        "es",
+        "pt",
+        "it",
+        "nl",
+        "pl",
+        "ru",
+        "uk",
+        "ar",
+        "fa",
+        "hi",
+        "zh",
+        "ja",
+        "ko",
+        "id",
+        "vi",
+        "sv"
+      ],
+      "author": {
+        "@type": "Person",
+        "name": "Ömer Nuri TEKTAŞ",
+        "alternateName": "ByBrawe",
+        "url": "https://github.com/ByBrawe"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "featureList": [
+        "Ghi lại phiên HTTP(S) cục bộ bằng xuất ZIP",
+        "Xuất HAR 1.2",
+        "4 chế độ chụp: nhẹ, cân bằng, sâu, sao chép",
+        "Địa chỉ dự án tùy chọn (ghi trống tất cả các trang HTTP(S)) và khởi động cửa sổ Chrome mới",
+        "Ghi lại React, Vue 2/3, Angular và Next.js __NEXT_DATA__",
+        "IndexedDB, Bộ nhớ đệm, OPFS và chụp Service Worker",
+        "Kiểm tra bảo mật thụ động 29 quy tắc với các báo cáo bằng 20 ngôn ngữ",
+        "Máy chủ MCP hiển thị 9 công cụ trên stdio cộng với trình trợ giúp thiết lập tác nhân mã hóa",
+        "Báo cáo bảo mật HTML và Markdown ngoại tuyến"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://bybrawe.github.io/BBTR-Web-Inspector/vi/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Thanh tra web BBTR có miễn phí không?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Đúng. Nó là nguồn mở theo giấy phép MIT. Tiện ích mở rộng, máy chủ MCP và CLI kiểm tra đều miễn phí, không có quảng cáo, bậc trả phí hoặc đo từ xa."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "MCP là gì và BBTR Web Inspector hoạt động như một máy chủ MCP như thế nào?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Giao thức bối cảnh mô hình (MCP) cho phép các tác nhân AI gọi các công cụ cục bộ thông qua giao thức chuẩn. Kho lưu trữ có mcp/server.mjs, một máy chủ MCP stdio không phụ thuộc. Thêm node \u003cpath>/mcp/server.mjs vào Claude Desktop, Cursor, VS Code hoặc bất kỳ ứng dụng khách MCP nào; tác nhân có thể mở một kho lưu trữ, truy vấn dữ liệu mạng/lưu trữ/biểu mẫu/khung và chạy kiểm tra bảo mật thụ động."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Tiện ích mở rộng gửi dữ liệu của tôi đến đâu?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Hư không. Các bản ghi vẫn ở trong IndexedDB cục bộ của trình duyệt và các bản ghi xuất ra được lưu dưới dạng tệp ZIP trên đĩa của bạn. Máy chủ MCP và CLI kiểm tra chỉ đọc các tệp cục bộ, không gửi yêu cầu mạng và không cần cài đặt."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Tôi có thể kiểm tra những trang web nào?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Chỉ những trang web bạn sở hữu hoặc được ủy quyền rõ ràng để kiểm tra. Công cụ này dành cho việc xem xét thụ động: nó không phát lại các yêu cầu, đánh cắp phiên hoặc chuyển cookie/mã thông báo từ tài khoản của bên thứ ba."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Kiểm tra bảo mật có chứng minh được khả năng khai thác không?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Không. Quá trình kiểm tra tiến hành kiểm tra theo phương pháp phỏng đoán, thụ động đối với bằng chứng từ phía khách hàng đã thu thập được. Các phát hiện phải được xác minh thủ công; Các tiêu đề phản hồi của tài liệu chính thường không được ghi lại, do đó, các phát hiện về tiêu đề bị thiếu phải được xác nhận bằng curl hoặc DevTools."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Nó có trên Cửa hàng Chrome trực tuyến hay được cài đặt từ ZIP không?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Các bản phát hành được xuất bản dưới dạng tệp ZIP trên Bản phát hành GitHub. Giải nén ZIP, mở chrome://extensions, bật chế độ Nhà phát triển và sử dụng \"Tải đã giải nén\" để chọn thư mục BBTR-Web-Inspector-8.3.0."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Nó ghi lại tất cả các trang hay một trang duy nhất?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Các trường địa chỉ dự án là tùy chọn và bắt đầu trống. Để trống chúng để ghi lại mọi trang HTTP(S) trong trình duyệt hoặc nhập địa chỉ để hạn chế thu thập các trang web đó. Mở cửa sổ Chrome mới khi bắt đầu ghi theo mặc định và các trang bạn mở ở đó sẽ tham gia ghi."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Chuyển đến nội dung</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="./" aria-label="Trang chủ Thanh tra Web BBTR">
+      <img class="brand-mark" src="../assets/favicon.svg" alt="" width="34" height="34">
+      <span><small>ByBrawe</small>BBTR Web Inspector</span>
+    </a>
+    <nav class="site-nav" aria-label="Điều hướng chính">
+      <a class="nav-section" href="#features">Đặc trưng</a>
+      <a class="nav-section" href="#security-testing">Kiểm tra bảo mật</a>
+      <a class="nav-section" href="#mcp">MCP</a>
+      <a class="nav-section" href="#modes">Chế độ</a>
+      <a class="nav-section" href="#install">Cài đặt</a>
+      <a class="nav-github" href="https://github.com/ByBrawe/BBTR-Web-Inspector" rel="noopener">GitHub</a>
+
+            <details class="lang-switch">
+        <summary aria-label="Ngôn ngữ: VI">VI</summary>
+        <ul class="lang-list" aria-label="Ngôn ngữ">
+            <li><a href="../en/" hreflang="en" lang="en">English</a></li>
+            <li><a href="../" hreflang="tr" lang="tr">Türkçe</a></li>
+            <li><a href="../de/" hreflang="de" lang="de">Deutsch</a></li>
+            <li><a href="../fr/" hreflang="fr" lang="fr">Français</a></li>
+            <li><a href="../es/" hreflang="es" lang="es">Español</a></li>
+            <li><a href="../pt/" hreflang="pt" lang="pt">Português</a></li>
+            <li><a href="../it/" hreflang="it" lang="it">Italiano</a></li>
+            <li><a href="../nl/" hreflang="nl" lang="nl">Nederlands</a></li>
+            <li><a href="../pl/" hreflang="pl" lang="pl">Polski</a></li>
+            <li><a href="../ru/" hreflang="ru" lang="ru">Русский</a></li>
+            <li><a href="../uk/" hreflang="uk" lang="uk">Українська</a></li>
+            <li><a href="../ar/" hreflang="ar" lang="ar">العربية</a></li>
+            <li><a href="../fa/" hreflang="fa" lang="fa">فارسی</a></li>
+            <li><a href="../hi/" hreflang="hi" lang="hi">हिन्दी</a></li>
+            <li><a href="../zh/" hreflang="zh" lang="zh">中文</a></li>
+            <li><a href="../ja/" hreflang="ja" lang="ja">日本語</a></li>
+            <li><a href="../ko/" hreflang="ko" lang="ko">한국어</a></li>
+            <li><a href="../id/" hreflang="id" lang="id">Bahasa Indonesia</a></li>
+            <li><a href="../vi/" hreflang="vi" lang="vi" aria-current="true">Tiếng Việt</a></li>
+            <li><a href="../sv/" hreflang="sv" lang="sv">Svenska</a></li>
+        </ul>
+      </details>
+
+      <a class="nav-cta" href="../download/BBTR-Web-Inspector-8.3.0.zip" download>Tải xuống ZIP</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow"><span class="dot" aria-hidden="true"></span> Chrome MV3 · v8.3.0 · Đã bật MCP</p>
+        <h1 id="hero-title"><span class="underline">Ghi lại</span> phiên.<br>Đóng <span class="accent">các lỗ hổng bảo mật</span>.</h1>
+        <p class="lead">BBTR Web Inspector ghi lại lưu lượng mạng, DOM, bộ nhớ, biểu mẫu và trạng thái khung <strong>cục bộ trong trình duyệt của bạn</strong>. Thông qua máy chủ MCP, tác nhân AI có thể mở kho lưu trữ đã xuất, chạy <strong>kiểm tra bảo mật thụ động</strong>, xác minh bằng chứng và đề xuất các bản sửa lỗi bằng kiểm tra hồi quy.</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="../download/BBTR-Web-Inspector-8.3.0.zip" download>Tải xuống ZIP · v8.3.0</a>
+          <a class="btn btn-ghost" href="https://github.com/ByBrawe/BBTR-Web-Inspector" rel="noopener">Xem trên GitHub</a>
+        </div>
+        <ul class="stats" aria-label="Số chính">
+          <li><strong>4</strong><span>chế độ chụp</span></li>
+          <li><strong>29</strong><span>quy tắc kiểm tra thụ động</span></li>
+          <li><strong>9</strong><span>Công cụ MCP</span></li>
+          <li><strong>0</strong><span>đo từ xa</span></li>
+        </ul>
+        <p class="hero-note">Chỉ sử dụng trên các trang web bạn sở hữu hoặc kiểm tra môi trường mà bạn được ủy quyền rõ ràng để đánh giá.</p>
+      </div>
+
+      <div class="console" aria-hidden="true">
+        <div class="console-bar">
+          <span class="lights"><i></i><i></i><i></i></span>
+          <span>bbtr://session/local-demo</span>
+          <b>clone</b>
+        </div>
+        <ul class="console-rows">
+          <li><span class="tag ok">NET</span><span class="what">POST /api/checkout · 200</span><span class="meta">412 ms</span></li>
+          <li><span class="tag">STORE</span><span class="what">localStorage → 12 keys</span><span class="meta">auth_token*</span></li>
+          <li><span class="tag">IDB</span><span class="what">app-db / users · 48 rows</span><span class="meta">3 stores</span></li>
+          <li><span class="tag">FW</span><span class="what">React · AccountApp</span><span class="meta">state · effect</span></li>
+          <li><span class="tag warn">NEXT</span><span class="what">__NEXT_DATA__ · pageProps</span><span class="meta">12 KB</span></li>
+          <li><span class="tag bad">AUDIT</span><span class="what">sk-… key in HTML</span><span class="meta">high</span></li>
+        </ul>
+        <div class="console-foot">
+          <span class="chip hot">client-side LLM key</span>
+          <span class="chip warm">mixed content</span>
+          <span class="chip warm">weak CSP</span>
+          <span class="chip cool">session.json</span>
+          <span class="chip cool">network.har</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="features" aria-labelledby="features-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">01 - Nó làm gì</span>
+        <h2 id="features-title">Ghi lại phiên sâu chỉ bằng một cú nhấp chuột, phân tích AI trong một lệnh</h2>
+        <p>Ngoài tệp "Save as HAR" đơn giản: nó đóng gói trạng thái trang, trạng thái ứng dụng và luồng người dùng vào một kho lưu trữ ZIP di động duy nhất.</p>
+      </div>
+      <div class="card-grid">
+        <article class="card">
+          <span class="num">01 / network</span>
+          <h3>Lưu lượng mạng và HAR 1.2</h3>
+          <p>Yêu cầu siêu dữ liệu, thời gian, lỗi và nội dung tìm nạp/XHR có thể nắm bắt được; Sự kiện WebSocket/SSE. Xuất tệp <code>network.har</code> tiêu chuẩn.</p>
+        </article>
+        <article class="card">
+          <span class="num">02 / state</span>
+          <h3>API lưu trữ và trình duyệt</h3>
+          <p>localStorage, sessionStorage, cờ cookie, lược đồ và hàng IndexedDB, Bộ nhớ đệm, OPFS, đăng ký Service Worker, Khóa web và ước tính API lưu trữ.</p>
+        </article>
+        <article class="card">
+          <span class="num">03 / framework</span>
+          <h3>Phản ứng, Vue, Angular và Next.js</h3>
+          <p>Các giá trị cây thành phần, đạo cụ, trạng thái và hook với trạng thái/ref/effect/callback/memo phân tách <code>hookKinds</code>. Trích xuất <code>#__NEXT_DATA__</code> của Bộ định tuyến trang Next.js.</p>
+        </article>
+        <article class="card">
+          <span class="num">04 / inspector</span>
+          <h3>DOM, biểu mẫu và luồng người dùng</h3>
+          <p>Ảnh chụp nhanh HTML, khung DOM, tóm tắt đột biến, trường biểu mẫu và lần gửi, sự kiện nhấp chuột/điều hướng, số liệu hiệu suất, bảng điều khiển và nhật ký lỗi, ảnh chụp màn hình.</p>
+        </article>
+        <article class="card">
+          <span class="num">05 / audit</span>
+          <h3>Kiểm toán bảo mật thụ động</h3>
+          <p>29 quy tắc đối với kho lưu trữ: bí mật bị rò rỉ cho khách hàng, khóa API LLM được sử dụng từ trình duyệt, nội dung hỗn hợp, thiếu SRI/CSP, cookie không an toàn, lỗi CORS, v.v.</p>
+        </article>
+        <article class="card">
+          <span class="num">06 / mcp</span>
+          <h3>Máy chủ MCP dành cho đại lý</h3>
+          <p>Máy chủ stdio MCP không phụ thuộc cung cấp 9 công cụ, 3 tài nguyên và lời nhắc được tạo sẵn. <code>scripts/setup-mcp.mjs</code> tạo các cấu hình sẵn sàng cho Claude Code, Claude Desktop, Cursor, VS Code, Codex, Gemini CLI, Windsurf, Cline và Zed.</p>
+        </article>
+        <article class="card">
+          <span class="num">07 / scope</span>
+          <h3>Địa chỉ tùy chọn, cửa sổ mới</h3>
+          <p>Các trường địa chỉ dự án bắt đầu trống; để trống chúng để ghi lại tất cả các trang HTTP(S). Bắt đầu ghi sẽ mở ra một cửa sổ Chrome mới (được bật theo mặc định) và các tab được mở ở đó hoặc sau đó sẽ tham gia phiên.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="security-testing" aria-labelledby="security-title">
+    <div class="wrap split">
+      <div>
+        <span class="kicker">02 - Kiểm tra bảo mật</span>
+        <h2 id="security-title">Cung cấp cho AI bằng chứng cần thiết để thu hẹp khoảng cách</h2>
+        <p class="lead">BBTR không chỉ ghi âm; nó biến kho lưu trữ thành bằng chứng mà một tác nhân AI có thể đọc được. Công cụ <code>bbtr_security_audit</code> liệt kê các phát hiện theo mức độ nghiêm trọng, che giấu mọi giá trị bí mật và tạo báo cáo bằng 20 ngôn ngữ (văn bản quy tắc đầy đủ bằng tiếng Anh và tiếng Thổ Nhĩ Kỳ, giao diện người dùng báo cáo được bản địa hóa với quy tắc dự phòng bằng tiếng Anh cho 18 ngôn ngữ còn lại). Sau đó, tác nhân có thể truy vấn các sự kiện liên quan và đề xuất các bản sửa lỗi cũng như kiểm tra hồi quy.</p>
+        <ul class="check-list">
+          <li><span><strong>Quét bí mật:</strong> Các mẫu AWS, Google, GitHub, Slack, Stripe, OpenAI/Anthropic và JWT trong HTML, nội dung yêu cầu/phản hồi, tiêu đề, tham số URL, localStorage/sessionStorage, IndexedDB và trạng thái khung.</span></li>
+          <li><span><strong>Khóa API LLM:</strong> gửi trực tiếp các yêu cầu của trình duyệt tới OpenAI, Anthropic, Gemini, Groq, OpenRouter, Mistral và các nhà cung cấp tương tự, bao gồm cả thông tin xác thực hiển thị cho khách hàng.</span></li>
+          <li><span><strong>Bảo mật truyền tải:</strong> nội dung hỗn hợp chủ động/thụ động, mục tiêu biểu mẫu HTTP, trường mật khẩu trên trang HTTP, yêu cầu WebSocket/HTTP không an toàn.</span></li>
+          <li><span><strong>Tiêu đề và chính sách:</strong> thiếu SRI, meta CSP yếu hoặc bị thiếu, thiếu tiêu đề bảo mật cơ sở, kết hợp thông tin xác thực CORS <code>*</code> +, biểu ngữ máy chủ.</span></li>
+          <li><span><strong>Cookie:</strong> thiếu các thuộc tính Bảo mật, HttpOnly và SameSite; Mức sử dụng <code>SameSite=None</code>.</span></li>
+          <li><span><strong>Tiết lộ thông tin:</strong> bản đồ nguồn công khai, tài liệu tham khảo <code>sourceMappingURL</code>, liên kết <code>target="_blank"</code> không có <code>noopener</code>.</span></li>
+        </ul>
+      </div>
+      <div>
+        <div class="card">
+          <h3>Đầu ra mẫu</h3>
+          <pre><code>$ node mcp/audit.mjs session.zip --lang en --format md
+
+# BBTR Web Inspector · Passive Security Report
+| Severity | Findings |
+|----------|---------:|
+| high     |        4 |
+| medium   |        7 |
+
+### [high] LLM provider API key used from the browser
+- host=api.openai.com endpoint=https://api.openai.com/v1/chat/completions
+- provider credential sent in request header (value hidden)
+
+**Recommendation:** Proxy LLM calls through your backend…
+</code></pre>
+          <p class="hero-note">Mọi bằng chứng đều bị che giấu: <code>sk-proj-…Kk</code>. Giá trị cookie hoặc mã thông báo thô không bao giờ được ghi vào báo cáo.</p>
+          <div class="btn-row">
+            <a class="btn btn-ghost btn-small" href="../en/sample-report.html">Mở báo cáo mẫu (dữ liệu tổng hợp) →</a>
+          </div>
+        </div>
+        <p class="notice"><strong>Ranh giới:</strong> Việc kiểm tra mang tính thụ động; nó không gửi yêu cầu, không khai thác bất cứ thứ gì và không chứng minh được khả năng khai thác. Chỉ sử dụng nó trên các trang web bạn sở hữu hoặc được ủy quyền để kiểm tra và xác minh các phát hiện theo cách thủ công.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="mcp" aria-labelledby="mcp-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">03 — Máy chủ MCP</span>
+        <h2 id="mcp-title">Hãy để tác nhân AI của bạn tự kiểm tra các kho lưu trữ</h2>
+        <p><code>mcp/server.mjs</code> nói JSON-RPC 2.0 được phân tách bằng dòng mới trên stdio và không có sự phụ thuộc nào ngoài Node.js. Tác nhân mở kho lưu trữ, thực hiện kiểm tra, sau đó xác minh bằng chứng bằng các công cụ liên quan.</p>
+      </div>
+      <div class="split">
+        <div>
+          <h3>9 công cụ · 3 tài nguyên · 2 lời nhắc</h3>
+          <ul class="tool-grid">
+            <li>Siêu dữ liệu, tùy chọn, danh mục <code>bbtr_open_archive</code>Session</li>
+            <li>Kiểm tra thụ động theo quy tắc <code>bbtr_security_audit</code>29 (20 ngôn ngữ)</li>
+            <li><code>bbtr_network</code>Requests, trao đổi, lỗi, tên miền</li>
+            <li><code>bbtr_storage</code>Cookies, lưu trữ, IDB, bộ đệm, OPFS</li>
+            <li>Các trường và nội dung gửi <code>bbtr_forms</code>Form</li>
+            <li>Ảnh chụp nhanh <code>bbtr_framework</code>React/Vue/Angular/Tiếp theo</li>
+            <li><code>bbtr_query_events</code>Sự kiện được lọc theo danh mục/loại/thời gian</li>
+            <li><code>bbtr_search</code>Tìm kiếm toàn văn trên tất cả các sự kiện</li>
+            <li><code>bbtr_export_report</code>Báo cáo HTML + Markdown ngoại tuyến</li>
+          </ul>
+          <p class="hero-note">Tài nguyên: <code>bbtr://guide</code>, <code>bbtr://archive-format</code>, <code>bbtr://audit-rules</code>. Lời nhắc: <code>security-review</code> và <code>session-debug</code>.</p>
+        </div>
+        <div>
+          <div class="code-label"><span>claude_desktop_config.json / mcp.json</span><span><a href="https://github.com/ByBrawe/BBTR-Web-Inspector/blob/main/docs/MCP.md" rel="noopener">Hướng dẫn MCP</a> · <a href="https://github.com/ByBrawe/BBTR-Web-Inspector/blob/main/docs/CLIENTS.md" rel="noopener">Tác nhân mã hóa →</a></span></div>
+          <pre><code>{
+  "mcpServers": {
+    "bbtr-web-inspector": {
+      "command": "node",
+      "args": ["C:/path/to/BBTR-Web-Inspector/mcp/server.mjs"],
+      "env": {
+        "BBTR_ARCHIVE_DIR": "C:/path/to/bbtr-archives"
+      }
+    }
+  }
+}</code></pre>
+          <div class="code-label"><span>CLI — không có ứng dụng khách MCP</span></div>
+          <pre><code>node mcp/audit.mjs session.zip --lang en --format html --out report.html
+node mcp/audit.mjs extracted-folder --format json --min-severity medium --fail-on high</code></pre>
+          <p class="hero-note">Đường dẫn lưu trữ có thể tuyệt đối hoặc tương đối với <code>BBTR_ARCHIVE_DIR</code>. Máy chủ chỉ đọc các tệp cục bộ và không đưa ra yêu cầu mạng nào. Đối với các tác nhân mã hóa, <code>node scripts/setup-mcp.mjs --client all</code> in các cấu hình sẵn sàng.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="modes" aria-labelledby="modes-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">04 — Chế độ chụp</span>
+        <h2 id="modes-title">Cân bằng kích thước và độ sâu cho nhu cầu của bạn</h2>
+        <p>Các chế độ chỉ thay đổi ngân sách hàng, quy mô và thời gian; các hộp kiểm tính năng vẫn độc lập. Giá trị mặc định là <strong>Bản sao</strong>, có giới hạn cao nhất.</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <caption>Chụp hồ sơ (v8.3.0). Các tùy chọn nhạy cảm chỉ được ghi lại sau khi có xác nhận rõ ràng.</caption>
+          <thead>
+            <tr><th scope="col">Cách thức</th><th scope="col">Tốt nhất cho</th><th scope="col">IndexedDB</th><th scope="col">DOM HTML/nút</th><th scope="col">Độ sâu khung</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Nhẹ</th><td>Chụp nhanh, tốn ít tài nguyên</td><td>15 DB · 60 hàng gỡ lỗi</td><td>150 KB / 800</td><td>60 thành phần · 12 móc · Dữ liệu tiếp theo 30 KB</td></tr>
+            <tr><th scope="row">Cân bằng</th><td>Phát triển và gỡ lỗi hàng ngày</td><td>40 DB · 120 hàng gỡ lỗi</td><td>300 KB / 1200</td><td>120 thành phần · 25 móc · Dữ liệu tiếp theo 60 KB</td></tr>
+            <tr><th scope="row">Chuyên sâu</th><td>SPA phức tạp và các trang nặng dữ liệu</td><td>50 DB · 160 hàng gỡ lỗi</td><td>400 KB / 1600</td><td>180 thành phần · 40 móc · Dữ liệu tiếp theo 100 KB</td></tr>
+            <tr><th scope="row">Sao chép <span class="tag-default">DEFAULT</span></th><td>Kho lưu trữ đầy đủ nhất</td><td>60 DB · 200 hàng gỡ lỗi</td><td>500 KB / 2000</td><td>240 thành phần · 50 móc · Dữ liệu tiếp theo 160 KB</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="hero-note">Cảnh báo dữ liệu nhạy cảm: Chế độ sao chép có thể chứa cookie, mã thông báo, giá trị biểu mẫu, nội dung HTTP thô và trạng thái khung. Xem lại tài liệu lưu trữ trước khi chia sẻ; Công cụ MCP sắp xếp lại các giá trị theo mặc định.</p>
+    </div>
+  </section>
+
+  <section class="section" id="install" aria-labelledby="install-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">05 — Cài đặt</span>
+        <h2 id="install-title">Tải nó trong Chrome theo ba bước</h2>
+        <p>Không cần Cửa hàng Chrome trực tuyến. ZIP phát hành chỉ chứa các tệp mở rộng; đối với máy chủ MCP và CLI, hãy sao chép kho lưu trữ hoặc sử dụng bản phát hành ZIP này.</p>
+      </div>
+      <ol class="steps">
+        <li>
+          <h3>Tải xuống và giải nén</h3>
+          <p>Tải xuống <a href="../download/BBTR-Web-Inspector-8.3.0.zip" download>BBTR-Web-Inspector-8.3.0.zip</a> và giải nén nó. Nó chứa một thư mục <code>BBTR-Web-Inspector-8.3.0/</code>.</p>
+        </li>
+        <li>
+          <h3>Bật chế độ Nhà phát triển</h3>
+          <p>Mở <code>chrome://extensions</code> trong Chrome và bật <strong>Chế độ nhà phát triển</strong> ở góc trên bên phải.</p>
+        </li>
+        <li>
+          <h3>Tải tiện ích mở rộng đã giải nén</h3>
+          <p>Nhấp vào <strong>Tải đã giải nén</strong> và chọn thư mục <code>BBTR-Web-Inspector-8.3.0</code> đã giải nén. Ghim biểu tượng vào thanh công cụ của bạn.</p>
+        </li>
+      </ol>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="../download/BBTR-Web-Inspector-8.3.0.zip" download>Tải xuống phần mở rộng ZIP</a>
+        <a class="btn btn-ghost" href="https://github.com/ByBrawe/BBTR-Web-Inspector/releases/tag/v8.3.0" rel="noopener">Phát hành GitHub &amp; SHA-256</a>
+        <a class="btn btn-ghost" href="https://github.com/ByBrawe/BBTR-Web-Inspector/blob/main/README.vi.md" rel="noopener">README (Tiếng Việt)</a>
+        <a class="btn btn-ghost" href="https://github.com/ByBrawe/BBTR-Web-Inspector/blob/main/docs/CLIENTS.md" rel="noopener">Thiết lập tác nhân mã hóa</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq" aria-labelledby="faq-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">06 — Câu hỏi thường gặp</span>
+        <h2 id="faq-title">Câu hỏi thường gặp</h2>
+      </div>
+      <div class="faq">
+        <details open>
+          <summary>Thanh tra web BBTR có miễn phí không?</summary>
+          <div class="faq-body"><p>Đúng. Nó là nguồn mở theo giấy phép MIT. Tiện ích mở rộng, máy chủ MCP và CLI kiểm tra đều miễn phí, không có quảng cáo, bậc trả phí hoặc đo từ xa.</p></div>
+        </details>
+        <details>
+          <summary>MCP là gì và BBTR Web Inspector hoạt động như một máy chủ MCP như thế nào?</summary>
+          <div class="faq-body"><p>Giao thức bối cảnh mô hình (MCP) cho phép các tác nhân AI gọi các công cụ cục bộ thông qua giao thức chuẩn. Kho lưu trữ có <code>mcp/server.mjs</code>, một máy chủ MCP stdio không phụ thuộc. Thêm <code>node &lt;path&gt;/mcp/server.mjs</code> vào Claude Desktop, Cursor, VS Code hoặc bất kỳ ứng dụng khách MCP nào; tác nhân có thể mở một kho lưu trữ, truy vấn dữ liệu mạng/lưu trữ/biểu mẫu/khung và chạy kiểm tra bảo mật thụ động.</p></div>
+        </details>
+        <details>
+          <summary>Tiện ích mở rộng gửi dữ liệu của tôi đến đâu?</summary>
+          <div class="faq-body"><p>Hư không. Các bản ghi vẫn ở trong IndexedDB cục bộ của trình duyệt và các bản ghi xuất ra được lưu dưới dạng tệp ZIP trên đĩa của bạn. Máy chủ MCP và CLI kiểm tra chỉ đọc các tệp cục bộ, không gửi yêu cầu mạng và không cần cài đặt.</p></div>
+        </details>
+        <details>
+          <summary>Tôi có thể kiểm tra những trang web nào?</summary>
+          <div class="faq-body"><p>Chỉ những trang web bạn sở hữu hoặc được ủy quyền rõ ràng để kiểm tra. Công cụ này dành cho việc xem xét thụ động: nó không phát lại các yêu cầu, đánh cắp phiên hoặc chuyển cookie/mã thông báo từ tài khoản của bên thứ ba.</p></div>
+        </details>
+        <details>
+          <summary>Kiểm tra bảo mật có chứng minh được khả năng khai thác không?</summary>
+          <div class="faq-body"><p>Không. Quá trình kiểm tra tiến hành kiểm tra theo phương pháp phỏng đoán, thụ động đối với bằng chứng từ phía khách hàng đã thu thập được. Các phát hiện phải được xác minh thủ công; Các tiêu đề phản hồi của tài liệu chính thường không được ghi lại, do đó, các phát hiện về tiêu đề bị thiếu phải được xác nhận bằng <code>curl</code> hoặc DevTools.</p></div>
+        </details>
+        <details>
+          <summary>Nó có trên Cửa hàng Chrome trực tuyến hay được cài đặt từ ZIP không?</summary>
+          <div class="faq-body"><p>Các bản phát hành được xuất bản dưới dạng tệp ZIP trên Bản phát hành GitHub. Giải nén ZIP, mở <code>chrome://extensions</code>, bật chế độ Nhà phát triển và sử dụng "Tải đã giải nén" để chọn thư mục <code>BBTR-Web-Inspector-8.3.0</code>.</p></div>
+        </details>
+        <details>
+          <summary>Nó ghi lại tất cả các trang hay một trang duy nhất?</summary>
+          <div class="faq-body"><p>Các trường địa chỉ dự án là tùy chọn và bắt đầu trống. Để trống chúng để ghi lại mọi trang HTTP(S) trong trình duyệt hoặc nhập địa chỉ để hạn chế thu thập các trang web đó. <strong>Mở cửa sổ Chrome mới khi bắt đầu ghi</strong> theo mặc định và các trang bạn mở ở đó sẽ tham gia ghi.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="./">
+          <img class="brand-mark" src="../assets/favicon.svg" alt="" width="34" height="34">
+          <span><small>ByBrawe</small>BBTR Web Inspector</span>
+        </a>
+        <p>Chụp phiên web cục bộ, kiểm tra bảo mật thụ động và máy chủ MCP. MIT được cấp phép. Sử dụng trên trang web của riêng bạn hoặc môi trường thử nghiệm mà bạn được phép đánh giá.</p>
+
+        <ul class="footer-langs" aria-label="Ngôn ngữ">
+          <li><a href="../en/" hreflang="en" lang="en">English</a></li>
+          <li><a href="../" hreflang="tr" lang="tr">Türkçe</a></li>
+          <li><a href="../de/" hreflang="de" lang="de">Deutsch</a></li>
+          <li><a href="../fr/" hreflang="fr" lang="fr">Français</a></li>
+          <li><a href="../es/" hreflang="es" lang="es">Español</a></li>
+          <li><a href="../pt/" hreflang="pt" lang="pt">Português</a></li>
+          <li><a href="../it/" hreflang="it" lang="it">Italiano</a></li>
+          <li><a href="../nl/" hreflang="nl" lang="nl">Nederlands</a></li>
+          <li><a href="../pl/" hreflang="pl" lang="pl">Polski</a></li>
+          <li><a href="../ru/" hreflang="ru" lang="ru">Русский</a></li>
+          <li><a href="../uk/" hreflang="uk" lang="uk">Українська</a></li>
+          <li><a href="../ar/" hreflang="ar" lang="ar">العربية</a></li>
+          <li><a href="../fa/" hreflang="fa" lang="fa">فارسی</a></li>
+          <li><a href="../hi/" hreflang="hi" lang="hi">हिन्दी</a></li>
+          <li><a href="../zh/" hreflang="zh" lang="zh">中文</a></li>
+          <li><a href="../ja/" hreflang="ja" lang="ja">日本語</a></li>
+          <li><a href="../ko/" hreflang="ko" lang="ko">한국어</a></li>
+          <li><a href="../id/" hreflang="id" lang="id">Bahasa Indonesia</a></li>
+          <li><a href="../vi/" hreflang="vi" lang="vi" aria-current="true">Tiếng Việt</a></li>
+          <li><a href="../sv/" hreflang="sv" lang="sv">Svenska</a></li>
+        </ul></div>
+      <ul class="footer-links">
+        <li><a href="https://github.com/ByBrawe/BBTR-Web-Inspector" rel="noopener">GitHub</a></li>
+        <li><a href="https://github.com/ByBrawe/BBTR-Web-Inspector/releases" rel="noopener">Bản phát hành</a></li>
+        <li><a href="https://github.com/ByBrawe/BBTR-Web-Inspector/blob/main/README.vi.md" rel="noopener">README</a></li>
+        <li><a href="https://github.com/ByBrawe/BBTR-Web-Inspector/blob/main/docs/MCP.md" rel="noopener">Hướng dẫn MCP</a></li>
+        <li><a href="https://github.com/ByBrawe/BBTR-Web-Inspector/blob/main/docs/CLIENTS.md" rel="noopener">Tác nhân mã hóa</a></li>
+        <li><a href="https://github.com/ByBrawe/BBTR-Web-Inspector/blob/main/PRIVACY.md" rel="noopener">Quyền riêng tư</a></li>
+        <li><a href="https://github.com/ByBrawe/BBTR-Web-Inspector/blob/main/SECURITY.md" rel="noopener">Bảo mật</a></li>
+        <li><a href="https://github.com/ByBrawe/BBTR-Web-Inspector/blob/main/LICENSE" rel="noopener">Giấy phép MIT</a></li>
+        <li><a href="../llms.txt">llms.txt</a></li>
+
+      </ul>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 ByBrawe · BBTR Web Inspector v8.3.0</span>
+      <span>Công cụ phân tích thụ động; chỉ sử dụng trong thử nghiệm được ủy quyền.</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

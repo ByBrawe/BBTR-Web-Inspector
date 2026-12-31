@@ -161,6 +161,62 @@ a:hover { color: #a7f5ea; }
 }
 .site-nav .nav-cta:hover { background: #ffc57a; color: var(--amber-ink); }
 
+/* Language switcher (native details/summary, no JavaScript) */
+.lang-switch { position: relative; }
+.lang-switch > summary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  min-block-size: 40px;
+  padding-inline: 0.65rem;
+  border-radius: 8px;
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-weight: 700;
+  list-style: none;
+}
+.lang-switch > summary::-webkit-details-marker { display: none; }
+.lang-switch > summary::after {
+  content: "▾";
+  flex: none;
+  color: inherit;
+  font: inherit;
+  font-size: 0.72em;
+}
+.lang-switch[open] > summary::after { content: "▾"; }
+.lang-switch > summary:hover,
+.lang-switch[open] > summary { color: var(--text); background: rgba(120, 169, 255, 0.1); }
+.lang-list {
+  position: absolute;
+  inset-block-start: calc(100% + 0.35rem);
+  inset-inline-end: 0;
+  z-index: 60;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
+  inline-size: min(22rem, calc(100dvw - 2.5rem));
+  max-block-size: min(70dvh, 30rem);
+  margin: 0;
+  padding: 0.4rem;
+  gap: 0.2rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+  list-style: none;
+  background: var(--panel);
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  min-inline-size: 0;
+}
+.lang-list a {
+  justify-content: flex-start;
+  inline-size: 100%;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+.lang-list a[aria-current="true"] { color: var(--amber); background: rgba(255, 180, 84, 0.08); }
+
 @media (max-width: 720px) {
   .site-nav .nav-section { display: none; }
   .site-nav .nav-github { display: none; }
@@ -549,6 +605,11 @@ summary:hover { color: var(--amber); }
 .footer-links { display: flex; flex-wrap: wrap; gap: 0.4rem 1.15rem; padding: 0; margin: 0; list-style: none; }
 .footer-links a { color: var(--muted); text-decoration: none; font-size: 0.86rem; }
 .footer-links a:hover { color: var(--cyan); text-decoration: underline; }
+.footer-langs { display: flex; flex-wrap: wrap; gap: 0.35rem 0.9rem; margin-block-start: 0.8rem; padding: 0; list-style: none; }
+.footer-langs li { min-inline-size: 0; }
+.footer-langs a { color: var(--muted); font-size: 0.8rem; text-decoration: none; }
+.footer-langs a:hover { color: var(--cyan); text-decoration: underline; }
+.footer-langs a[aria-current="true"] { color: var(--amber); font-weight: 700; }
 .footer-bottom {
   margin-block-start: 1.6rem;
   padding-block-start: 1rem;

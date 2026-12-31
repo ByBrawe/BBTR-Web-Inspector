@@ -1,0 +1,576 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BBTR Web Inspector: grabador de sesiones web, auditoría de seguridad pasiva y servidor MCP</title>
+<meta name="description" content="BBTR Web Inspector: capture la red, DOM, almacenamiento, estado del marco y formularios localmente con una extensión Chrome Manifest V3, luego permita que los agentes de IA ejecuten una auditoría de seguridad pasiva a través del servidor MCP integrado. Gratis, de código abierto, cero telemetría.">
+<meta name="keywords" content="BBTR Web Inspector, Chrome extension, web inspector, session capture, security testing, passive security audit, MCP server, Model Context Protocol, AI agent, AI security, HAR export, IndexedDB, React state, Next.js __NEXT_DATA__">
+<meta name="author" content="Ömer Nuri TEKTAŞ (ByBrawe)">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="theme-color" content="#07101d">
+<link rel="canonical" href="https://bybrawe.github.io/BBTR-Web-Inspector/es/">
+<link rel="alternate" hreflang="en" href="https://bybrawe.github.io/BBTR-Web-Inspector/en/">
+<link rel="alternate" hreflang="tr" href="https://bybrawe.github.io/BBTR-Web-Inspector/">
+<link rel="alternate" hreflang="de" href="https://bybrawe.github.io/BBTR-Web-Inspector/de/">
+<link rel="alternate" hreflang="fr" href="https://bybrawe.github.io/BBTR-Web-Inspector/fr/">
+<link rel="alternate" hreflang="es" href="https://bybrawe.github.io/BBTR-Web-Inspector/es/">
+<link rel="alternate" hreflang="pt" href="https://bybrawe.github.io/BBTR-Web-Inspector/pt/">
+<link rel="alternate" hreflang="it" href="https://bybrawe.github.io/BBTR-Web-Inspector/it/">
+<link rel="alternate" hreflang="nl" href="https://bybrawe.github.io/BBTR-Web-Inspector/nl/">
+<link rel="alternate" hreflang="pl" href="https://bybrawe.github.io/BBTR-Web-Inspector/pl/">
+<link rel="alternate" hreflang="ru" href="https://bybrawe.github.io/BBTR-Web-Inspector/ru/">
+<link rel="alternate" hreflang="uk" href="https://bybrawe.github.io/BBTR-Web-Inspector/uk/">
+<link rel="alternate" hreflang="ar" href="https://bybrawe.github.io/BBTR-Web-Inspector/ar/">
+<link rel="alternate" hreflang="fa" href="https://bybrawe.github.io/BBTR-Web-Inspector/fa/">
+<link rel="alternate" hreflang="hi" href="https://bybrawe.github.io/BBTR-Web-Inspector/hi/">
+<link rel="alternate" hreflang="zh" href="https://bybrawe.github.io/BBTR-Web-Inspector/zh/">
+<link rel="alternate" hreflang="ja" href="https://bybrawe.github.io/BBTR-Web-Inspector/ja/">
+<link rel="alternate" hreflang="ko" href="https://bybrawe.github.io/BBTR-Web-Inspector/ko/">
+<link rel="alternate" hreflang="id" href="https://bybrawe.github.io/BBTR-Web-Inspector/id/">
+<link rel="alternate" hreflang="vi" href="https://bybrawe.github.io/BBTR-Web-Inspector/vi/">
+<link rel="alternate" hreflang="sv" href="https://bybrawe.github.io/BBTR-Web-Inspector/sv/">
+<link rel="alternate" hreflang="x-default" href="https://bybrawe.github.io/BBTR-Web-Inspector/en/">
+
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BBTR Web Inspector">
+<meta property="og:locale" content="es_ES">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="tr_TR">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="pt_PT">
+<meta property="og:locale:alternate" content="it_IT">
+<meta property="og:locale:alternate" content="nl_NL">
+<meta property="og:locale:alternate" content="pl_PL">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:locale:alternate" content="uk_UA">
+<meta property="og:locale:alternate" content="ar_AR">
+<meta property="og:locale:alternate" content="fa_IR">
+<meta property="og:locale:alternate" content="hi_IN">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta property="og:locale:alternate" content="id_ID">
+<meta property="og:locale:alternate" content="vi_VN">
+<meta property="og:locale:alternate" content="sv_SE">
+
+<meta property="og:title" content="Inspector web BBTR: captura. Inspeccionar. Endurecer.">
+<meta property="og:description" content="Captura de sesión web local, auditoría de seguridad pasiva de 29 reglas y un servidor MCP para agentes de IA. Chrome MV3 · Código abierto · Telemetría cero.">
+<meta property="og:url" content="https://bybrawe.github.io/BBTR-Web-Inspector/es/">
+<meta property="og:image" content="https://bybrawe.github.io/BBTR-Web-Inspector/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="BBTR Web Inspector: captura la sesión. Cerrar las brechas de seguridad.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Inspector web BBTR: captura. Inspeccionar. Endurecer.">
+<meta name="twitter:description" content="Grabador de sesiones Chrome MV3 + auditoría de seguridad pasiva + servidor MCP. Para sitios propios y autorizados.">
+<meta name="twitter:image" content="https://bybrawe.github.io/BBTR-Web-Inspector/assets/og.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://bybrawe.github.io/BBTR-Web-Inspector/es/#software",
+      "name": "BBTR Web Inspector",
+      "softwareVersion": "8.3.0",
+      "applicationCategory": "DeveloperApplication",
+      "applicationSubCategory": "Inspector web y pruebas de seguridad",
+      "operatingSystem": "Chrome, Chromium, Edge (Manifest V3)",
+      "description": "Grabador de sesiones web local, auditoría de seguridad pasiva y servidor MCP. Captura el estado de la red, DOM, almacenamiento, formularios y marco; Los agentes de IA pueden inspeccionar archivos e informar hallazgos de seguridad.",
+      "url": "https://bybrawe.github.io/BBTR-Web-Inspector/es/",
+      "downloadUrl": "https://github.com/ByBrawe/BBTR-Web-Inspector/releases/tag/v8.3.0",
+      "releaseNotes": "https://github.com/ByBrawe/BBTR-Web-Inspector/blob/main/CHANGELOG.md",
+      "license": "https://opensource.org/license/mit",
+      "isAccessibleForFree": true,
+      "inLanguage": [
+        "en",
+        "tr",
+        "de",
+        "fr",
+        "es",
+        "pt",
+        "it",
+        "nl",
+        "pl",
+        "ru",
+        "uk",
+        "ar",
+        "fa",
+        "hi",
+        "zh",
+        "ja",
+        "ko",
+        "id",
+        "vi",
+        "sv"
+      ],
+      "author": {
+        "@type": "Person",
+        "name": "Ömer Nuri TEKTAŞ",
+        "alternateName": "ByBrawe",
+        "url": "https://github.com/ByBrawe"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "featureList": [
+        "Captura de sesión HTTP(S) local con exportación ZIP",
+        "Exportación HAR 1.2",
+        "4 modos de captura: ligero, equilibrado, profundo, clonado",
+        "Dirección del proyecto opcional (el espacio en blanco registra todas las páginas HTTP(S)) y el inicio de una nueva ventana de Chrome",
+        "Captura de React, Vue 2/3, Angular y Next.js __NEXT_DATA__",
+        "Captura de IndexedDB, almacenamiento en caché, OPFS y Service Worker",
+        "Auditoría de seguridad pasiva de 29 reglas con informes en 20 idiomas",
+        "Servidor MCP que expone 9 herramientas a través de stdio más un asistente de configuración del agente de codificación",
+        "Informes de seguridad HTML y Markdown sin conexión"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://bybrawe.github.io/BBTR-Web-Inspector/es/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "¿BBTR Web Inspector es gratuito?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sí. Es de código abierto bajo licencia MIT. La extensión, el servidor MCP y la CLI de auditoría son gratuitos, sin anuncios, niveles pagos ni telemetría."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Qué es MCP y cómo funciona BBTR Web Inspector como servidor MCP?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "El Protocolo de contexto modelo (MCP) permite a los agentes de IA llamar a herramientas locales a través de un protocolo estándar. El repositorio incluye mcp/server.mjs, un servidor stdio MCP libre de dependencias. Agregue node \u003cpath>/mcp/server.mjs a Claude Desktop, Cursor, VS Code o cualquier cliente MCP; el agente puede abrir un archivo, consultar datos de red/almacenamiento/formularios/marco y ejecutar una auditoría de seguridad pasiva."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿A dónde envía la extensión mis datos?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "En ningún lugar. Las grabaciones permanecen en IndexedDB local del navegador y las exportaciones se guardan como archivos ZIP en su disco. El servidor MCP y la CLI de auditoría solo leen archivos locales, no envían solicitudes de red y no requieren instalación."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Qué sitios puedo probar?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Solo sitios de su propiedad o que estén explícitamente autorizados a realizar pruebas. La herramienta es para revisión pasiva: no reproduce solicitudes, no roba sesiones ni transfiere cookies/tokens de cuentas de terceros."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿La auditoría de seguridad demuestra la explotabilidad?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. La auditoría realiza comprobaciones heurísticas y pasivas de la evidencia capturada del lado del cliente. Los hallazgos deben verificarse manualmente; Los encabezados de respuesta del documento principal generalmente no se capturan, por lo que los hallazgos de encabezados faltantes deben confirmarse con curl o DevTools."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Está en Chrome Web Store o se instala desde un ZIP?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Las versiones se publican como archivos ZIP en Versiones de GitHub. Extraiga el ZIP, abra chrome://extensions, habilite el modo Desarrollador y use \"Cargar descomprimido\" para seleccionar la carpeta BBTR-Web-Inspector-8.3.0."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Graba todas las páginas o un solo sitio?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Los campos de dirección del proyecto son opcionales y comienzan vacíos. Déjelos en blanco para registrar cada página HTTP(S) en el navegador o ingrese direcciones para limitar la captura a esos sitios. Abrir una nueva ventana de Chrome cuando comience la grabación está activado de forma predeterminada y las páginas que abres allí se unen a la grabación."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Saltar al contenido</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="./" aria-label="Inicio del inspector web de BBTR">
+      <img class="brand-mark" src="../assets/favicon.svg" alt="" width="34" height="34">
+      <span><small>ByBrawe</small>BBTR Web Inspector</span>
+    </a>
+    <nav class="site-nav" aria-label="Navegación principal">
+      <a class="nav-section" href="#features">Características</a>
+      <a class="nav-section" href="#security-testing">Pruebas de seguridad</a>
+      <a class="nav-section" href="#mcp">MCP</a>
+      <a class="nav-section" href="#modes">Modos</a>
+      <a class="nav-section" href="#install">Instalar</a>
+      <a class="nav-github" href="https://github.com/ByBrawe/BBTR-Web-Inspector" rel="noopener">GitHub</a>
+
+            <details class="lang-switch">
+        <summary aria-label="Idioma: ES">ES</summary>
+        <ul class="lang-list" aria-label="Idioma">
+            <li><a href="../en/" hreflang="en" lang="en">English</a></li>
+            <li><a href="../" hreflang="tr" lang="tr">Türkçe</a></li>
+            <li><a href="../de/" hreflang="de" lang="de">Deutsch</a></li>
+            <li><a href="../fr/" hreflang="fr" lang="fr">Français</a></li>
+            <li><a href="../es/" hreflang="es" lang="es" aria-current="true">Español</a></li>
+            <li><a href="../pt/" hreflang="pt" lang="pt">Português</a></li>
+            <li><a href="../it/" hreflang="it" lang="it">Italiano</a></li>
+            <li><a href="../nl/" hreflang="nl" lang="nl">Nederlands</a></li>
+            <li><a href="../pl/" hreflang="pl" lang="pl">Polski</a></li>
+            <li><a href="../ru/" hreflang="ru" lang="ru">Русский</a></li>
+            <li><a href="../uk/" hreflang="uk" lang="uk">Українська</a></li>
+            <li><a href="../ar/" hreflang="ar" lang="ar">العربية</a></li>
+            <li><a href="../fa/" hreflang="fa" lang="fa">فارسی</a></li>
+            <li><a href="../hi/" hreflang="hi" lang="hi">हिन्दी</a></li>
+            <li><a href="../zh/" hreflang="zh" lang="zh">中文</a></li>
+            <li><a href="../ja/" hreflang="ja" lang="ja">日本語</a></li>
+            <li><a href="../ko/" hreflang="ko" lang="ko">한국어</a></li>
+            <li><a href="../id/" hreflang="id" lang="id">Bahasa Indonesia</a></li>
+            <li><a href="../vi/" hreflang="vi" lang="vi">Tiếng Việt</a></li>
+            <li><a href="../sv/" hreflang="sv" lang="sv">Svenska</a></li>
+        </ul>
+      </details>
+
+      <a class="nav-cta" href="../download/BBTR-Web-Inspector-8.3.0.zip" download>Descargar ZIP</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow"><span class="dot" aria-hidden="true"></span> Chrome MV3 · v8.3.0 · MCP habilitado</p>
+        <h1 id="hero-title"><span class="underline">Capture</span> la sesión.<br>Cierre las <span class="accent">brechas de seguridad</span>.</h1>
+        <p class="lead">BBTR Web Inspector registra el tráfico de red, DOM, almacenamiento, formularios y estado del marco <strong>localmente en su navegador</strong>. A través de su servidor MCP, los agentes de IA pueden abrir el archivo exportado, ejecutar una <strong>auditoría de seguridad pasiva</strong>, verificar la evidencia y proponer soluciones con pruebas de regresión.</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="../download/BBTR-Web-Inspector-8.3.0.zip" download>Descargar ZIP · v8.3.0</a>
+          <a class="btn btn-ghost" href="https://github.com/ByBrawe/BBTR-Web-Inspector" rel="noopener">Ver en GitHub</a>
+        </div>
+        <ul class="stats" aria-label="Números clave">
+          <li><strong>4</strong><span>modos de captura</span></li>
+          <li><strong>29</strong><span>reglas de auditoría pasiva</span></li>
+          <li><strong>9</strong><span>herramientas MCP</span></li>
+          <li><strong>0</strong><span>telemetría</span></li>
+        </ul>
+        <p class="hero-note">Utilícelo únicamente en sitios de su propiedad o en entornos de prueba que esté explícitamente autorizado a evaluar.</p>
+      </div>
+
+      <div class="console" aria-hidden="true">
+        <div class="console-bar">
+          <span class="lights"><i></i><i></i><i></i></span>
+          <span>bbtr://session/local-demo</span>
+          <b>clone</b>
+        </div>
+        <ul class="console-rows">
+          <li><span class="tag ok">NET</span><span class="what">POST /api/checkout · 200</span><span class="meta">412 ms</span></li>
+          <li><span class="tag">STORE</span><span class="what">localStorage → 12 keys</span><span class="meta">auth_token*</span></li>
+          <li><span class="tag">IDB</span><span class="what">app-db / users · 48 rows</span><span class="meta">3 stores</span></li>
+          <li><span class="tag">FW</span><span class="what">React · AccountApp</span><span class="meta">state · effect</span></li>
+          <li><span class="tag warn">NEXT</span><span class="what">__NEXT_DATA__ · pageProps</span><span class="meta">12 KB</span></li>
+          <li><span class="tag bad">AUDIT</span><span class="what">sk-… key in HTML</span><span class="meta">high</span></li>
+        </ul>
+        <div class="console-foot">
+          <span class="chip hot">client-side LLM key</span>
+          <span class="chip warm">mixed content</span>
+          <span class="chip warm">weak CSP</span>
+          <span class="chip cool">session.json</span>
+          <span class="chip cool">network.har</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="features" aria-labelledby="features-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">01 — Qué hace</span>
+        <h2 id="features-title">Captura profunda de sesiones con un solo clic, análisis de IA con un solo comando</h2>
+        <p>Más allá de un simple archivo "Guardar como HAR": empaqueta el estado de la página, el estado de la aplicación y el flujo de usuarios en un único archivo ZIP portátil.</p>
+      </div>
+      <div class="card-grid">
+        <article class="card">
+          <span class="num">01 / network</span>
+          <h3>Tráfico de red y HAR 1.2</h3>
+          <p>Solicitar metadatos, tiempos, fallas y cuerpos XHR/fetch capturables; Eventos WebSocket/SSE. Exporta un archivo <code>network.har</code> estándar.</p>
+        </article>
+        <article class="card">
+          <span class="num">02 / state</span>
+          <h3>API de almacenamiento y navegador</h3>
+          <p>Almacenamiento local, almacenamiento de sesión, indicadores de cookies, esquemas y filas de IndexedDB, almacenamiento en caché, OPFS, registros de trabajadores de servicio, bloqueos web y estimaciones de API de almacenamiento.</p>
+        </article>
+        <article class="card">
+          <span class="num">03 / framework</span>
+          <h3>Reaccionar, Vue, Angular y Next.js</h3>
+          <p>Árbol de componentes, accesorios, estado y valores de enlace con <code>hookKinds</code> separando estado/ref/efecto/devolución de llamada/memo. Extracción <code>#__NEXT_DATA__</code> del enrutador de páginas Next.js.</p>
+        </article>
+        <article class="card">
+          <span class="num">04 / inspector</span>
+          <h3>DOM, formularios y flujo de usuarios</h3>
+          <p>Instantánea HTML, esqueleto DOM, resúmenes de mutaciones, campos de formulario y envíos, eventos de navegación/clic, métricas de rendimiento, registros de errores y de consola, capturas de pantalla.</p>
+        </article>
+        <article class="card">
+          <span class="num">05 / audit</span>
+          <h3>Auditoría de seguridad pasiva</h3>
+          <p>29 reglas sobre el archivo: secretos filtrados al cliente, claves API de LLM utilizadas desde el navegador, contenido mixto, SRI/CSP faltantes, cookies inseguras, errores de CORS y más.</p>
+        </article>
+        <article class="card">
+          <span class="num">06 / mcp</span>
+          <h3>Servidor MCP para agentes</h3>
+          <p>Un servidor stdio MCP libre de dependencias que expone 9 herramientas, 3 recursos y avisos listos para usar. <code>scripts/setup-mcp.mjs</code> genera configuraciones listas para Claude Code, Claude Desktop, Cursor, VS Code, Codex, Gemini CLI, Windsurf, Cline y Zed.</p>
+        </article>
+        <article class="card">
+          <span class="num">07 / scope</span>
+          <h3>Dirección opcional, nueva ventana</h3>
+          <p>Los campos de dirección del proyecto comienzan vacíos; déjelos en blanco para registrar todas las páginas HTTP(S). Al iniciar una grabación, se abre una nueva ventana de Chrome (activada de forma predeterminada) y las pestañas abiertas allí o más tarde se unen a la sesión.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="security-testing" aria-labelledby="security-title">
+    <div class="wrap split">
+      <div>
+        <span class="kicker">02 — Pruebas de seguridad</span>
+        <h2 id="security-title">Darle a la IA la evidencia que necesita para cerrar la brecha</h2>
+        <p class="lead">BBTR hace más que grabar; convierte el archivo en evidencia que un agente de IA puede leer. La herramienta <code>bbtr_security_audit</code> enumera los hallazgos por gravedad, enmascara cada valor secreto y genera informes en 20 idiomas (texto completo de la regla en inglés y turco, interfaz de usuario de informe localizada con regla alternativa en inglés para los otros 18). Luego, el agente puede consultar eventos relacionados y sugerir soluciones además de pruebas de regresión.</p>
+        <ul class="check-list">
+          <li><span><strong>Escaneo secreto:</strong> patrones AWS, Google, GitHub, Slack, Stripe, OpenAI/Anthropic y JWT en HTML, cuerpos de solicitud/respuesta, encabezados, parámetros de URL, almacenamiento local/almacenamiento de sesión, IndexedDB y estado del marco.</span></li>
+          <li><span><strong>Claves API LLM:</strong> solicitudes directas del navegador a OpenAI, Anthropic, Gemini, Groq, OpenRouter, Mistral y proveedores similares, incluidas credenciales visibles para el cliente.</span></li>
+          <li><span><strong>Seguridad del transporte:</strong> contenido mixto activo/pasivo, destinos de formularios HTTP, campos de contraseña en páginas HTTP, solicitudes WebSocket/HTTP inseguras.</span></li>
+          <li><span><strong>Encabezados y política:</strong> falta SRI, meta CSP débil o faltante, faltan encabezados de seguridad de referencia, combinación de credenciales CORS <code>*</code> +, banners del servidor.</span></li>
+          <li><span><strong>Cookies:</strong> faltan los atributos Secure, HttpOnly y SameSite; Uso de <code>SameSite=None</code>.</span></li>
+          <li><span><strong>Divulgación de información:</strong> mapas de fuentes públicas, referencias de <code>sourceMappingURL</code>, enlaces de <code>target="_blank"</code> sin <code>noopener</code>.</span></li>
+        </ul>
+      </div>
+      <div>
+        <div class="card">
+          <h3>Salida de muestra</h3>
+          <pre><code>$ node mcp/audit.mjs session.zip --lang en --format md
+
+# BBTR Web Inspector · Passive Security Report
+| Severity | Findings |
+|----------|---------:|
+| high     |        4 |
+| medium   |        7 |
+
+### [high] LLM provider API key used from the browser
+- host=api.openai.com endpoint=https://api.openai.com/v1/chat/completions
+- provider credential sent in request header (value hidden)
+
+**Recommendation:** Proxy LLM calls through your backend…
+</code></pre>
+          <p class="hero-note">Toda la evidencia está enmascarada: <code>sk-proj-…Kk</code>. Los valores de token o cookies sin procesar nunca se escriben en el informe.</p>
+          <div class="btn-row">
+            <a class="btn btn-ghost btn-small" href="../en/sample-report.html">Abrir informe de muestra (datos sintéticos) →</a>
+          </div>
+        </div>
+        <p class="notice"><strong>Límite:</strong> La auditoría es pasiva; no envía solicitudes, no explota nada y no demuestra explotabilidad. Úselo solo en sitios de su propiedad o que esté autorizado a realizar pruebas, y verifique los resultados manualmente.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="mcp" aria-labelledby="mcp-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">03-servidor MCP</span>
+        <h2 id="mcp-title">Deje que su agente de IA inspeccione los archivos por su cuenta</h2>
+        <p><code>mcp/server.mjs</code> habla JSON-RPC 2.0 delimitado por nuevas líneas sobre stdio y no tiene dependencias más allá de Node.js. El agente abre el archivo, ejecuta la auditoría y luego verifica la evidencia con las herramientas pertinentes.</p>
+      </div>
+      <div class="split">
+        <div>
+          <h3>9 herramientas · 3 recursos · 2 indicaciones</h3>
+          <ul class="tool-grid">
+            <li><code>bbtr_open_archive</code>Metadatos de sesión, opciones, categorías</li>
+            <li>Auditoría pasiva de reglas <code>bbtr_security_audit</code>29 (20 idiomas)</li>
+            <li><code>bbtr_network</code>Solicitudes, intercambios, errores, dominios</li>
+            <li><code>bbtr_storage</code>Cookies, almacenamiento, IDB, caché, OPFS</li>
+            <li><code>bbtr_forms</code>Campos de formulario y envíos</li>
+            <li><code>bbtr_framework</code>React/Vue/Angular/Siguientes instantáneas</li>
+            <li><code>bbtr_query_events</code>Eventos filtrados por categoría/tipo/hora</li>
+            <li><code>bbtr_search</code>Búsqueda de texto completo en todos los eventos</li>
+            <li><code>bbtr_export_report</code>HTML sin conexión + informe de rebajas</li>
+          </ul>
+          <p class="hero-note">Recursos: <code>bbtr://guide</code>, <code>bbtr://archive-format</code>, <code>bbtr://audit-rules</code>. Indicaciones: <code>security-review</code> y <code>session-debug</code>.</p>
+        </div>
+        <div>
+          <div class="code-label"><span>claude_desktop_config.json / mcp.json</span><span><a href="https://github.com/ByBrawe/BBTR-Web-Inspector/blob/main/docs/MCP.md" rel="noopener">Guía de MCP</a> · <a href="https://github.com/ByBrawe/BBTR-Web-Inspector/blob/main/docs/CLIENTS.md" rel="noopener">Agentes de codificación →</a></span></div>
+          <pre><code>{
+  "mcpServers": {
+    "bbtr-web-inspector": {
+      "command": "node",
+      "args": ["C:/path/to/BBTR-Web-Inspector/mcp/server.mjs"],
+      "env": {
+        "BBTR_ARCHIVE_DIR": "C:/path/to/bbtr-archives"
+      }
+    }
+  }
+}</code></pre>
+          <div class="code-label"><span>CLI: sin un cliente MCP</span></div>
+          <pre><code>node mcp/audit.mjs session.zip --lang en --format html --out report.html
+node mcp/audit.mjs extracted-folder --format json --min-severity medium --fail-on high</code></pre>
+          <p class="hero-note">Las rutas de archivo pueden ser absolutas o relativas a <code>BBTR_ARCHIVE_DIR</code>. El servidor solo lee archivos locales y no realiza solicitudes de red. Para los agentes de codificación, <code>node scripts/setup-mcp.mjs --client all</code> imprime configuraciones listas.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="modes" aria-labelledby="modes-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">04 — Modos de captura</span>
+        <h2 id="modes-title">Equilibre el tamaño y la profundidad para sus necesidades</h2>
+        <p>Los modos sólo cambian los presupuestos de fila, tamaño y tiempo; Las casillas de verificación de funciones permanecen independientes. El valor predeterminado es <strong>Clon</strong>, que tiene los límites más altos.</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <caption>Capturar perfiles (v8.3.0). Las opciones sensibles sólo se registran después de una confirmación explícita.</caption>
+          <thead>
+            <tr><th scope="col">Modo</th><th scope="col">Lo mejor para</th><th scope="col">DB indexado</th><th scope="col">DOM HTML/nodos</th><th scope="col">Profundidad del marco</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Ligero</th><td>Capturas rápidas y con pocos recursos</td><td>15 bases de datos · 60 filas de depuración</td><td>150 KB / 800</td><td>60 componentes · 12 ganchos · Siguientes datos 30 KB</td></tr>
+            <tr><th scope="row">Equilibrado</th><td>Desarrollo y depuración diarios</td><td>40 bases de datos · 120 filas de depuración</td><td>300 KB / 1200</td><td>120 componentes · 25 ganchos · Siguientes datos 60 KB</td></tr>
+            <tr><th scope="row">Profundo</th><td>SPA complejos y páginas con gran cantidad de datos</td><td>50 bases de datos · 160 filas de depuración</td><td>400 KB / 1600</td><td>180 componentes · 40 ganchos · Siguientes datos 100 KB</td></tr>
+            <tr><th scope="row">Clon <span class="tag-default">DEFAULT</span></th><td>Archivo más completo</td><td>60 bases de datos · 200 filas de depuración</td><td>500 KB / 2000</td><td>240 componentes · 50 ganchos · Datos siguientes 160 KB</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="hero-note">Advertencia de datos confidenciales: el modo de clonación puede contener cookies, tokens, valores de formulario, cuerpos HTTP sin formato y estado del marco. Revise los archivos antes de compartirlos; Las herramientas MCP redactan valores de forma predeterminada.</p>
+    </div>
+  </section>
+
+  <section class="section" id="install" aria-labelledby="install-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">05 — Instalación</span>
+        <h2 id="install-title">Cárgalo en Chrome en tres pasos</h2>
+        <p>No se necesita Chrome Web Store. El ZIP de lanzamiento contiene únicamente archivos de extensión; para el servidor MCP y la CLI, clone el repositorio o utilice esta versión ZIP.</p>
+      </div>
+      <ol class="steps">
+        <li>
+          <h3>Descargar y extraer</h3>
+          <p>Descargue <a href="../download/BBTR-Web-Inspector-8.3.0.zip" download>BBTR-Web-Inspector-8.3.0.zip</a> y extráigalo. Contiene una carpeta <code>BBTR-Web-Inspector-8.3.0/</code>.</p>
+        </li>
+        <li>
+          <h3>Habilitar el modo desarrollador</h3>
+          <p>Abra <code>chrome://extensions</code> en Chrome y active el <strong>modo de desarrollador</strong> en la esquina superior derecha.</p>
+        </li>
+        <li>
+          <h3>Cargue la extensión descomprimida</h3>
+          <p>Haga clic en <strong>Cargar descomprimido</strong> y seleccione la carpeta <code>BBTR-Web-Inspector-8.3.0</code> extraída. Fija el icono a tu barra de herramientas.</p>
+        </li>
+      </ol>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="../download/BBTR-Web-Inspector-8.3.0.zip" download>Descargar extensión ZIP</a>
+        <a class="btn btn-ghost" href="https://github.com/ByBrawe/BBTR-Web-Inspector/releases/tag/v8.3.0" rel="noopener">Lanzamiento de GitHub y SHA-256</a>
+        <a class="btn btn-ghost" href="https://github.com/ByBrawe/BBTR-Web-Inspector/blob/main/README.es.md" rel="noopener">README (Español)</a>
+        <a class="btn btn-ghost" href="https://github.com/ByBrawe/BBTR-Web-Inspector/blob/main/docs/CLIENTS.md" rel="noopener">Configuración del agente de codificación</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq" aria-labelledby="faq-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">06 — Preguntas frecuentes</span>
+        <h2 id="faq-title">Preguntas frecuentes</h2>
+      </div>
+      <div class="faq">
+        <details open>
+          <summary>¿BBTR Web Inspector es gratuito?</summary>
+          <div class="faq-body"><p>Sí. Es de código abierto bajo licencia MIT. La extensión, el servidor MCP y la CLI de auditoría son gratuitos, sin anuncios, niveles pagos ni telemetría.</p></div>
+        </details>
+        <details>
+          <summary>¿Qué es MCP y cómo funciona BBTR Web Inspector como servidor MCP?</summary>
+          <div class="faq-body"><p>El Protocolo de contexto modelo (MCP) permite a los agentes de IA llamar a herramientas locales a través de un protocolo estándar. El repositorio incluye <code>mcp/server.mjs</code>, un servidor stdio MCP libre de dependencias. Agregue <code>node &lt;path&gt;/mcp/server.mjs</code> a Claude Desktop, Cursor, VS Code o cualquier cliente MCP; el agente puede abrir un archivo, consultar datos de red/almacenamiento/formularios/marco y ejecutar una auditoría de seguridad pasiva.</p></div>
+        </details>
+        <details>
+          <summary>¿A dónde envía la extensión mis datos?</summary>
+          <div class="faq-body"><p>En ningún lugar. Las grabaciones permanecen en IndexedDB local del navegador y las exportaciones se guardan como archivos ZIP en su disco. El servidor MCP y la CLI de auditoría solo leen archivos locales, no envían solicitudes de red y no requieren instalación.</p></div>
+        </details>
+        <details>
+          <summary>¿Qué sitios puedo probar?</summary>
+          <div class="faq-body"><p>Solo sitios de su propiedad o que estén explícitamente autorizados a realizar pruebas. La herramienta es para revisión pasiva: no reproduce solicitudes, no roba sesiones ni transfiere cookies/tokens de cuentas de terceros.</p></div>
+        </details>
+        <details>
+          <summary>¿La auditoría de seguridad demuestra la explotabilidad?</summary>
+          <div class="faq-body"><p>No. La auditoría realiza comprobaciones heurísticas y pasivas de la evidencia capturada del lado del cliente. Los hallazgos deben verificarse manualmente; Los encabezados de respuesta del documento principal generalmente no se capturan, por lo que los hallazgos de encabezados faltantes deben confirmarse con <code>curl</code> o DevTools.</p></div>
+        </details>
+        <details>
+          <summary>¿Está en Chrome Web Store o se instala desde un ZIP?</summary>
+          <div class="faq-body"><p>Las versiones se publican como archivos ZIP en Versiones de GitHub. Extraiga el ZIP, abra <code>chrome://extensions</code>, habilite el modo Desarrollador y use "Cargar descomprimido" para seleccionar la carpeta <code>BBTR-Web-Inspector-8.3.0</code>.</p></div>
+        </details>
+        <details>
+          <summary>¿Graba todas las páginas o un solo sitio?</summary>
+          <div class="faq-body"><p>Los campos de dirección del proyecto son opcionales y comienzan vacíos. Déjelos en blanco para registrar cada página HTTP(S) en el navegador o ingrese direcciones para limitar la captura a esos sitios. <strong>Abrir una nueva ventana de Chrome cuando comience la grabación</strong> está activado de forma predeterminada y las páginas que abres allí se unen a la grabación.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="./">
+          <img class="brand-mark" src="../assets/favicon.svg" alt="" width="34" height="34">
+          <span><small>ByBrawe</small>BBTR Web Inspector</span>
+        </a>
+        <p>Captura de sesión web local, auditoría de seguridad pasiva y servidor MCP. Licencia MIT. Úselo en sus propios sitios o entornos de prueba que esté autorizado a evaluar.</p>
+
+        <ul class="footer-langs" aria-label="Idioma">
+          <li><a href="../en/" hreflang="en" lang="en">English</a></li>
+          <li><a href="../" hreflang="tr" lang="tr">Türkçe</a></li>
+          <li><a href="../de/" hreflang="de" lang="de">Deutsch</a></li>
+          <li><a href="../fr/" hreflang="fr" lang="fr">Français</a></li>
+          <li><a href="../es/" hreflang="es" lang="es" aria-current="true">Español</a></li>
+          <li><a href="../pt/" hreflang="pt" lang="pt">Português</a></li>
+          <li><a href="../it/" hreflang="it" lang="it">Italiano</a></li>
+          <li><a href="../nl/" hreflang="nl" lang="nl">Nederlands</a></li>
+          <li><a href="../pl/" hreflang="pl" lang="pl">Polski</a></li>
+          <li><a href="../ru/" hreflang="ru" lang="ru">Русский</a></li>
+          <li><a href="../uk/" hreflang="uk" lang="uk">Українська</a></li>
+          <li><a href="../ar/" hreflang="ar" lang="ar">العربية</a></li>
+          <li><a href="../fa/" hreflang="fa" lang="fa">فارسی</a></li>
+          <li><a href="../hi/" hreflang="hi" lang="hi">हिन्दी</a></li>
+          <li><a href="../zh/" hreflang="zh" lang="zh">中文</a></li>
+          <li><a href="../ja/" hreflang="ja" lang="ja">日本語</a></li>
+          <li><a href="../ko/" hreflang="ko" lang="ko">한국어</a></li>
+          <li><a href="../id/" hreflang="id" lang="id">Bahasa Indonesia</a></li>
+          <li><a href="../vi/" hreflang="vi" lang="vi">Tiếng Việt</a></li>
+          <li><a href="../sv/" hreflang="sv" lang="sv">Svenska</a></li>
+        </ul></div>
+      <ul class="footer-links">
+        <li><a href="https://github.com/ByBrawe/BBTR-Web-Inspector" rel="noopener">GitHub</a></li>
+        <li><a href="https://github.com/ByBrawe/BBTR-Web-Inspector/releases" rel="noopener">Lanzamientos</a></li>
+        <li><a href="https://github.com/ByBrawe/BBTR-Web-Inspector/blob/main/README.es.md" rel="noopener">README</a></li>
+        <li><a href="https://github.com/ByBrawe/BBTR-Web-Inspector/blob/main/docs/MCP.md" rel="noopener">Guía de MCP</a></li>
+        <li><a href="https://github.com/ByBrawe/BBTR-Web-Inspector/blob/main/docs/CLIENTS.md" rel="noopener">Agentes codificadores</a></li>
+        <li><a href="https://github.com/ByBrawe/BBTR-Web-Inspector/blob/main/PRIVACY.md" rel="noopener">Privacidad</a></li>
+        <li><a href="https://github.com/ByBrawe/BBTR-Web-Inspector/blob/main/SECURITY.md" rel="noopener">Seguridad</a></li>
+        <li><a href="https://github.com/ByBrawe/BBTR-Web-Inspector/blob/main/LICENSE" rel="noopener">Licencia MIT</a></li>
+        <li><a href="../llms.txt">llms.txt</a></li>
+
+      </ul>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 ByBrawe · BBTR Web Inspector v8.3.0</span>
+      <span>Herramienta de análisis pasivo; Úselo únicamente en pruebas autorizadas.</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

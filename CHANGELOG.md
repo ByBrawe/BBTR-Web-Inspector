@@ -7,8 +7,8 @@ All notable changes to BBTR Web Inspector are documented in this file. The forma
 ### Extension
 
 - Project address fields in the popup are now optional and empty by default (no automatic fill from the active tab). Leaving them blank records all HTTP(S) pages and tabs; entering one or more addresses limits capture to those origins as before. Worker scope, network metadata, cookies, screenshots, BATCH events and tab joining all support originless all-pages sessions.
-- Added the **Kaydı başlatınca yeni Chrome penceresi aç** checkbox (checked by default, preference saved with settings). Starting a recording opens a new Chrome window; with no eligible open tab the session still starts when this option is on, and HTTP(S) tabs opened later join via `tabs.onCreated` / `tabs.onUpdated`.
-- Popup active-session and archive titles show `Tüm sayfalar` for all-pages sessions. Static reports, Markdown analysis, parts page and viewer show the same fallback.
+- Added the **Open a new Chrome window when recording starts** checkbox (checked by default, preference saved with settings). Starting a recording opens a new Chrome window; with no eligible open tab the session still starts when this option is on, and HTTP(S) tabs opened later join via `tabs.onCreated` / `tabs.onUpdated`.
+- Popup active-session and archive titles show **All pages** for all-pages sessions. Static reports, Markdown analysis, parts page and viewer show the same fallback.
 - HAR creator version updated to 8.3.0.
 
 ### MCP, archive loader and audit

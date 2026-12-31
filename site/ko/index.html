@@ -1,0 +1,576 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BBTR 웹 검사기 — 웹 세션 레코더, 수동 보안 감사 및 MCP 서버</title>
+<meta name="description" content="BBTR 웹 검사기: Chrome 매니페스트 V3 확장 프로그램을 사용하여 네트워크, DOM, 저장소, 프레임워크 상태 및 양식을 로컬로 캡처한 다음 AI 에이전트가 내장된 MCP 서버를 통해 수동적 보안 감사를 실행할 수 있도록 합니다. 무료, 오픈 소스, 제로 원격 측정.">
+<meta name="keywords" content="BBTR Web Inspector, Chrome extension, web inspector, session capture, security testing, passive security audit, MCP server, Model Context Protocol, AI agent, AI security, HAR export, IndexedDB, React state, Next.js __NEXT_DATA__">
+<meta name="author" content="Ömer Nuri TEKTAŞ (ByBrawe)">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="theme-color" content="#07101d">
+<link rel="canonical" href="https://bybrawe.github.io/BBTR-Web-Inspector/ko/">
+<link rel="alternate" hreflang="en" href="https://bybrawe.github.io/BBTR-Web-Inspector/en/">
+<link rel="alternate" hreflang="tr" href="https://bybrawe.github.io/BBTR-Web-Inspector/">
+<link rel="alternate" hreflang="de" href="https://bybrawe.github.io/BBTR-Web-Inspector/de/">
+<link rel="alternate" hreflang="fr" href="https://bybrawe.github.io/BBTR-Web-Inspector/fr/">
+<link rel="alternate" hreflang="es" href="https://bybrawe.github.io/BBTR-Web-Inspector/es/">
+<link rel="alternate" hreflang="pt" href="https://bybrawe.github.io/BBTR-Web-Inspector/pt/">
+<link rel="alternate" hreflang="it" href="https://bybrawe.github.io/BBTR-Web-Inspector/it/">
+<link rel="alternate" hreflang="nl" href="https://bybrawe.github.io/BBTR-Web-Inspector/nl/">
+<link rel="alternate" hreflang="pl" href="https://bybrawe.github.io/BBTR-Web-Inspector/pl/">
+<link rel="alternate" hreflang="ru" href="https://bybrawe.github.io/BBTR-Web-Inspector/ru/">
+<link rel="alternate" hreflang="uk" href="https://bybrawe.github.io/BBTR-Web-Inspector/uk/">
+<link rel="alternate" hreflang="ar" href="https://bybrawe.github.io/BBTR-Web-Inspector/ar/">
+<link rel="alternate" hreflang="fa" href="https://bybrawe.github.io/BBTR-Web-Inspector/fa/">
+<link rel="alternate" hreflang="hi" href="https://bybrawe.github.io/BBTR-Web-Inspector/hi/">
+<link rel="alternate" hreflang="zh" href="https://bybrawe.github.io/BBTR-Web-Inspector/zh/">
+<link rel="alternate" hreflang="ja" href="https://bybrawe.github.io/BBTR-Web-Inspector/ja/">
+<link rel="alternate" hreflang="ko" href="https://bybrawe.github.io/BBTR-Web-Inspector/ko/">
+<link rel="alternate" hreflang="id" href="https://bybrawe.github.io/BBTR-Web-Inspector/id/">
+<link rel="alternate" hreflang="vi" href="https://bybrawe.github.io/BBTR-Web-Inspector/vi/">
+<link rel="alternate" hreflang="sv" href="https://bybrawe.github.io/BBTR-Web-Inspector/sv/">
+<link rel="alternate" hreflang="x-default" href="https://bybrawe.github.io/BBTR-Web-Inspector/en/">
+
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BBTR Web Inspector">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="tr_TR">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="pt_PT">
+<meta property="og:locale:alternate" content="it_IT">
+<meta property="og:locale:alternate" content="nl_NL">
+<meta property="og:locale:alternate" content="pl_PL">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:locale:alternate" content="uk_UA">
+<meta property="og:locale:alternate" content="ar_AR">
+<meta property="og:locale:alternate" content="fa_IR">
+<meta property="og:locale:alternate" content="hi_IN">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:locale:alternate" content="id_ID">
+<meta property="og:locale:alternate" content="vi_VN">
+<meta property="og:locale:alternate" content="sv_SE">
+
+<meta property="og:title" content="BBTR 웹 검사기 — 캡처. 검사합니다. 강하게 하다.">
+<meta property="og:description" content="로컬 웹 세션 캡처, 29개 규칙의 수동 보안 감사 및 AI 에이전트용 MCP 서버. Chrome MV3 · 오픈 소스 · 제로 원격 측정.">
+<meta property="og:url" content="https://bybrawe.github.io/BBTR-Web-Inspector/ko/">
+<meta property="og:image" content="https://bybrawe.github.io/BBTR-Web-Inspector/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="BBTR 웹 검사기 — 세션을 캡처합니다. 보안 격차를 해소하세요.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="BBTR 웹 검사기 — 캡처. 검사합니다. 강하게 하다.">
+<meta name="twitter:description" content="Chrome MV3 세션 레코더 + 수동 보안 감사 + MCP 서버. 귀하의 승인된 사이트용.">
+<meta name="twitter:image" content="https://bybrawe.github.io/BBTR-Web-Inspector/assets/og.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://bybrawe.github.io/BBTR-Web-Inspector/ko/#software",
+      "name": "BBTR Web Inspector",
+      "softwareVersion": "8.3.0",
+      "applicationCategory": "DeveloperApplication",
+      "applicationSubCategory": "웹 검사기 및 보안 테스트",
+      "operatingSystem": "Chrome, Chromium, Edge (Manifest V3)",
+      "description": "로컬 웹 세션 레코더, 수동 보안 감사 및 MCP 서버. 네트워크, DOM, 저장소, 양식 및 프레임워크 상태를 캡처합니다. AI 에이전트는 아카이브를 검사하고 보안 결과를 보고할 수 있습니다.",
+      "url": "https://bybrawe.github.io/BBTR-Web-Inspector/ko/",
+      "downloadUrl": "https://github.com/ByBrawe/BBTR-Web-Inspector/releases/tag/v8.3.0",
+      "releaseNotes": "https://github.com/ByBrawe/BBTR-Web-Inspector/blob/main/CHANGELOG.md",
+      "license": "https://opensource.org/license/mit",
+      "isAccessibleForFree": true,
+      "inLanguage": [
+        "en",
+        "tr",
+        "de",
+        "fr",
+        "es",
+        "pt",
+        "it",
+        "nl",
+        "pl",
+        "ru",
+        "uk",
+        "ar",
+        "fa",
+        "hi",
+        "zh",
+        "ja",
+        "ko",
+        "id",
+        "vi",
+        "sv"
+      ],
+      "author": {
+        "@type": "Person",
+        "name": "Ömer Nuri TEKTAŞ",
+        "alternateName": "ByBrawe",
+        "url": "https://github.com/ByBrawe"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "featureList": [
+        "ZIP 내보내기를 통한 로컬 HTTP(S) 세션 캡처",
+        "HAR 1.2 내보내기",
+        "4가지 캡처 모드: 라이트, 밸런스, 딥, 클론",
+        "선택적 프로젝트 주소(공백은 모든 HTTP(S) 페이지를 기록함) 및 새 Chrome 창 시작",
+        "React, Vue 2/3, Angular 및 Next.js __NEXT_DATA__ 캡처",
+        "IndexedDB, 캐시 스토리지, OPFS 및 서비스 워커 캡처",
+        "20개 언어로 보고서를 제공하는 29개 규칙의 수동적 보안 감사",
+        "stdio와 코딩 에이전트 설정 도우미를 통해 9개 도구를 노출하는 MCP 서버",
+        "오프라인 HTML 및 Markdown 보안 보고서"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://bybrawe.github.io/BBTR-Web-Inspector/ko/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "BBTR 웹 검사기는 무료인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "예. MIT 라이센스에 따른 오픈 소스입니다. 확장 프로그램, MCP 서버 및 감사 CLI는 광고, 유료 계층 또는 원격 측정 없이 무료입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "MCP란 무엇이며 BBTR Web Inspector는 MCP 서버로 어떻게 작동합니까?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "MCP(모델 컨텍스트 프로토콜)를 사용하면 AI 에이전트가 표준 프로토콜을 통해 로컬 도구를 호출할 수 있습니다. 저장소는 종속성이 없는 stdio MCP 서버인 mcp/server.mjs 를 제공합니다. Claude Desktop, Cursor, VS Code 또는 모든 MCP 클라이언트에 node \u003cpath>/mcp/server.mjs 를 추가하세요. 에이전트는 아카이브를 열고 네트워크/스토리지/양식/프레임워크 데이터를 쿼리하고 수동적 보안 감사를 실행할 수 있습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "확장 프로그램은 내 데이터를 어디로 보내나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "어디에도 없습니다. 기록은 브라우저 로컬 IndexedDB에 유지되며 내보내기는 디스크에 ZIP 파일로 저장됩니다. MCP 서버 및 감사 CLI는 로컬 파일만 읽고 네트워크 요청을 보내지 않으며 설치가 필요하지 않습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "어떤 사이트를 테스트할 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "귀하가 소유하고 있거나 명시적으로 테스트 권한이 있는 사이트만 가능합니다. 이 도구는 수동적 검토를 위한 것입니다. 요청을 재생하거나 세션을 도용하거나 제3자 계정에서 쿠키/토큰을 전송하지 않습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "보안 감사를 통해 악용 가능성이 입증됩니까?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아니요. 감사에서는 캡처된 클라이언트 측 증거에 대해 경험적, 수동적 검사를 실행합니다. 결과는 수동으로 확인해야 합니다. 기본 문서 응답 헤더는 일반적으로 캡처되지 않으므로 누락된 헤더 결과는 curl 또는 DevTools를 사용하여 확인해야 합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Chrome 웹 스토어에 있나요, 아니면 ZIP으로 설치되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "릴리스는 GitHub 릴리스에 ZIP 파일로 게시됩니다. ZIP을 추출하고 chrome://extensions 를 열고 개발자 모드를 활성화한 다음 \"압축 풀기\"를 사용하여 BBTR-Web-Inspector-8.3.0 폴더를 선택하십시오."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "모든 페이지를 기록합니까, 아니면 단일 사이트를 기록합니까?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "프로젝트 주소 필드는 선택 사항이며 비어 있는 상태로 시작됩니다. 브라우저의 모든 HTTP(S) 페이지를 기록하려면 공백으로 두거나 해당 사이트로 캡처를 제한하려면 주소를 입력하십시오. 녹화 시작 시 새 Chrome 창 열기 는 기본적으로 켜져 있으며 여기에서 여는 페이지가 녹화에 포함됩니다."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">콘텐츠로 건너뛰기</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="./" aria-label="BBTR 웹 검사기 홈">
+      <img class="brand-mark" src="../assets/favicon.svg" alt="" width="34" height="34">
+      <span><small>ByBrawe</small>BBTR Web Inspector</span>
+    </a>
+    <nav class="site-nav" aria-label="메인 네비게이션">
+      <a class="nav-section" href="#features">특징</a>
+      <a class="nav-section" href="#security-testing">보안 테스트</a>
+      <a class="nav-section" href="#mcp">MCP</a>
+      <a class="nav-section" href="#modes">모드</a>
+      <a class="nav-section" href="#install">설치하다</a>
+      <a class="nav-github" href="https://github.com/ByBrawe/BBTR-Web-Inspector" rel="noopener">GitHub</a>
+
+            <details class="lang-switch">
+        <summary aria-label="언어: KO">KO</summary>
+        <ul class="lang-list" aria-label="언어">
+            <li><a href="../en/" hreflang="en" lang="en">English</a></li>
+            <li><a href="../" hreflang="tr" lang="tr">Türkçe</a></li>
+            <li><a href="../de/" hreflang="de" lang="de">Deutsch</a></li>
+            <li><a href="../fr/" hreflang="fr" lang="fr">Français</a></li>
+            <li><a href="../es/" hreflang="es" lang="es">Español</a></li>
+            <li><a href="../pt/" hreflang="pt" lang="pt">Português</a></li>
+            <li><a href="../it/" hreflang="it" lang="it">Italiano</a></li>
+            <li><a href="../nl/" hreflang="nl" lang="nl">Nederlands</a></li>
+            <li><a href="../pl/" hreflang="pl" lang="pl">Polski</a></li>
+            <li><a href="../ru/" hreflang="ru" lang="ru">Русский</a></li>
+            <li><a href="../uk/" hreflang="uk" lang="uk">Українська</a></li>
+            <li><a href="../ar/" hreflang="ar" lang="ar">العربية</a></li>
+            <li><a href="../fa/" hreflang="fa" lang="fa">فارسی</a></li>
+            <li><a href="../hi/" hreflang="hi" lang="hi">हिन्दी</a></li>
+            <li><a href="../zh/" hreflang="zh" lang="zh">中文</a></li>
+            <li><a href="../ja/" hreflang="ja" lang="ja">日本語</a></li>
+            <li><a href="../ko/" hreflang="ko" lang="ko" aria-current="true">한국어</a></li>
+            <li><a href="../id/" hreflang="id" lang="id">Bahasa Indonesia</a></li>
+            <li><a href="../vi/" hreflang="vi" lang="vi">Tiếng Việt</a></li>
+            <li><a href="../sv/" hreflang="sv" lang="sv">Svenska</a></li>
+        </ul>
+      </details>
+
+      <a class="nav-cta" href="../download/BBTR-Web-Inspector-8.3.0.zip" download>우편번호 다운로드</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow"><span class="dot" aria-hidden="true"></span> Chrome MV3 · v8.3.0 · MCP 활성화됨</p>
+        <h1 id="hero-title">세션을 <span class="underline">캡처</span>하세요.<br><span class="accent">보안 허점</span>을 없애세요.</h1>
+        <p class="lead">BBTR Web Inspector는 <strong>로컬 브라우저에서</strong> 네트워크 트래픽, DOM, 저장소, 양식 및 프레임워크 상태를 기록합니다. AI 에이전트는 MCP 서버를 통해 내보낸 아카이브를 열고, <strong>수동적 보안 감사</strong>를 실행하고, 증거를 확인하고, 회귀 테스트를 통해 수정 사항을 제안할 수 있습니다.</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="../download/BBTR-Web-Inspector-8.3.0.zip" download>ZIP 다운로드 · v8.3.0</a>
+          <a class="btn btn-ghost" href="https://github.com/ByBrawe/BBTR-Web-Inspector" rel="noopener">GitHub에서 보기</a>
+        </div>
+        <ul class="stats" aria-label="주요 번호">
+          <li><strong>4</strong><span>캡처 모드</span></li>
+          <li><strong>29</strong><span>수동 감사 규칙</span></li>
+          <li><strong>9</strong><span>MCP 도구</span></li>
+          <li><strong>0</strong><span>원격 측정</span></li>
+        </ul>
+        <p class="hero-note">귀하가 소유한 사이트나 귀하가 명시적으로 평가 권한을 부여받은 테스트 환경에서만 사용하십시오.</p>
+      </div>
+
+      <div class="console" aria-hidden="true">
+        <div class="console-bar">
+          <span class="lights"><i></i><i></i><i></i></span>
+          <span>bbtr://session/local-demo</span>
+          <b>clone</b>
+        </div>
+        <ul class="console-rows">
+          <li><span class="tag ok">NET</span><span class="what">POST /api/checkout · 200</span><span class="meta">412 ms</span></li>
+          <li><span class="tag">STORE</span><span class="what">localStorage → 12 keys</span><span class="meta">auth_token*</span></li>
+          <li><span class="tag">IDB</span><span class="what">app-db / users · 48 rows</span><span class="meta">3 stores</span></li>
+          <li><span class="tag">FW</span><span class="what">React · AccountApp</span><span class="meta">state · effect</span></li>
+          <li><span class="tag warn">NEXT</span><span class="what">__NEXT_DATA__ · pageProps</span><span class="meta">12 KB</span></li>
+          <li><span class="tag bad">AUDIT</span><span class="what">sk-… key in HTML</span><span class="meta">high</span></li>
+        </ul>
+        <div class="console-foot">
+          <span class="chip hot">client-side LLM key</span>
+          <span class="chip warm">mixed content</span>
+          <span class="chip warm">weak CSP</span>
+          <span class="chip cool">session.json</span>
+          <span class="chip cool">network.har</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="features" aria-labelledby="features-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">01 - 기능</span>
+        <h2 id="features-title">한 번의 클릭으로 심층 세션 캡처, 한 번의 명령으로 AI 분석</h2>
+        <p>일반 "HAR로 저장" 파일을 넘어 페이지 상태, 애플리케이션 상태 및 사용자 흐름을 하나의 휴대용 ZIP 아카이브로 패키지합니다.</p>
+      </div>
+      <div class="card-grid">
+        <article class="card">
+          <span class="num">01 / network</span>
+          <h3>네트워크 트래픽 및 HAR 1.2</h3>
+          <p>메타데이터, 타이밍, 실패 및 캡처 가능한 가져오기/XHR 본문을 요청합니다. WebSocket/SSE 이벤트. 표준 <code>network.har</code> 파일을 내보냅니다.</p>
+        </article>
+        <article class="card">
+          <span class="num">02 / state</span>
+          <h3>저장소 및 브라우저 API</h3>
+          <p>localStorage, sessionStorage, 쿠키 플래그, IndexedDB 스키마 및 행, 캐시 저장소, OPFS, 서비스 워커 등록, 웹 잠금 및 저장소 API 추정.</p>
+        </article>
+        <article class="card">
+          <span class="num">03 / framework</span>
+          <h3>React, Vue, Angular 및 Next.js</h3>
+          <p>상태/참조/효과/콜백/메모를 분리하는 <code>hookKinds</code>를 사용하는 구성 요소 트리, 소품, 상태 및 후크 값입니다. Next.js 페이지 라우터 <code>#__NEXT_DATA__</code> 추출.</p>
+        </article>
+        <article class="card">
+          <span class="num">04 / inspector</span>
+          <h3>DOM, 양식 및 사용자 흐름</h3>
+          <p>HTML 스냅샷, DOM 뼈대, 돌연변이 요약, 양식 필드 및 제출, 클릭/탐색 이벤트, 성능 측정항목, 콘솔 및 오류 로그, 스크린샷.</p>
+        </article>
+        <article class="card">
+          <span class="num">05 / audit</span>
+          <h3>수동적 보안 감사</h3>
+          <p>아카이브에 대한 29가지 규칙: 클라이언트로 유출되는 비밀, 브라우저에서 사용되는 LLM API 키, 혼합 콘텐츠, 누락된 SRI/CSP, 안전하지 않은 쿠키, CORS 실수 등.</p>
+        </article>
+        <article class="card">
+          <span class="num">06 / mcp</span>
+          <h3>에이전트용 MCP 서버</h3>
+          <p>9개의 도구, 3개의 리소스 및 기성 프롬프트를 노출하는 종속성이 없는 stdio MCP 서버입니다. <code>scripts/setup-mcp.mjs</code>는 Claude Code, Claude Desktop, Cursor, VS Code, Codex, Gemini CLI, Windsurf, Cline 및 Zed에 대한 준비된 구성을 생성합니다.</p>
+        </article>
+        <article class="card">
+          <span class="num">07 / scope</span>
+          <h3>선택적 주소, 새 창</h3>
+          <p>프로젝트 주소 필드는 비어 있는 상태로 시작됩니다. 모든 HTTP(S) 페이지를 기록하려면 공백으로 남겨두세요. 녹음을 시작하면 새 Chrome 창이 열리고(기본적으로 켜져 있음) 여기에서 열리거나 나중에 열린 탭이 세션에 참여합니다.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="security-testing" aria-labelledby="security-title">
+    <div class="wrap split">
+      <div>
+        <span class="kicker">02 — 보안 테스트</span>
+        <h2 id="security-title">AI에게 격차를 줄이는 데 필요한 증거를 제공하세요.</h2>
+        <p class="lead">BBTR은 기록 그 이상을 수행합니다. 아카이브를 AI 에이전트가 읽을 수 있는 증거로 전환합니다. <code>bbtr_security_audit</code> 도구는 심각도별로 조사 결과를 나열하고 모든 비밀 값을 마스킹하며 20개 언어로 보고서를 생성합니다(전체 규칙 텍스트는 영어 및 터키어로, 현지화된 보고서 UI는 영어 규칙 대체 기능은 나머지 18개). 그런 다음 에이전트는 관련 이벤트를 쿼리하고 수정 사항과 회귀 테스트를 제안할 수 있습니다.</p>
+        <ul class="check-list">
+          <li><span><strong>비밀 스캐닝:</strong> HTML, 요청/응답 본문, 헤더, URL 매개변수, localStorage/sessionStorage, IndexedDB 및 프레임워크 상태의 AWS, Google, GitHub, Slack, Stripe, OpenAI/Anthropic 및 JWT 패턴.</span></li>
+          <li><span><strong>LLM API 키:</strong> 클라이언트 표시 자격 증명을 포함하여 OpenAI, Anthropic, Gemini, Groq, OpenRouter, Mistral 및 유사한 제공업체에 브라우저 요청을 직접 보냅니다.</span></li>
+          <li><span><strong>전송 보안:</strong> 활성/수동 혼합 콘텐츠, HTTP 양식 대상, HTTP 페이지의 비밀번호 필드, 안전하지 않은 WebSocket/HTTP 요청.</span></li>
+          <li><span><strong>헤더 및 정책:</strong> SRI 누락, 약하거나 누락된 메타 CSP, 기본 보안 헤더 누락, CORS <code>*</code> + 자격 증명 조합, 서버 배너.</span></li>
+          <li><span><strong>쿠키:</strong> Secure, HttpOnly 및 SameSite 속성이 누락되었습니다. <code>SameSite=None</code> 사용법.</span></li>
+          <li><span><strong>정보 공개:</strong> 공개 소스 지도, <code>sourceMappingURL</code> 참조, <code>noopener</code>가 없는 <code>target="_blank"</code> 링크</span></li>
+        </ul>
+      </div>
+      <div>
+        <div class="card">
+          <h3>샘플 출력</h3>
+          <pre><code>$ node mcp/audit.mjs session.zip --lang en --format md
+
+# BBTR Web Inspector · Passive Security Report
+| Severity | Findings |
+|----------|---------:|
+| high     |        4 |
+| medium   |        7 |
+
+### [high] LLM provider API key used from the browser
+- host=api.openai.com endpoint=https://api.openai.com/v1/chat/completions
+- provider credential sent in request header (value hidden)
+
+**Recommendation:** Proxy LLM calls through your backend…
+</code></pre>
+          <p class="hero-note">모든 증거는 가려져 있습니다: <code>sk-proj-…Kk</code>. 원시 쿠키 또는 토큰 값은 보고서에 기록되지 않습니다.</p>
+          <div class="btn-row">
+            <a class="btn btn-ghost btn-small" href="../en/sample-report.html">샘플보고서 열기(합성데이터) →</a>
+          </div>
+        </div>
+        <p class="notice"><strong>경계:</strong> 감사는 수동적입니다. 요청을 보내지 않고, 어떤 것도 악용하지 않으며, 악용 가능성을 증명하지도 않습니다. 귀하가 소유하고 있거나 테스트 권한이 있는 사이트에서만 이를 사용하고 결과를 수동으로 확인하십시오.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="mcp" aria-labelledby="mcp-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">03 — MCP 서버</span>
+        <h2 id="mcp-title">AI 에이전트가 스스로 아카이브를 검사하도록 하세요</h2>
+        <p><code>mcp/server.mjs</code>는 stdio를 통해 개행으로 구분된 JSON-RPC 2.0을 사용하며 Node.js 이외의 종속성은 없습니다. 에이전트는 아카이브를 열고 감사를 실행한 후 관련 도구를 사용하여 증거를 확인합니다.</p>
+      </div>
+      <div class="split">
+        <div>
+          <h3>도구 9개 · 리소스 3개 · 프롬프트 2개</h3>
+          <ul class="tool-grid">
+            <li><code>bbtr_open_archive</code>Session 메타데이터, 옵션, 카테고리</li>
+            <li><code>bbtr_security_audit</code>29 규칙 수동 감사(20개 언어)</li>
+            <li><code>bbtr_network</code>요청, 교환, 오류, 도메인</li>
+            <li><code>bbtr_storage</code>쿠키, 스토리지, IDB, 캐시, OPFS</li>
+            <li><code>bbtr_forms</code>Form 필드 및 제출</li>
+            <li><code>bbtr_framework</code>React/Vue/Angular/Next 스냅샷</li>
+            <li>카테고리/종류/시간별로 필터링된 <code>bbtr_query_events</code>이벤트</li>
+            <li>모든 이벤트에 대한 <code>bbtr_search</code>전체 텍스트 검색</li>
+            <li><code>bbtr_export_report</code>오프라인 HTML + 마크다운 보고서</li>
+          </ul>
+          <p class="hero-note">리소스: <code>bbtr://guide</code>, <code>bbtr://archive-format</code>, <code>bbtr://audit-rules</code>. 프롬프트: <code>security-review</code> 및 <code>session-debug</code>.</p>
+        </div>
+        <div>
+          <div class="code-label"><span>claude_desktop_config.json / mcp.json</span><span><a href="https://github.com/ByBrawe/BBTR-Web-Inspector/blob/main/docs/MCP.md" rel="noopener">MCP 가이드</a> · <a href="https://github.com/ByBrawe/BBTR-Web-Inspector/blob/main/docs/CLIENTS.md" rel="noopener">코딩 에이전트 →</a></span></div>
+          <pre><code>{
+  "mcpServers": {
+    "bbtr-web-inspector": {
+      "command": "node",
+      "args": ["C:/path/to/BBTR-Web-Inspector/mcp/server.mjs"],
+      "env": {
+        "BBTR_ARCHIVE_DIR": "C:/path/to/bbtr-archives"
+      }
+    }
+  }
+}</code></pre>
+          <div class="code-label"><span>CLI — MCP 클라이언트 없음</span></div>
+          <pre><code>node mcp/audit.mjs session.zip --lang en --format html --out report.html
+node mcp/audit.mjs extracted-folder --format json --min-severity medium --fail-on high</code></pre>
+          <p class="hero-note">아카이브 경로는 <code>BBTR_ARCHIVE_DIR</code>에 대해 절대적이거나 상대적일 수 있습니다. 서버는 로컬 파일만 읽고 네트워크 요청은 하지 않습니다. 코딩 에이전트의 경우 <code>node scripts/setup-mcp.mjs --client all</code>는 준비된 구성을 인쇄합니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="modes" aria-labelledby="modes-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">04 — 캡처 모드</span>
+        <h2 id="modes-title">귀하의 필요에 맞는 크기와 깊이의 균형</h2>
+        <p>모드는 행, 크기 및 시간 예산만 변경합니다. 기능 확인란은 독립적으로 유지됩니다. 기본값은 한도가 가장 높은 <strong>복제</strong>입니다.</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <caption>프로필을 캡처합니다(v8.3.0). 민감한 옵션은 명시적인 확인 후에만 기록됩니다.</caption>
+          <thead>
+            <tr><th scope="col">방법</th><th scope="col">다음에 가장 적합</th><th scope="col">IndexedDB</th><th scope="col">DOM HTML/노드</th><th scope="col">프레임워크 깊이</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">라이트</th><td>빠른 저자원 캡처</td><td>DB 15개 · 디버그 행 60개</td><td>150KB / 800</td><td>구성 요소 60개 · 후크 12개 · 다음 데이터 30KB</td></tr>
+            <tr><th scope="row">균형</th><td>일상적인 개발 및 디버깅</td><td>DB 40개 · 디버그 행 120개</td><td>300KB / 1200</td><td>구성 요소 120개 · 후크 25개 · 다음 데이터 60KB</td></tr>
+            <tr><th scope="row">심층</th><td>복잡한 SPA 및 데이터 집약적인 페이지</td><td>DB 50개 · 디버그 행 160개</td><td>400KB / 1600</td><td>구성 요소 180개 · 후크 40개 · 다음 데이터 100KB</td></tr>
+            <tr><th scope="row">클론 <span class="tag-default">DEFAULT</span></th><td>가장 완벽한 아카이브</td><td>DB 60개 · 디버그 행 200개</td><td>500KB / 2000</td><td>구성 요소 240개 · 후크 50개 · 다음 데이터 160KB</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="hero-note">민감한 데이터 경고: 복제 모드에는 쿠키, 토큰, 양식 값, 원시 HTTP 본문 및 프레임워크 상태가 포함될 수 있습니다. 공유하기 전에 아카이브를 검토하세요. MCP 도구는 기본적으로 값을 수정합니다.</p>
+    </div>
+  </section>
+
+  <section class="section" id="install" aria-labelledby="install-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">05 — 설치</span>
+        <h2 id="install-title">세 단계를 거쳐 Chrome에 로드하세요.</h2>
+        <p>Chrome 웹 스토어가 필요하지 않습니다. 릴리스 ZIP에는 확장 파일만 포함되어 있습니다. MCP 서버 및 CLI의 경우 저장소를 복제하거나 이 릴리스 ZIP을 사용하십시오.</p>
+      </div>
+      <ol class="steps">
+        <li>
+          <h3>다운로드 및 추출</h3>
+          <p><a href="../download/BBTR-Web-Inspector-8.3.0.zip" download>BBTR-Web-Inspector-8.3.0.zip</a>을 다운로드하고 압축을 풉니다. <code>BBTR-Web-Inspector-8.3.0/</code> 폴더가 포함되어 있습니다.</p>
+        </li>
+        <li>
+          <h3>개발자 모드 활성화</h3>
+          <p>Chrome에서 <code>chrome://extensions</code>를 열고 오른쪽 상단에서 <strong>개발자 모드</strong>를 켭니다.</p>
+        </li>
+        <li>
+          <h3>압축을 푼 확장 프로그램 로드</h3>
+          <p><strong>압축해제된 파일 로드</strong>를 클릭하고 추출된 <code>BBTR-Web-Inspector-8.3.0</code> 폴더를 선택합니다. 아이콘을 도구 모음에 고정하세요.</p>
+        </li>
+      </ol>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="../download/BBTR-Web-Inspector-8.3.0.zip" download>확장 ZIP 다운로드</a>
+        <a class="btn btn-ghost" href="https://github.com/ByBrawe/BBTR-Web-Inspector/releases/tag/v8.3.0" rel="noopener">GitHub 릴리스 및 SHA-256</a>
+        <a class="btn btn-ghost" href="https://github.com/ByBrawe/BBTR-Web-Inspector/blob/main/README.ko.md" rel="noopener">README (한국어)</a>
+        <a class="btn btn-ghost" href="https://github.com/ByBrawe/BBTR-Web-Inspector/blob/main/docs/CLIENTS.md" rel="noopener">코딩 에이전트 설정</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq" aria-labelledby="faq-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">06 — 자주 묻는 질문</span>
+        <h2 id="faq-title">자주 묻는 질문</h2>
+      </div>
+      <div class="faq">
+        <details open>
+          <summary>BBTR 웹 검사기는 무료인가요?</summary>
+          <div class="faq-body"><p>예. MIT 라이센스에 따른 오픈 소스입니다. 확장 프로그램, MCP 서버 및 감사 CLI는 광고, 유료 계층 또는 원격 측정 없이 무료입니다.</p></div>
+        </details>
+        <details>
+          <summary>MCP란 무엇이며 BBTR Web Inspector는 MCP 서버로 어떻게 작동합니까?</summary>
+          <div class="faq-body"><p>MCP(모델 컨텍스트 프로토콜)를 사용하면 AI 에이전트가 표준 프로토콜을 통해 로컬 도구를 호출할 수 있습니다. 저장소는 종속성이 없는 stdio MCP 서버인 <code>mcp/server.mjs</code>를 제공합니다. Claude Desktop, Cursor, VS Code 또는 모든 MCP 클라이언트에 <code>node &lt;path&gt;/mcp/server.mjs</code>를 추가하세요. 에이전트는 아카이브를 열고 네트워크/스토리지/양식/프레임워크 데이터를 쿼리하고 수동적 보안 감사를 실행할 수 있습니다.</p></div>
+        </details>
+        <details>
+          <summary>확장 프로그램은 내 데이터를 어디로 보내나요?</summary>
+          <div class="faq-body"><p>어디에도 없습니다. 기록은 브라우저 로컬 IndexedDB에 유지되며 내보내기는 디스크에 ZIP 파일로 저장됩니다. MCP 서버 및 감사 CLI는 로컬 파일만 읽고 네트워크 요청을 보내지 않으며 설치가 필요하지 않습니다.</p></div>
+        </details>
+        <details>
+          <summary>어떤 사이트를 테스트할 수 있나요?</summary>
+          <div class="faq-body"><p>귀하가 소유하고 있거나 명시적으로 테스트 권한이 있는 사이트만 가능합니다. 이 도구는 수동적 검토를 위한 것입니다. 요청을 재생하거나 세션을 도용하거나 제3자 계정에서 쿠키/토큰을 전송하지 않습니다.</p></div>
+        </details>
+        <details>
+          <summary>보안 감사를 통해 악용 가능성이 입증됩니까?</summary>
+          <div class="faq-body"><p>아니요. 감사에서는 캡처된 클라이언트 측 증거에 대해 경험적, 수동적 검사를 실행합니다. 결과는 수동으로 확인해야 합니다. 기본 문서 응답 헤더는 일반적으로 캡처되지 않으므로 누락된 헤더 결과는 <code>curl</code> 또는 DevTools를 사용하여 확인해야 합니다.</p></div>
+        </details>
+        <details>
+          <summary>Chrome 웹 스토어에 있나요, 아니면 ZIP으로 설치되나요?</summary>
+          <div class="faq-body"><p>릴리스는 GitHub 릴리스에 ZIP 파일로 게시됩니다. ZIP을 추출하고 <code>chrome://extensions</code>를 열고 개발자 모드를 활성화한 다음 "압축 풀기"를 사용하여 <code>BBTR-Web-Inspector-8.3.0</code> 폴더를 선택하십시오.</p></div>
+        </details>
+        <details>
+          <summary>모든 페이지를 기록합니까, 아니면 단일 사이트를 기록합니까?</summary>
+          <div class="faq-body"><p>프로젝트 주소 필드는 선택 사항이며 비어 있는 상태로 시작됩니다. 브라우저의 모든 HTTP(S) 페이지를 기록하려면 공백으로 두거나 해당 사이트로 캡처를 제한하려면 주소를 입력하십시오. <strong>녹화 시작 시 새 Chrome 창 열기</strong>는 기본적으로 켜져 있으며 여기에서 여는 페이지가 녹화에 포함됩니다.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="./">
+          <img class="brand-mark" src="../assets/favicon.svg" alt="" width="34" height="34">
+          <span><small>ByBrawe</small>BBTR Web Inspector</span>
+        </a>
+        <p>로컬 웹 세션 캡처, 수동적 보안 감사 및 MCP 서버. MIT 라이센스를 받았습니다. 평가 권한이 있는 자체 사이트 또는 테스트 환경에서 사용하세요.</p>
+
+        <ul class="footer-langs" aria-label="언어">
+          <li><a href="../en/" hreflang="en" lang="en">English</a></li>
+          <li><a href="../" hreflang="tr" lang="tr">Türkçe</a></li>
+          <li><a href="../de/" hreflang="de" lang="de">Deutsch</a></li>
+          <li><a href="../fr/" hreflang="fr" lang="fr">Français</a></li>
+          <li><a href="../es/" hreflang="es" lang="es">Español</a></li>
+          <li><a href="../pt/" hreflang="pt" lang="pt">Português</a></li>
+          <li><a href="../it/" hreflang="it" lang="it">Italiano</a></li>
+          <li><a href="../nl/" hreflang="nl" lang="nl">Nederlands</a></li>
+          <li><a href="../pl/" hreflang="pl" lang="pl">Polski</a></li>
+          <li><a href="../ru/" hreflang="ru" lang="ru">Русский</a></li>
+          <li><a href="../uk/" hreflang="uk" lang="uk">Українська</a></li>
+          <li><a href="../ar/" hreflang="ar" lang="ar">العربية</a></li>
+          <li><a href="../fa/" hreflang="fa" lang="fa">فارسی</a></li>
+          <li><a href="../hi/" hreflang="hi" lang="hi">हिन्दी</a></li>
+          <li><a href="../zh/" hreflang="zh" lang="zh">中文</a></li>
+          <li><a href="../ja/" hreflang="ja" lang="ja">日本語</a></li>
+          <li><a href="../ko/" hreflang="ko" lang="ko" aria-current="true">한국어</a></li>
+          <li><a href="../id/" hreflang="id" lang="id">Bahasa Indonesia</a></li>
+          <li><a href="../vi/" hreflang="vi" lang="vi">Tiếng Việt</a></li>
+          <li><a href="../sv/" hreflang="sv" lang="sv">Svenska</a></li>
+        </ul></div>
+      <ul class="footer-links">
+        <li><a href="https://github.com/ByBrawe/BBTR-Web-Inspector" rel="noopener">GitHub</a></li>
+        <li><a href="https://github.com/ByBrawe/BBTR-Web-Inspector/releases" rel="noopener">릴리스</a></li>
+        <li><a href="https://github.com/ByBrawe/BBTR-Web-Inspector/blob/main/README.ko.md" rel="noopener">README</a></li>
+        <li><a href="https://github.com/ByBrawe/BBTR-Web-Inspector/blob/main/docs/MCP.md" rel="noopener">MCP 가이드</a></li>
+        <li><a href="https://github.com/ByBrawe/BBTR-Web-Inspector/blob/main/docs/CLIENTS.md" rel="noopener">코딩 에이전트</a></li>
+        <li><a href="https://github.com/ByBrawe/BBTR-Web-Inspector/blob/main/PRIVACY.md" rel="noopener">개인정보 보호</a></li>
+        <li><a href="https://github.com/ByBrawe/BBTR-Web-Inspector/blob/main/SECURITY.md" rel="noopener">보안</a></li>
+        <li><a href="https://github.com/ByBrawe/BBTR-Web-Inspector/blob/main/LICENSE" rel="noopener">MIT 라이선스</a></li>
+        <li><a href="../llms.txt">llms.txt</a></li>
+
+      </ul>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 ByBrawe · BBTR Web Inspector v8.3.0</span>
+      <span>수동적 분석 도구; 승인된 테스트에만 사용하십시오.</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

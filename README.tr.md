@@ -2,7 +2,7 @@
 
 **Yakala. İncele. Sıkılaştır.**
 
-[English (README.md)](README.md) · [Web sitesi](https://bybrawe.github.io/BBTR-Web-Inspector/) · [MCP kılavuzu](docs/MCP.tr.md) · [Kodlama araçları kurulumu](docs/CLIENTS.tr.md) · [Sürümler](https://github.com/ByBrawe/BBTR-Web-Inspector/releases) · [Changelog](CHANGELOG.md) · [MIT Lisansı](LICENSE)
+[Tüm diller](#diller) · [English (README.md)](README.md) · [Web sitesi](https://bybrawe.github.io/BBTR-Web-Inspector/) · [MCP kılavuzu](docs/MCP.tr.md) · [Kodlama araçları kurulumu](docs/CLIENTS.tr.md) · [Sürümler](https://github.com/ByBrawe/BBTR-Web-Inspector/releases) · [Changelog](CHANGELOG.md) · [MIT Lisansı](LICENSE)
 
 BBTR Web Inspector; Chrome Manifest V3 eklentisiyle ağ trafiğini, DOM'u, depolamayı, formları, ekran görüntülerini ve framework state'ini **yerel olarak** kaydeden bir web oturumu kaydedicisidir. Yanında gelen bağımlılıksız **MCP sunucusu** ve **denetim CLI'si**, yapay zekâ ajanlarının bu arşivleri çevrimdışı incelemesini ve **29 kurallı pasif güvenlik denetimi** yapmasını sağlar.
 
@@ -10,6 +10,7 @@ BBTR Web Inspector; Chrome Manifest V3 eklentisiyle ağ trafiğini, DOM'u, depol
 
 ## İçindekiler
 
+- [Diller](#diller)
 - [Öne çıkanlar](#öne-çıkanlar)
 - [Kurulum](#kurulum)
 - [Eklentiyi kullanma](#eklentiyi-kullanma)
@@ -66,6 +67,10 @@ node scripts/setup-mcp.mjs --client all --archive-dir C:/tools/bbtr-archives
 ```
 
 - Ayrıntılar: [docs/CLIENTS.tr.md](docs/CLIENTS.tr.md) · [docs/MCP.tr.md](docs/MCP.tr.md) · [English](docs/CLIENTS.md).
+
+## Diller
+
+README çevirileri: [English](README.md) · [Türkçe](README.tr.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Español](README.es.md) · [Português](README.pt.md) · [Italiano](README.it.md) · [Nederlands](README.nl.md) · [Polski](README.pl.md) · [Русский](README.ru.md) · [Українська](README.uk.md) · [العربية](README.ar.md) · [فارسی](README.fa.md) · [हिन्दी](README.hi.md) · [中文](README.zh.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Bahasa Indonesia](README.id.md) · [Tiếng Việt](README.vi.md) · [Svenska](README.sv.md). Web sitesi çevirileri: [bybrawe.github.io/BBTR-Web-Inspector](https://bybrawe.github.io/BBTR-Web-Inspector/).
 
 ## Eklentiyi kullanma
 
@@ -242,4 +247,4 @@ Güvenlik açığı bildirimi için lütfen genel bir issue açmak yerine GitHub
 
 ## Lisans
 
-MIT — Copyright (c) 2026 Ömer Nuri TEKTAŞ. Ayrıntılar: [LICENSE](LICENSE).
+MIT — Copyright (c) 2026 ByBrawe. Ayrıntılar: [LICENSE](LICENSE).

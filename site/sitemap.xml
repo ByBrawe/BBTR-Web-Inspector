@@ -1,22 +1,544 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>https://bybrawe.github.io/BBTR-Web-Inspector/</loc>
-    <lastmod>2026-12-30</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://bybrawe.github.io/BBTR-Web-Inspector/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://bybrawe.github.io/BBTR-Web-Inspector/en/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://bybrawe.github.io/BBTR-Web-Inspector/"/>
-  </url>
-  <url>
     <loc>https://bybrawe.github.io/BBTR-Web-Inspector/en/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://bybrawe.github.io/BBTR-Web-Inspector/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://bybrawe.github.io/BBTR-Web-Inspector/en/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://bybrawe.github.io/BBTR-Web-Inspector/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://bybrawe.github.io/BBTR-Web-Inspector/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://bybrawe.github.io/BBTR-Web-Inspector/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://bybrawe.github.io/BBTR-Web-Inspector/fr/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://bybrawe.github.io/BBTR-Web-Inspector/es/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://bybrawe.github.io/BBTR-Web-Inspector/pt/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://bybrawe.github.io/BBTR-Web-Inspector/it/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://bybrawe.github.io/BBTR-Web-Inspector/nl/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://bybrawe.github.io/BBTR-Web-Inspector/pl/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://bybrawe.github.io/BBTR-Web-Inspector/ru/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://bybrawe.github.io/BBTR-Web-Inspector/uk/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bybrawe.github.io/BBTR-Web-Inspector/ar/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://bybrawe.github.io/BBTR-Web-Inspector/fa/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bybrawe.github.io/BBTR-Web-Inspector/hi/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://bybrawe.github.io/BBTR-Web-Inspector/zh/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://bybrawe.github.io/BBTR-Web-Inspector/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://bybrawe.github.io/BBTR-Web-Inspector/ko/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://bybrawe.github.io/BBTR-Web-Inspector/id/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://bybrawe.github.io/BBTR-Web-Inspector/vi/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://bybrawe.github.io/BBTR-Web-Inspector/sv/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bybrawe.github.io/BBTR-Web-Inspector/en/"/>
+  </url>
+  <url>
+    <loc>https://bybrawe.github.io/BBTR-Web-Inspector/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bybrawe.github.io/BBTR-Web-Inspector/en/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://bybrawe.github.io/BBTR-Web-Inspector/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://bybrawe.github.io/BBTR-Web-Inspector/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://bybrawe.github.io/BBTR-Web-Inspector/fr/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://bybrawe.github.io/BBTR-Web-Inspector/es/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://bybrawe.github.io/BBTR-Web-Inspector/pt/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://bybrawe.github.io/BBTR-Web-Inspector/it/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://bybrawe.github.io/BBTR-Web-Inspector/nl/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://bybrawe.github.io/BBTR-Web-Inspector/pl/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://bybrawe.github.io/BBTR-Web-Inspector/ru/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://bybrawe.github.io/BBTR-Web-Inspector/uk/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bybrawe.github.io/BBTR-Web-Inspector/ar/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://bybrawe.github.io/BBTR-Web-Inspector/fa/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bybrawe.github.io/BBTR-Web-Inspector/hi/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://bybrawe.github.io/BBTR-Web-Inspector/zh/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://bybrawe.github.io/BBTR-Web-Inspector/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://bybrawe.github.io/BBTR-Web-Inspector/ko/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://bybrawe.github.io/BBTR-Web-Inspector/id/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://bybrawe.github.io/BBTR-Web-Inspector/vi/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://bybrawe.github.io/BBTR-Web-Inspector/sv/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bybrawe.github.io/BBTR-Web-Inspector/en/"/>
+  </url>
+  <url>
+    <loc>https://bybrawe.github.io/BBTR-Web-Inspector/de/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bybrawe.github.io/BBTR-Web-Inspector/en/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://bybrawe.github.io/BBTR-Web-Inspector/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://bybrawe.github.io/BBTR-Web-Inspector/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://bybrawe.github.io/BBTR-Web-Inspector/fr/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://bybrawe.github.io/BBTR-Web-Inspector/es/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://bybrawe.github.io/BBTR-Web-Inspector/pt/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://bybrawe.github.io/BBTR-Web-Inspector/it/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://bybrawe.github.io/BBTR-Web-Inspector/nl/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://bybrawe.github.io/BBTR-Web-Inspector/pl/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://bybrawe.github.io/BBTR-Web-Inspector/ru/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://bybrawe.github.io/BBTR-Web-Inspector/uk/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bybrawe.github.io/BBTR-Web-Inspector/ar/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://bybrawe.github.io/BBTR-Web-Inspector/fa/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bybrawe.github.io/BBTR-Web-Inspector/hi/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://bybrawe.github.io/BBTR-Web-Inspector/zh/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://bybrawe.github.io/BBTR-Web-Inspector/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://bybrawe.github.io/BBTR-Web-Inspector/ko/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://bybrawe.github.io/BBTR-Web-Inspector/id/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://bybrawe.github.io/BBTR-Web-Inspector/vi/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://bybrawe.github.io/BBTR-Web-Inspector/sv/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bybrawe.github.io/BBTR-Web-Inspector/en/"/>
+  </url>
+  <url>
+    <loc>https://bybrawe.github.io/BBTR-Web-Inspector/fr/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bybrawe.github.io/BBTR-Web-Inspector/en/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://bybrawe.github.io/BBTR-Web-Inspector/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://bybrawe.github.io/BBTR-Web-Inspector/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://bybrawe.github.io/BBTR-Web-Inspector/fr/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://bybrawe.github.io/BBTR-Web-Inspector/es/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://bybrawe.github.io/BBTR-Web-Inspector/pt/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://bybrawe.github.io/BBTR-Web-Inspector/it/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://bybrawe.github.io/BBTR-Web-Inspector/nl/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://bybrawe.github.io/BBTR-Web-Inspector/pl/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://bybrawe.github.io/BBTR-Web-Inspector/ru/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://bybrawe.github.io/BBTR-Web-Inspector/uk/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bybrawe.github.io/BBTR-Web-Inspector/ar/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://bybrawe.github.io/BBTR-Web-Inspector/fa/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bybrawe.github.io/BBTR-Web-Inspector/hi/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://bybrawe.github.io/BBTR-Web-Inspector/zh/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://bybrawe.github.io/BBTR-Web-Inspector/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://bybrawe.github.io/BBTR-Web-Inspector/ko/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://bybrawe.github.io/BBTR-Web-Inspector/id/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://bybrawe.github.io/BBTR-Web-Inspector/vi/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://bybrawe.github.io/BBTR-Web-Inspector/sv/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bybrawe.github.io/BBTR-Web-Inspector/en/"/>
+  </url>
+  <url>
+    <loc>https://bybrawe.github.io/BBTR-Web-Inspector/es/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bybrawe.github.io/BBTR-Web-Inspector/en/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://bybrawe.github.io/BBTR-Web-Inspector/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://bybrawe.github.io/BBTR-Web-Inspector/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://bybrawe.github.io/BBTR-Web-Inspector/fr/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://bybrawe.github.io/BBTR-Web-Inspector/es/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://bybrawe.github.io/BBTR-Web-Inspector/pt/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://bybrawe.github.io/BBTR-Web-Inspector/it/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://bybrawe.github.io/BBTR-Web-Inspector/nl/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://bybrawe.github.io/BBTR-Web-Inspector/pl/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://bybrawe.github.io/BBTR-Web-Inspector/ru/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://bybrawe.github.io/BBTR-Web-Inspector/uk/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bybrawe.github.io/BBTR-Web-Inspector/ar/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://bybrawe.github.io/BBTR-Web-Inspector/fa/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bybrawe.github.io/BBTR-Web-Inspector/hi/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://bybrawe.github.io/BBTR-Web-Inspector/zh/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://bybrawe.github.io/BBTR-Web-Inspector/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://bybrawe.github.io/BBTR-Web-Inspector/ko/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://bybrawe.github.io/BBTR-Web-Inspector/id/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://bybrawe.github.io/BBTR-Web-Inspector/vi/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://bybrawe.github.io/BBTR-Web-Inspector/sv/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bybrawe.github.io/BBTR-Web-Inspector/en/"/>
+  </url>
+  <url>
+    <loc>https://bybrawe.github.io/BBTR-Web-Inspector/pt/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bybrawe.github.io/BBTR-Web-Inspector/en/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://bybrawe.github.io/BBTR-Web-Inspector/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://bybrawe.github.io/BBTR-Web-Inspector/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://bybrawe.github.io/BBTR-Web-Inspector/fr/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://bybrawe.github.io/BBTR-Web-Inspector/es/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://bybrawe.github.io/BBTR-Web-Inspector/pt/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://bybrawe.github.io/BBTR-Web-Inspector/it/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://bybrawe.github.io/BBTR-Web-Inspector/nl/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://bybrawe.github.io/BBTR-Web-Inspector/pl/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://bybrawe.github.io/BBTR-Web-Inspector/ru/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://bybrawe.github.io/BBTR-Web-Inspector/uk/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bybrawe.github.io/BBTR-Web-Inspector/ar/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://bybrawe.github.io/BBTR-Web-Inspector/fa/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bybrawe.github.io/BBTR-Web-Inspector/hi/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://bybrawe.github.io/BBTR-Web-Inspector/zh/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://bybrawe.github.io/BBTR-Web-Inspector/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://bybrawe.github.io/BBTR-Web-Inspector/ko/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://bybrawe.github.io/BBTR-Web-Inspector/id/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://bybrawe.github.io/BBTR-Web-Inspector/vi/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://bybrawe.github.io/BBTR-Web-Inspector/sv/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bybrawe.github.io/BBTR-Web-Inspector/en/"/>
+  </url>
+  <url>
+    <loc>https://bybrawe.github.io/BBTR-Web-Inspector/it/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bybrawe.github.io/BBTR-Web-Inspector/en/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://bybrawe.github.io/BBTR-Web-Inspector/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://bybrawe.github.io/BBTR-Web-Inspector/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://bybrawe.github.io/BBTR-Web-Inspector/fr/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://bybrawe.github.io/BBTR-Web-Inspector/es/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://bybrawe.github.io/BBTR-Web-Inspector/pt/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://bybrawe.github.io/BBTR-Web-Inspector/it/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://bybrawe.github.io/BBTR-Web-Inspector/nl/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://bybrawe.github.io/BBTR-Web-Inspector/pl/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://bybrawe.github.io/BBTR-Web-Inspector/ru/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://bybrawe.github.io/BBTR-Web-Inspector/uk/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bybrawe.github.io/BBTR-Web-Inspector/ar/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://bybrawe.github.io/BBTR-Web-Inspector/fa/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bybrawe.github.io/BBTR-Web-Inspector/hi/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://bybrawe.github.io/BBTR-Web-Inspector/zh/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://bybrawe.github.io/BBTR-Web-Inspector/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://bybrawe.github.io/BBTR-Web-Inspector/ko/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://bybrawe.github.io/BBTR-Web-Inspector/id/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://bybrawe.github.io/BBTR-Web-Inspector/vi/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://bybrawe.github.io/BBTR-Web-Inspector/sv/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bybrawe.github.io/BBTR-Web-Inspector/en/"/>
+  </url>
+  <url>
+    <loc>https://bybrawe.github.io/BBTR-Web-Inspector/nl/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bybrawe.github.io/BBTR-Web-Inspector/en/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://bybrawe.github.io/BBTR-Web-Inspector/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://bybrawe.github.io/BBTR-Web-Inspector/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://bybrawe.github.io/BBTR-Web-Inspector/fr/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://bybrawe.github.io/BBTR-Web-Inspector/es/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://bybrawe.github.io/BBTR-Web-Inspector/pt/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://bybrawe.github.io/BBTR-Web-Inspector/it/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://bybrawe.github.io/BBTR-Web-Inspector/nl/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://bybrawe.github.io/BBTR-Web-Inspector/pl/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://bybrawe.github.io/BBTR-Web-Inspector/ru/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://bybrawe.github.io/BBTR-Web-Inspector/uk/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bybrawe.github.io/BBTR-Web-Inspector/ar/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://bybrawe.github.io/BBTR-Web-Inspector/fa/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bybrawe.github.io/BBTR-Web-Inspector/hi/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://bybrawe.github.io/BBTR-Web-Inspector/zh/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://bybrawe.github.io/BBTR-Web-Inspector/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://bybrawe.github.io/BBTR-Web-Inspector/ko/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://bybrawe.github.io/BBTR-Web-Inspector/id/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://bybrawe.github.io/BBTR-Web-Inspector/vi/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://bybrawe.github.io/BBTR-Web-Inspector/sv/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bybrawe.github.io/BBTR-Web-Inspector/en/"/>
+  </url>
+  <url>
+    <loc>https://bybrawe.github.io/BBTR-Web-Inspector/pl/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bybrawe.github.io/BBTR-Web-Inspector/en/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://bybrawe.github.io/BBTR-Web-Inspector/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://bybrawe.github.io/BBTR-Web-Inspector/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://bybrawe.github.io/BBTR-Web-Inspector/fr/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://bybrawe.github.io/BBTR-Web-Inspector/es/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://bybrawe.github.io/BBTR-Web-Inspector/pt/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://bybrawe.github.io/BBTR-Web-Inspector/it/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://bybrawe.github.io/BBTR-Web-Inspector/nl/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://bybrawe.github.io/BBTR-Web-Inspector/pl/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://bybrawe.github.io/BBTR-Web-Inspector/ru/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://bybrawe.github.io/BBTR-Web-Inspector/uk/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bybrawe.github.io/BBTR-Web-Inspector/ar/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://bybrawe.github.io/BBTR-Web-Inspector/fa/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bybrawe.github.io/BBTR-Web-Inspector/hi/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://bybrawe.github.io/BBTR-Web-Inspector/zh/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://bybrawe.github.io/BBTR-Web-Inspector/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://bybrawe.github.io/BBTR-Web-Inspector/ko/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://bybrawe.github.io/BBTR-Web-Inspector/id/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://bybrawe.github.io/BBTR-Web-Inspector/vi/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://bybrawe.github.io/BBTR-Web-Inspector/sv/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bybrawe.github.io/BBTR-Web-Inspector/en/"/>
+  </url>
+  <url>
+    <loc>https://bybrawe.github.io/BBTR-Web-Inspector/ru/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bybrawe.github.io/BBTR-Web-Inspector/en/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://bybrawe.github.io/BBTR-Web-Inspector/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://bybrawe.github.io/BBTR-Web-Inspector/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://bybrawe.github.io/BBTR-Web-Inspector/fr/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://bybrawe.github.io/BBTR-Web-Inspector/es/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://bybrawe.github.io/BBTR-Web-Inspector/pt/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://bybrawe.github.io/BBTR-Web-Inspector/it/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://bybrawe.github.io/BBTR-Web-Inspector/nl/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://bybrawe.github.io/BBTR-Web-Inspector/pl/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://bybrawe.github.io/BBTR-Web-Inspector/ru/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://bybrawe.github.io/BBTR-Web-Inspector/uk/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bybrawe.github.io/BBTR-Web-Inspector/ar/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://bybrawe.github.io/BBTR-Web-Inspector/fa/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bybrawe.github.io/BBTR-Web-Inspector/hi/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://bybrawe.github.io/BBTR-Web-Inspector/zh/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://bybrawe.github.io/BBTR-Web-Inspector/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://bybrawe.github.io/BBTR-Web-Inspector/ko/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://bybrawe.github.io/BBTR-Web-Inspector/id/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://bybrawe.github.io/BBTR-Web-Inspector/vi/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://bybrawe.github.io/BBTR-Web-Inspector/sv/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bybrawe.github.io/BBTR-Web-Inspector/en/"/>
+  </url>
+  <url>
+    <loc>https://bybrawe.github.io/BBTR-Web-Inspector/uk/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bybrawe.github.io/BBTR-Web-Inspector/en/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://bybrawe.github.io/BBTR-Web-Inspector/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://bybrawe.github.io/BBTR-Web-Inspector/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://bybrawe.github.io/BBTR-Web-Inspector/fr/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://bybrawe.github.io/BBTR-Web-Inspector/es/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://bybrawe.github.io/BBTR-Web-Inspector/pt/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://bybrawe.github.io/BBTR-Web-Inspector/it/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://bybrawe.github.io/BBTR-Web-Inspector/nl/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://bybrawe.github.io/BBTR-Web-Inspector/pl/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://bybrawe.github.io/BBTR-Web-Inspector/ru/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://bybrawe.github.io/BBTR-Web-Inspector/uk/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bybrawe.github.io/BBTR-Web-Inspector/ar/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://bybrawe.github.io/BBTR-Web-Inspector/fa/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bybrawe.github.io/BBTR-Web-Inspector/hi/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://bybrawe.github.io/BBTR-Web-Inspector/zh/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://bybrawe.github.io/BBTR-Web-Inspector/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://bybrawe.github.io/BBTR-Web-Inspector/ko/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://bybrawe.github.io/BBTR-Web-Inspector/id/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://bybrawe.github.io/BBTR-Web-Inspector/vi/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://bybrawe.github.io/BBTR-Web-Inspector/sv/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bybrawe.github.io/BBTR-Web-Inspector/en/"/>
+  </url>
+  <url>
+    <loc>https://bybrawe.github.io/BBTR-Web-Inspector/ar/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bybrawe.github.io/BBTR-Web-Inspector/en/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://bybrawe.github.io/BBTR-Web-Inspector/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://bybrawe.github.io/BBTR-Web-Inspector/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://bybrawe.github.io/BBTR-Web-Inspector/fr/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://bybrawe.github.io/BBTR-Web-Inspector/es/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://bybrawe.github.io/BBTR-Web-Inspector/pt/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://bybrawe.github.io/BBTR-Web-Inspector/it/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://bybrawe.github.io/BBTR-Web-Inspector/nl/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://bybrawe.github.io/BBTR-Web-Inspector/pl/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://bybrawe.github.io/BBTR-Web-Inspector/ru/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://bybrawe.github.io/BBTR-Web-Inspector/uk/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bybrawe.github.io/BBTR-Web-Inspector/ar/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://bybrawe.github.io/BBTR-Web-Inspector/fa/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bybrawe.github.io/BBTR-Web-Inspector/hi/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://bybrawe.github.io/BBTR-Web-Inspector/zh/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://bybrawe.github.io/BBTR-Web-Inspector/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://bybrawe.github.io/BBTR-Web-Inspector/ko/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://bybrawe.github.io/BBTR-Web-Inspector/id/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://bybrawe.github.io/BBTR-Web-Inspector/vi/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://bybrawe.github.io/BBTR-Web-Inspector/sv/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bybrawe.github.io/BBTR-Web-Inspector/en/"/>
+  </url>
+  <url>
+    <loc>https://bybrawe.github.io/BBTR-Web-Inspector/fa/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bybrawe.github.io/BBTR-Web-Inspector/en/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://bybrawe.github.io/BBTR-Web-Inspector/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://bybrawe.github.io/BBTR-Web-Inspector/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://bybrawe.github.io/BBTR-Web-Inspector/fr/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://bybrawe.github.io/BBTR-Web-Inspector/es/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://bybrawe.github.io/BBTR-Web-Inspector/pt/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://bybrawe.github.io/BBTR-Web-Inspector/it/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://bybrawe.github.io/BBTR-Web-Inspector/nl/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://bybrawe.github.io/BBTR-Web-Inspector/pl/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://bybrawe.github.io/BBTR-Web-Inspector/ru/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://bybrawe.github.io/BBTR-Web-Inspector/uk/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bybrawe.github.io/BBTR-Web-Inspector/ar/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://bybrawe.github.io/BBTR-Web-Inspector/fa/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bybrawe.github.io/BBTR-Web-Inspector/hi/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://bybrawe.github.io/BBTR-Web-Inspector/zh/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://bybrawe.github.io/BBTR-Web-Inspector/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://bybrawe.github.io/BBTR-Web-Inspector/ko/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://bybrawe.github.io/BBTR-Web-Inspector/id/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://bybrawe.github.io/BBTR-Web-Inspector/vi/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://bybrawe.github.io/BBTR-Web-Inspector/sv/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bybrawe.github.io/BBTR-Web-Inspector/en/"/>
+  </url>
+  <url>
+    <loc>https://bybrawe.github.io/BBTR-Web-Inspector/hi/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bybrawe.github.io/BBTR-Web-Inspector/en/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://bybrawe.github.io/BBTR-Web-Inspector/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://bybrawe.github.io/BBTR-Web-Inspector/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://bybrawe.github.io/BBTR-Web-Inspector/fr/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://bybrawe.github.io/BBTR-Web-Inspector/es/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://bybrawe.github.io/BBTR-Web-Inspector/pt/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://bybrawe.github.io/BBTR-Web-Inspector/it/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://bybrawe.github.io/BBTR-Web-Inspector/nl/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://bybrawe.github.io/BBTR-Web-Inspector/pl/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://bybrawe.github.io/BBTR-Web-Inspector/ru/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://bybrawe.github.io/BBTR-Web-Inspector/uk/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bybrawe.github.io/BBTR-Web-Inspector/ar/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://bybrawe.github.io/BBTR-Web-Inspector/fa/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bybrawe.github.io/BBTR-Web-Inspector/hi/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://bybrawe.github.io/BBTR-Web-Inspector/zh/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://bybrawe.github.io/BBTR-Web-Inspector/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://bybrawe.github.io/BBTR-Web-Inspector/ko/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://bybrawe.github.io/BBTR-Web-Inspector/id/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://bybrawe.github.io/BBTR-Web-Inspector/vi/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://bybrawe.github.io/BBTR-Web-Inspector/sv/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bybrawe.github.io/BBTR-Web-Inspector/en/"/>
+  </url>
+  <url>
+    <loc>https://bybrawe.github.io/BBTR-Web-Inspector/zh/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bybrawe.github.io/BBTR-Web-Inspector/en/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://bybrawe.github.io/BBTR-Web-Inspector/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://bybrawe.github.io/BBTR-Web-Inspector/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://bybrawe.github.io/BBTR-Web-Inspector/fr/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://bybrawe.github.io/BBTR-Web-Inspector/es/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://bybrawe.github.io/BBTR-Web-Inspector/pt/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://bybrawe.github.io/BBTR-Web-Inspector/it/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://bybrawe.github.io/BBTR-Web-Inspector/nl/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://bybrawe.github.io/BBTR-Web-Inspector/pl/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://bybrawe.github.io/BBTR-Web-Inspector/ru/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://bybrawe.github.io/BBTR-Web-Inspector/uk/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bybrawe.github.io/BBTR-Web-Inspector/ar/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://bybrawe.github.io/BBTR-Web-Inspector/fa/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bybrawe.github.io/BBTR-Web-Inspector/hi/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://bybrawe.github.io/BBTR-Web-Inspector/zh/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://bybrawe.github.io/BBTR-Web-Inspector/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://bybrawe.github.io/BBTR-Web-Inspector/ko/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://bybrawe.github.io/BBTR-Web-Inspector/id/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://bybrawe.github.io/BBTR-Web-Inspector/vi/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://bybrawe.github.io/BBTR-Web-Inspector/sv/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bybrawe.github.io/BBTR-Web-Inspector/en/"/>
+  </url>
+  <url>
+    <loc>https://bybrawe.github.io/BBTR-Web-Inspector/ja/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bybrawe.github.io/BBTR-Web-Inspector/en/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://bybrawe.github.io/BBTR-Web-Inspector/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://bybrawe.github.io/BBTR-Web-Inspector/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://bybrawe.github.io/BBTR-Web-Inspector/fr/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://bybrawe.github.io/BBTR-Web-Inspector/es/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://bybrawe.github.io/BBTR-Web-Inspector/pt/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://bybrawe.github.io/BBTR-Web-Inspector/it/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://bybrawe.github.io/BBTR-Web-Inspector/nl/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://bybrawe.github.io/BBTR-Web-Inspector/pl/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://bybrawe.github.io/BBTR-Web-Inspector/ru/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://bybrawe.github.io/BBTR-Web-Inspector/uk/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bybrawe.github.io/BBTR-Web-Inspector/ar/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://bybrawe.github.io/BBTR-Web-Inspector/fa/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bybrawe.github.io/BBTR-Web-Inspector/hi/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://bybrawe.github.io/BBTR-Web-Inspector/zh/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://bybrawe.github.io/BBTR-Web-Inspector/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://bybrawe.github.io/BBTR-Web-Inspector/ko/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://bybrawe.github.io/BBTR-Web-Inspector/id/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://bybrawe.github.io/BBTR-Web-Inspector/vi/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://bybrawe.github.io/BBTR-Web-Inspector/sv/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bybrawe.github.io/BBTR-Web-Inspector/en/"/>
+  </url>
+  <url>
+    <loc>https://bybrawe.github.io/BBTR-Web-Inspector/ko/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bybrawe.github.io/BBTR-Web-Inspector/en/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://bybrawe.github.io/BBTR-Web-Inspector/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://bybrawe.github.io/BBTR-Web-Inspector/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://bybrawe.github.io/BBTR-Web-Inspector/fr/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://bybrawe.github.io/BBTR-Web-Inspector/es/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://bybrawe.github.io/BBTR-Web-Inspector/pt/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://bybrawe.github.io/BBTR-Web-Inspector/it/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://bybrawe.github.io/BBTR-Web-Inspector/nl/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://bybrawe.github.io/BBTR-Web-Inspector/pl/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://bybrawe.github.io/BBTR-Web-Inspector/ru/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://bybrawe.github.io/BBTR-Web-Inspector/uk/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bybrawe.github.io/BBTR-Web-Inspector/ar/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://bybrawe.github.io/BBTR-Web-Inspector/fa/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bybrawe.github.io/BBTR-Web-Inspector/hi/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://bybrawe.github.io/BBTR-Web-Inspector/zh/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://bybrawe.github.io/BBTR-Web-Inspector/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://bybrawe.github.io/BBTR-Web-Inspector/ko/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://bybrawe.github.io/BBTR-Web-Inspector/id/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://bybrawe.github.io/BBTR-Web-Inspector/vi/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://bybrawe.github.io/BBTR-Web-Inspector/sv/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bybrawe.github.io/BBTR-Web-Inspector/en/"/>
+  </url>
+  <url>
+    <loc>https://bybrawe.github.io/BBTR-Web-Inspector/id/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bybrawe.github.io/BBTR-Web-Inspector/en/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://bybrawe.github.io/BBTR-Web-Inspector/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://bybrawe.github.io/BBTR-Web-Inspector/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://bybrawe.github.io/BBTR-Web-Inspector/fr/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://bybrawe.github.io/BBTR-Web-Inspector/es/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://bybrawe.github.io/BBTR-Web-Inspector/pt/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://bybrawe.github.io/BBTR-Web-Inspector/it/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://bybrawe.github.io/BBTR-Web-Inspector/nl/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://bybrawe.github.io/BBTR-Web-Inspector/pl/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://bybrawe.github.io/BBTR-Web-Inspector/ru/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://bybrawe.github.io/BBTR-Web-Inspector/uk/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bybrawe.github.io/BBTR-Web-Inspector/ar/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://bybrawe.github.io/BBTR-Web-Inspector/fa/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bybrawe.github.io/BBTR-Web-Inspector/hi/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://bybrawe.github.io/BBTR-Web-Inspector/zh/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://bybrawe.github.io/BBTR-Web-Inspector/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://bybrawe.github.io/BBTR-Web-Inspector/ko/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://bybrawe.github.io/BBTR-Web-Inspector/id/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://bybrawe.github.io/BBTR-Web-Inspector/vi/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://bybrawe.github.io/BBTR-Web-Inspector/sv/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bybrawe.github.io/BBTR-Web-Inspector/en/"/>
+  </url>
+  <url>
+    <loc>https://bybrawe.github.io/BBTR-Web-Inspector/vi/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bybrawe.github.io/BBTR-Web-Inspector/en/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://bybrawe.github.io/BBTR-Web-Inspector/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://bybrawe.github.io/BBTR-Web-Inspector/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://bybrawe.github.io/BBTR-Web-Inspector/fr/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://bybrawe.github.io/BBTR-Web-Inspector/es/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://bybrawe.github.io/BBTR-Web-Inspector/pt/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://bybrawe.github.io/BBTR-Web-Inspector/it/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://bybrawe.github.io/BBTR-Web-Inspector/nl/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://bybrawe.github.io/BBTR-Web-Inspector/pl/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://bybrawe.github.io/BBTR-Web-Inspector/ru/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://bybrawe.github.io/BBTR-Web-Inspector/uk/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bybrawe.github.io/BBTR-Web-Inspector/ar/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://bybrawe.github.io/BBTR-Web-Inspector/fa/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bybrawe.github.io/BBTR-Web-Inspector/hi/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://bybrawe.github.io/BBTR-Web-Inspector/zh/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://bybrawe.github.io/BBTR-Web-Inspector/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://bybrawe.github.io/BBTR-Web-Inspector/ko/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://bybrawe.github.io/BBTR-Web-Inspector/id/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://bybrawe.github.io/BBTR-Web-Inspector/vi/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://bybrawe.github.io/BBTR-Web-Inspector/sv/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bybrawe.github.io/BBTR-Web-Inspector/en/"/>
+  </url>
+  <url>
+    <loc>https://bybrawe.github.io/BBTR-Web-Inspector/sv/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bybrawe.github.io/BBTR-Web-Inspector/en/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://bybrawe.github.io/BBTR-Web-Inspector/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://bybrawe.github.io/BBTR-Web-Inspector/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://bybrawe.github.io/BBTR-Web-Inspector/fr/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://bybrawe.github.io/BBTR-Web-Inspector/es/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://bybrawe.github.io/BBTR-Web-Inspector/pt/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://bybrawe.github.io/BBTR-Web-Inspector/it/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://bybrawe.github.io/BBTR-Web-Inspector/nl/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://bybrawe.github.io/BBTR-Web-Inspector/pl/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://bybrawe.github.io/BBTR-Web-Inspector/ru/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://bybrawe.github.io/BBTR-Web-Inspector/uk/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bybrawe.github.io/BBTR-Web-Inspector/ar/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://bybrawe.github.io/BBTR-Web-Inspector/fa/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bybrawe.github.io/BBTR-Web-Inspector/hi/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://bybrawe.github.io/BBTR-Web-Inspector/zh/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://bybrawe.github.io/BBTR-Web-Inspector/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://bybrawe.github.io/BBTR-Web-Inspector/ko/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://bybrawe.github.io/BBTR-Web-Inspector/id/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://bybrawe.github.io/BBTR-Web-Inspector/vi/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://bybrawe.github.io/BBTR-Web-Inspector/sv/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bybrawe.github.io/BBTR-Web-Inspector/en/"/>
   </url>
   <url>
     <loc>https://bybrawe.github.io/BBTR-Web-Inspector/ornek-rapor.html</loc>

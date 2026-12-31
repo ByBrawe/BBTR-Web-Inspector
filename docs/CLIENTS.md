@@ -157,7 +157,7 @@ Merge the `context_servers` entry into Zed's `settings.json`:
 ## Typical agent workflow
 
 1. Install the extension ZIP from the [latest release](https://github.com/ByBrawe/BBTR-Web-Inspector/releases/latest), open `chrome://extensions`, enable Developer mode and choose **Load unpacked**.
-2. Start a recording. Project address fields are optional: leave them blank to record all HTTP(S) pages, or enter origins to limit capture. The **Kaydı başlatınca yeni Chrome penceresi aç** checkbox opens a fresh Chrome window when recording starts.
+2. Start a recording. Project address fields are optional: leave them blank to record all HTTP(S) pages, or enter origins to limit capture. The **Open a new Chrome window when recording starts** checkbox opens a fresh Chrome window when recording starts.
 3. Use the site you own or are authorized to test, then stop the recording and export the ZIP.
 4. Point your coding agent at the ZIP (or place it in `BBTR_ARCHIVE_DIR`) and ask it to open the archive, run the security audit, and explain or fix findings. Example prompts:
 

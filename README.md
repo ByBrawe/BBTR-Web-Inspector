@@ -2,7 +2,7 @@
 
 **Capture. Inspect. Harden.**
 
-[Türkçe](README.tr.md) · [Website](https://bybrawe.github.io/BBTR-Web-Inspector/en/) · [MCP guide](docs/MCP.md) · [Coding agent setup](docs/CLIENTS.md) · [Releases](https://github.com/ByBrawe/BBTR-Web-Inspector/releases) · [Changelog](CHANGELOG.md) · [MIT License](LICENSE)
+[All languages](#languages) · [Website](https://bybrawe.github.io/BBTR-Web-Inspector/en/) · [MCP guide](docs/MCP.md) · [Coding agent setup](docs/CLIENTS.md) · [Releases](https://github.com/ByBrawe/BBTR-Web-Inspector/releases) · [Changelog](CHANGELOG.md) · [MIT License](LICENSE)
 
 BBTR Web Inspector is a Chrome Manifest V3 extension that records a web session **locally**: network traffic, DOM, storage, forms, screenshots and framework state. Its bundled dependency-free **MCP server** and **audit CLI** let AI agents inspect those archives offline and run a **29-rule passive security audit**.
 
@@ -10,6 +10,7 @@ BBTR Web Inspector is a Chrome Manifest V3 extension that records a web session 
 
 ## Contents
 
+- [Languages](#languages)
 - [Highlights](#highlights)
 - [Installation](#installation)
 - [Using the extension](#using-the-extension)
@@ -65,15 +66,21 @@ node scripts/setup-mcp.mjs --client claude,cursor,vscode --write
 node scripts/setup-mcp.mjs --client all --archive-dir C:/tools/bbtr-archives
 ```
 
-- See [docs/CLIENTS.md](docs/CLIENTS.md) for every client, [docs/MCP.md](docs/MCP.md) for the server reference, and [Türkçe README](README.tr.md).
+- See [docs/CLIENTS.md](docs/CLIENTS.md) for every client, [docs/MCP.md](docs/MCP.md) for the server reference, and [Languages](#languages) for the README in other languages.
+
+## Languages
+
+README translations: [English](README.md) · [Türkçe](README.tr.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Español](README.es.md) · [Português](README.pt.md) · [Italiano](README.it.md) · [Nederlands](README.nl.md) · [Polski](README.pl.md) · [Русский](README.ru.md) · [Українська](README.uk.md) · [العربية](README.ar.md) · [فارسی](README.fa.md) · [हिन्दी](README.hi.md) · [中文](README.zh.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Bahasa Indonesia](README.id.md) · [Tiếng Việt](README.vi.md) · [Svenska](README.sv.md). Website translations are available at [bybrawe.github.io/BBTR-Web-Inspector](https://bybrawe.github.io/BBTR-Web-Inspector/en/).
 
 ## Using the extension
 
 1. Click the **BBTR Web Inspector** icon in the toolbar.
-2. **Proje adresi (isteğe bağlı)** (project address, optional) starts empty. Leave it blank to record all HTTP(S) pages in the browser. To limit capture to specific sites, enter an address (e.g. `https://staging.example.com`); add more origins, one per line, under **Ek proje adresleri (isteğe bağlı)** if needed.
-3. Pick a **capture mode** and review the options under **Kayıt kapsamı**. The default mode is **Klon** (clone) and the 8 sensitive options are on by default.
-4. **Kaydı başlatınca yeni Chrome penceresi aç** (open a new Chrome window when recording starts) is checked by default. Clicking **Kaydı başlat** (start recording) opens a new Chrome window; pages you open there or in later HTTP(S) tabs are recorded. Uncheck it to keep working in your existing tabs. During recording you can use **Bu sekmenin ekran görüntüsünü al** to attach a screenshot of the current tab.
-5. Click **Kaydı durdur** (stop recording). In the **Oturum arşivi** list, use **ZIP indir** to download the archive; **Sil** removes the local recording. All-pages sessions are listed as `Tüm sayfalar`.
+2. **Project address (optional)** starts empty. Leave it blank to record all HTTP(S) pages in the browser. To limit capture to specific sites, enter an address (e.g. `https://staging.example.com`); add more origins, one per line, under **Additional project addresses (optional)** if needed.
+3. Pick a **capture mode** and review the options under **Capture scope**. The default mode is **Clone** and the 8 sensitive options are on by default.
+4. **Open a new Chrome window when recording starts** is checked by default. Clicking **Start recording** opens a new Chrome window; pages you open there or in later HTTP(S) tabs are recorded. Uncheck it to keep working in your existing tabs. During recording you can use **Capture a screenshot of this tab** to attach a screenshot of the current tab.
+5. Click **Stop recording**. In the **Session archive** list, use **Download ZIP** to download the archive; **Delete** removes the local recording. All-pages sessions are listed as **All pages**.
+
+> The popup labels above are translated into English for readability; the current popup UI ships with Turkish labels (for example **Kaydı başlat**).
 
 **Large sessions.** When a session exceeds the event or size threshold, the extension opens its download page (`parts.html`). From there you can download a single ZIP, write parts and `index.json` into a folder in browsers that support `showDirectoryPicker`, or download files sequentially. To merge folder parts into one ZIP64 archive that the MCP server/CLI can read:
 
@@ -242,4 +249,4 @@ For vulnerability reports, please use **Security → Report a vulnerability** on
 
 ## License
 
-MIT — Copyright (c) 2026 Ömer Nuri TEKTAŞ. See [LICENSE](LICENSE).
+MIT — Copyright (c) 2026 ByBrawe. See [LICENSE](LICENSE).

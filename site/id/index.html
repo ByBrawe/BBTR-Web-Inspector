@@ -1,0 +1,576 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inspektur Web BBTR — Perekam Sesi Web, Audit Keamanan Pasif &amp; Server MCP</title>
+<meta name="description" content="BBTR Web Inspector: menangkap jaringan, DOM, penyimpanan, status kerangka kerja, dan formulir secara lokal dengan ekstensi Chrome Manifest V3, lalu biarkan agen AI menjalankan audit keamanan pasif melalui server MCP bawaan. Gratis, sumber terbuka, tanpa telemetri.">
+<meta name="keywords" content="BBTR Web Inspector, Chrome extension, web inspector, session capture, security testing, passive security audit, MCP server, Model Context Protocol, AI agent, AI security, HAR export, IndexedDB, React state, Next.js __NEXT_DATA__">
+<meta name="author" content="Ömer Nuri TEKTAŞ (ByBrawe)">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="theme-color" content="#07101d">
+<link rel="canonical" href="https://bybrawe.github.io/BBTR-Web-Inspector/id/">
+<link rel="alternate" hreflang="en" href="https://bybrawe.github.io/BBTR-Web-Inspector/en/">
+<link rel="alternate" hreflang="tr" href="https://bybrawe.github.io/BBTR-Web-Inspector/">
+<link rel="alternate" hreflang="de" href="https://bybrawe.github.io/BBTR-Web-Inspector/de/">
+<link rel="alternate" hreflang="fr" href="https://bybrawe.github.io/BBTR-Web-Inspector/fr/">
+<link rel="alternate" hreflang="es" href="https://bybrawe.github.io/BBTR-Web-Inspector/es/">
+<link rel="alternate" hreflang="pt" href="https://bybrawe.github.io/BBTR-Web-Inspector/pt/">
+<link rel="alternate" hreflang="it" href="https://bybrawe.github.io/BBTR-Web-Inspector/it/">
+<link rel="alternate" hreflang="nl" href="https://bybrawe.github.io/BBTR-Web-Inspector/nl/">
+<link rel="alternate" hreflang="pl" href="https://bybrawe.github.io/BBTR-Web-Inspector/pl/">
+<link rel="alternate" hreflang="ru" href="https://bybrawe.github.io/BBTR-Web-Inspector/ru/">
+<link rel="alternate" hreflang="uk" href="https://bybrawe.github.io/BBTR-Web-Inspector/uk/">
+<link rel="alternate" hreflang="ar" href="https://bybrawe.github.io/BBTR-Web-Inspector/ar/">
+<link rel="alternate" hreflang="fa" href="https://bybrawe.github.io/BBTR-Web-Inspector/fa/">
+<link rel="alternate" hreflang="hi" href="https://bybrawe.github.io/BBTR-Web-Inspector/hi/">
+<link rel="alternate" hreflang="zh" href="https://bybrawe.github.io/BBTR-Web-Inspector/zh/">
+<link rel="alternate" hreflang="ja" href="https://bybrawe.github.io/BBTR-Web-Inspector/ja/">
+<link rel="alternate" hreflang="ko" href="https://bybrawe.github.io/BBTR-Web-Inspector/ko/">
+<link rel="alternate" hreflang="id" href="https://bybrawe.github.io/BBTR-Web-Inspector/id/">
+<link rel="alternate" hreflang="vi" href="https://bybrawe.github.io/BBTR-Web-Inspector/vi/">
+<link rel="alternate" hreflang="sv" href="https://bybrawe.github.io/BBTR-Web-Inspector/sv/">
+<link rel="alternate" hreflang="x-default" href="https://bybrawe.github.io/BBTR-Web-Inspector/en/">
+
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BBTR Web Inspector">
+<meta property="og:locale" content="id_ID">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="tr_TR">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="pt_PT">
+<meta property="og:locale:alternate" content="it_IT">
+<meta property="og:locale:alternate" content="nl_NL">
+<meta property="og:locale:alternate" content="pl_PL">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:locale:alternate" content="uk_UA">
+<meta property="og:locale:alternate" content="ar_AR">
+<meta property="og:locale:alternate" content="fa_IR">
+<meta property="og:locale:alternate" content="hi_IN">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta property="og:locale:alternate" content="vi_VN">
+<meta property="og:locale:alternate" content="sv_SE">
+
+<meta property="og:title" content="Inspektur Web BBTR — Tangkap. Memeriksa. Mengeras.">
+<meta property="og:description" content="Pengambilan sesi web lokal, audit keamanan pasif 29 aturan, dan server MCP untuk agen AI. Chrome MV3 · Sumber terbuka · Nol telemetri.">
+<meta property="og:url" content="https://bybrawe.github.io/BBTR-Web-Inspector/id/">
+<meta property="og:image" content="https://bybrawe.github.io/BBTR-Web-Inspector/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="BBTR Web Inspector — Tangkap sesinya. Tutup celah keamanan.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Inspektur Web BBTR — Tangkap. Memeriksa. Mengeras.">
+<meta name="twitter:description" content="Perekam sesi Chrome MV3 + audit keamanan pasif + server MCP. Untuk situs Anda sendiri dan resmi.">
+<meta name="twitter:image" content="https://bybrawe.github.io/BBTR-Web-Inspector/assets/og.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://bybrawe.github.io/BBTR-Web-Inspector/id/#software",
+      "name": "BBTR Web Inspector",
+      "softwareVersion": "8.3.0",
+      "applicationCategory": "DeveloperApplication",
+      "applicationSubCategory": "Inspektur Web & Pengujian Keamanan",
+      "operatingSystem": "Chrome, Chromium, Edge (Manifest V3)",
+      "description": "Perekam sesi web lokal, audit keamanan pasif, dan server MCP. Menangkap status jaringan, DOM, penyimpanan, formulir, dan kerangka kerja; Agen AI dapat memeriksa arsip dan melaporkan temuan keamanan.",
+      "url": "https://bybrawe.github.io/BBTR-Web-Inspector/id/",
+      "downloadUrl": "https://github.com/ByBrawe/BBTR-Web-Inspector/releases/tag/v8.3.0",
+      "releaseNotes": "https://github.com/ByBrawe/BBTR-Web-Inspector/blob/main/CHANGELOG.md",
+      "license": "https://opensource.org/license/mit",
+      "isAccessibleForFree": true,
+      "inLanguage": [
+        "en",
+        "tr",
+        "de",
+        "fr",
+        "es",
+        "pt",
+        "it",
+        "nl",
+        "pl",
+        "ru",
+        "uk",
+        "ar",
+        "fa",
+        "hi",
+        "zh",
+        "ja",
+        "ko",
+        "id",
+        "vi",
+        "sv"
+      ],
+      "author": {
+        "@type": "Person",
+        "name": "Ömer Nuri TEKTAŞ",
+        "alternateName": "ByBrawe",
+        "url": "https://github.com/ByBrawe"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "featureList": [
+        "Pengambilan sesi HTTP(S) lokal dengan ekspor ZIP",
+        "HAR 1.2 ekspor",
+        "4 mode pengambilan: ringan, seimbang, dalam, klon",
+        "Alamat proyek opsional (catatan kosong semua halaman HTTP(S)) dan jendela Chrome baru dimulai",
+        "React, Vue 2/3, Angular dan Next.js __NEXT_DATA__ menangkap",
+        "IndexedDB, Penyimpanan Cache, OPFS, dan penangkapan Service Worker",
+        "Audit keamanan pasif 29 aturan dengan laporan dalam 20 bahasa",
+        "Server MCP menampilkan 9 alat melalui stdio plus pembantu pengaturan agen pengkodean",
+        "Laporan keamanan HTML dan penurunan harga offline"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://bybrawe.github.io/BBTR-Web-Inspector/id/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Apakah Inspektur Web BBTR gratis?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ya. Ini adalah open source di bawah lisensi MIT. Ekstensi, server MCP, dan audit CLI gratis tanpa iklan, tingkatan berbayar, atau telemetri."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Apa itu MCP dan bagaimana cara kerja BBTR Web Inspector sebagai server MCP?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Model Context Protocol (MCP) memungkinkan agen AI memanggil alat lokal melalui protokol standar. Repositori ini mengirimkan mcp/server.mjs, server stdio MCP yang bebas ketergantungan. Tambahkan node \u003cpath>/mcp/server.mjs ke Claude Desktop, Cursor, VS Code atau klien MCP apa pun; agen dapat membuka arsip, menanyakan data jaringan/penyimpanan/formulir/kerangka kerja dan menjalankan audit keamanan pasif."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Ke mana ekstensi mengirimkan data saya?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Tidak ada tempat. Rekaman tetap berada di IndexedDB lokal browser dan ekspor disimpan sebagai file ZIP di disk Anda. Server MCP dan audit CLI hanya membaca file lokal, tidak mengirim permintaan jaringan, dan tidak memerlukan instalasi."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Situs mana yang boleh saya uji?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Hanya situs yang Anda miliki atau yang secara eksplisit diberi wewenang untuk melakukan pengujian. Alat ini untuk peninjauan pasif: tidak memutar ulang permintaan, mencuri sesi, atau mentransfer cookie/token dari akun pihak ketiga."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Apakah audit keamanan membuktikan adanya eksploitasi?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Tidak. Audit menjalankan pemeriksaan heuristik dan pasif terhadap bukti sisi klien yang ditangkap. Temuan harus diverifikasi secara manual; Header respons dokumen utama biasanya tidak ditangkap, jadi temuan header yang hilang harus dikonfirmasi dengan curl atau DevTools."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Apakah ada di Toko Web Chrome atau dipasang dari ZIP?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Rilis dipublikasikan sebagai file ZIP di GitHub Releases. Ekstrak ZIP, buka chrome://extensions, aktifkan mode Pengembang dan gunakan \"Load unpacked\" untuk memilih folder BBTR-Web-Inspector-8.3.0."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Apakah itu merekam semua halaman atau satu situs?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Bidang alamat proyek bersifat opsional dan mulai kosong. Biarkan kosong untuk mencatat setiap halaman HTTP(S) di browser, atau masukkan alamat untuk membatasi pengambilan ke situs tersebut. Buka jendela Chrome baru saat perekaman dimulai diaktifkan secara default dan laman yang Anda buka di sana bergabung dengan rekaman."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Lewati ke konten</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="./" aria-label="Rumah Inspektur Web BBTR">
+      <img class="brand-mark" src="../assets/favicon.svg" alt="" width="34" height="34">
+      <span><small>ByBrawe</small>BBTR Web Inspector</span>
+    </a>
+    <nav class="site-nav" aria-label="Navigasi utama">
+      <a class="nav-section" href="#features">Fitur</a>
+      <a class="nav-section" href="#security-testing">Pengujian keamanan</a>
+      <a class="nav-section" href="#mcp">MCP</a>
+      <a class="nav-section" href="#modes">Mode</a>
+      <a class="nav-section" href="#install">Memasang</a>
+      <a class="nav-github" href="https://github.com/ByBrawe/BBTR-Web-Inspector" rel="noopener">GitHub</a>
+
+            <details class="lang-switch">
+        <summary aria-label="Bahasa: ID">ID</summary>
+        <ul class="lang-list" aria-label="Bahasa">
+            <li><a href="../en/" hreflang="en" lang="en">English</a></li>
+            <li><a href="../" hreflang="tr" lang="tr">Türkçe</a></li>
+            <li><a href="../de/" hreflang="de" lang="de">Deutsch</a></li>
+            <li><a href="../fr/" hreflang="fr" lang="fr">Français</a></li>
+            <li><a href="../es/" hreflang="es" lang="es">Español</a></li>
+            <li><a href="../pt/" hreflang="pt" lang="pt">Português</a></li>
+            <li><a href="../it/" hreflang="it" lang="it">Italiano</a></li>
+            <li><a href="../nl/" hreflang="nl" lang="nl">Nederlands</a></li>
+            <li><a href="../pl/" hreflang="pl" lang="pl">Polski</a></li>
+            <li><a href="../ru/" hreflang="ru" lang="ru">Русский</a></li>
+            <li><a href="../uk/" hreflang="uk" lang="uk">Українська</a></li>
+            <li><a href="../ar/" hreflang="ar" lang="ar">العربية</a></li>
+            <li><a href="../fa/" hreflang="fa" lang="fa">فارسی</a></li>
+            <li><a href="../hi/" hreflang="hi" lang="hi">हिन्दी</a></li>
+            <li><a href="../zh/" hreflang="zh" lang="zh">中文</a></li>
+            <li><a href="../ja/" hreflang="ja" lang="ja">日本語</a></li>
+            <li><a href="../ko/" hreflang="ko" lang="ko">한국어</a></li>
+            <li><a href="../id/" hreflang="id" lang="id" aria-current="true">Bahasa Indonesia</a></li>
+            <li><a href="../vi/" hreflang="vi" lang="vi">Tiếng Việt</a></li>
+            <li><a href="../sv/" hreflang="sv" lang="sv">Svenska</a></li>
+        </ul>
+      </details>
+
+      <a class="nav-cta" href="../download/BBTR-Web-Inspector-8.3.0.zip" download>Unduh ZIP</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow"><span class="dot" aria-hidden="true"></span> Chrome MV3 · v8.3.0 · MCP diaktifkan</p>
+        <h1 id="hero-title"><span class="underline">Rekam</span> sesi.<br>Tutup <span class="accent">celah keamanan</span>.</h1>
+        <p class="lead">BBTR Web Inspector mencatat lalu lintas jaringan, DOM, penyimpanan, formulir, dan status kerangka kerja <strong>secara lokal di browser Anda</strong>. Melalui server MCP-nya, agen AI dapat membuka arsip yang diekspor, menjalankan <strong>audit keamanan pasif</strong>, memverifikasi bukti, dan mengusulkan perbaikan dengan uji regresi.</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="../download/BBTR-Web-Inspector-8.3.0.zip" download>Unduh ZIP · v8.3.0</a>
+          <a class="btn btn-ghost" href="https://github.com/ByBrawe/BBTR-Web-Inspector" rel="noopener">Lihat di GitHub</a>
+        </div>
+        <ul class="stats" aria-label="Nomor-nomor kunci">
+          <li><strong>4</strong><span>mode pengambilan</span></li>
+          <li><strong>29</strong><span>aturan audit pasif</span></li>
+          <li><strong>9</strong><span>Alat MCP</span></li>
+          <li><strong>0</strong><span>telemetri</span></li>
+        </ul>
+        <p class="hero-note">Gunakan hanya di situs milik Anda atau lingkungan pengujian yang secara eksplisit Anda izinkan untuk menilai.</p>
+      </div>
+
+      <div class="console" aria-hidden="true">
+        <div class="console-bar">
+          <span class="lights"><i></i><i></i><i></i></span>
+          <span>bbtr://session/local-demo</span>
+          <b>clone</b>
+        </div>
+        <ul class="console-rows">
+          <li><span class="tag ok">NET</span><span class="what">POST /api/checkout · 200</span><span class="meta">412 ms</span></li>
+          <li><span class="tag">STORE</span><span class="what">localStorage → 12 keys</span><span class="meta">auth_token*</span></li>
+          <li><span class="tag">IDB</span><span class="what">app-db / users · 48 rows</span><span class="meta">3 stores</span></li>
+          <li><span class="tag">FW</span><span class="what">React · AccountApp</span><span class="meta">state · effect</span></li>
+          <li><span class="tag warn">NEXT</span><span class="what">__NEXT_DATA__ · pageProps</span><span class="meta">12 KB</span></li>
+          <li><span class="tag bad">AUDIT</span><span class="what">sk-… key in HTML</span><span class="meta">high</span></li>
+        </ul>
+        <div class="console-foot">
+          <span class="chip hot">client-side LLM key</span>
+          <span class="chip warm">mixed content</span>
+          <span class="chip warm">weak CSP</span>
+          <span class="chip cool">session.json</span>
+          <span class="chip cool">network.har</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="features" aria-labelledby="features-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">01 — Apa fungsinya</span>
+        <h2 id="features-title">Pengambilan sesi mendalam dalam satu klik, analisis AI dalam satu perintah</h2>
+        <p>Selain file "Simpan sebagai HAR" biasa: file ini mengemas status halaman, status aplikasi, dan aliran pengguna ke dalam satu arsip ZIP portabel.</p>
+      </div>
+      <div class="card-grid">
+        <article class="card">
+          <span class="num">01 / network</span>
+          <h3>Lalu lintas jaringan dan HAR 1.2</h3>
+          <p>Meminta metadata, pengaturan waktu, kegagalan, dan badan pengambilan/XHR yang dapat diambil; Acara WebSocket/SSE. Mengekspor file <code>network.har</code> standar.</p>
+        </article>
+        <article class="card">
+          <span class="num">02 / state</span>
+          <h3>API penyimpanan dan browser</h3>
+          <p>localStorage, sessionStorage, flag cookie, skema dan baris IndexedDB, Penyimpanan Cache, OPFS, registrasi Service Worker, Kunci Web, dan perkiraan API Penyimpanan.</p>
+        </article>
+        <article class="card">
+          <span class="num">03 / framework</span>
+          <h3>Bereaksi, Vue, Angular dan Next.js</h3>
+          <p>Pohon komponen, props, status, dan nilai kait dengan <code>hookKinds</code> yang memisahkan status/ref/efek/panggilan balik/memo. Ekstraksi Next.js Pages Router <code>#__NEXT_DATA__</code>.</p>
+        </article>
+        <article class="card">
+          <span class="num">04 / inspector</span>
+          <h3>DOM, formulir, dan alur pengguna</h3>
+          <p>Cuplikan HTML, kerangka DOM, ringkasan mutasi, bidang formulir dan pengiriman, peristiwa klik/navigasi, metrik kinerja, konsol dan log kesalahan, tangkapan layar.</p>
+        </article>
+        <article class="card">
+          <span class="num">05 / audit</span>
+          <h3>Audit keamanan pasif</h3>
+          <p>29 aturan atas arsip: rahasia bocor ke klien, kunci API LLM yang digunakan dari browser, konten campuran, SRI/CSP yang hilang, cookie tidak aman, kesalahan CORS, dan banyak lagi.</p>
+        </article>
+        <article class="card">
+          <span class="num">06 / mcp</span>
+          <h3>Server MCP untuk agen</h3>
+          <p>Server stdio MCP bebas ketergantungan yang menampilkan 9 alat, 3 sumber daya, dan perintah siap pakai. <code>scripts/setup-mcp.mjs</code> menghasilkan konfigurasi siap pakai untuk Claude Code, Claude Desktop, Cursor, VS Code, Codex, Gemini CLI, Windsurf, Cline dan Zed.</p>
+        </article>
+        <article class="card">
+          <span class="num">07 / scope</span>
+          <h3>Alamat opsional, jendela baru</h3>
+          <p>Bidang alamat proyek mulai kosong; biarkan kosong untuk mencatat semua halaman HTTP(S). Memulai perekaman akan membuka jendela Chrome baru (diaktifkan secara default), dan tab yang dibuka di sana atau nanti akan bergabung dengan sesi.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="security-testing" aria-labelledby="security-title">
+    <div class="wrap split">
+      <div>
+        <span class="kicker">02 — Pengujian keamanan</span>
+        <h2 id="security-title">Berikan bukti yang dibutuhkan AI untuk menutup kesenjangan tersebut</h2>
+        <p class="lead">BBTR melakukan lebih dari sekadar mencatat; itu mengubah arsip menjadi bukti yang dapat dibaca oleh agen AI. Alat <code>bbtr_security_audit</code> mencantumkan temuan berdasarkan tingkat keparahan, menutupi setiap nilai rahasia dan menghasilkan laporan dalam 20 bahasa (teks aturan lengkap dalam bahasa Inggris dan Turki, UI laporan yang dilokalkan dengan pengganti aturan bahasa Inggris untuk 18 bahasa lainnya). Agen kemudian dapat menanyakan peristiwa terkait dan menyarankan perbaikan serta pengujian regresi.</p>
+        <ul class="check-list">
+          <li><span><strong>Pemindaian rahasia:</strong> Pola AWS, Google, GitHub, Slack, Stripe, OpenAI/Anthropic, dan JWT dalam HTML, isi permintaan/respons, header, parameter URL, localStorage/sessionStorage, IndexedDB, dan status kerangka kerja.</span></li>
+          <li><span><strong>Kunci API LLM:</strong> mengarahkan permintaan browser ke OpenAI, Anthropic, Gemini, Groq, OpenRouter, Mistral, dan penyedia serupa, termasuk kredensial yang terlihat oleh klien.</span></li>
+          <li><span><strong>Keamanan transportasi:</strong> konten campuran aktif/pasif, target formulir HTTP, kolom sandi di halaman HTTP, permintaan WebSocket/HTTP yang tidak aman.</span></li>
+          <li><span><strong>Header dan kebijakan:</strong> SRI tidak ada, meta CSP lemah atau tidak ada, header keamanan dasar tidak ada, kombinasi kredensial CORS <code>*</code> +, banner server.</span></li>
+          <li><span><strong>Cookie:</strong> atribut Aman, HttpOnly, dan SameSite tidak ada; Penggunaan <code>SameSite=None</code>.</span></li>
+          <li><span><strong>Pengungkapan informasi:</strong> peta sumber publik, referensi <code>sourceMappingURL</code>, tautan <code>target="_blank"</code> tanpa <code>noopener</code>.</span></li>
+        </ul>
+      </div>
+      <div>
+        <div class="card">
+          <h3>Contoh keluaran</h3>
+          <pre><code>$ node mcp/audit.mjs session.zip --lang en --format md
+
+# BBTR Web Inspector · Passive Security Report
+| Severity | Findings |
+|----------|---------:|
+| high     |        4 |
+| medium   |        7 |
+
+### [high] LLM provider API key used from the browser
+- host=api.openai.com endpoint=https://api.openai.com/v1/chat/completions
+- provider credential sent in request header (value hidden)
+
+**Recommendation:** Proxy LLM calls through your backend…
+</code></pre>
+          <p class="hero-note">Semua bukti ditutupi: <code>sk-proj-…Kk</code>. Nilai cookie atau token mentah tidak pernah ditulis ke laporan.</p>
+          <div class="btn-row">
+            <a class="btn btn-ghost btn-small" href="../en/sample-report.html">Buka contoh laporan (data sintetis) →</a>
+          </div>
+        </div>
+        <p class="notice"><strong>Batas:</strong> Audit bersifat pasif; ia tidak mengirimkan permintaan, tidak mengeksploitasi apa pun, dan tidak membuktikan kemampuan untuk dieksploitasi. Gunakan hanya di situs yang Anda miliki atau yang diizinkan untuk diuji, dan verifikasi temuan secara manual.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="mcp" aria-labelledby="mcp-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">03 — Server MCP</span>
+        <h2 id="mcp-title">Biarkan agen AI Anda memeriksa arsipnya sendiri</h2>
+        <p><code>mcp/server.mjs</code> menggunakan JSON-RPC 2.0 yang dibatasi baris baru melalui stdio dan tidak memiliki ketergantungan apa pun di luar Node.js. Agen membuka arsip, menjalankan audit, lalu memverifikasi bukti dengan alat yang relevan.</p>
+      </div>
+      <div class="split">
+        <div>
+          <h3>9 alat · 3 sumber daya · 2 petunjuk</h3>
+          <ul class="tool-grid">
+            <li>Metadata, opsi, kategori <code>bbtr_open_archive</code>Session</li>
+            <li>Audit pasif aturan <code>bbtr_security_audit</code>29 (20 bahasa)</li>
+            <li><code>bbtr_network</code>Permintaan, pertukaran, kesalahan, domain</li>
+            <li><code>bbtr_storage</code>Cookie, penyimpanan, IDB, cache, OPFS</li>
+            <li>Bidang dan pengiriman formulir <code>bbtr_forms</code></li>
+            <li>Snapshot <code>bbtr_framework</code>React/Vue/Angular/Berikutnya</li>
+            <li><code>bbtr_query_events</code>Events difilter berdasarkan kategori/jenis/waktu</li>
+            <li><code>bbtr_search</code>Pencarian teks lengkap di semua acara</li>
+            <li><code>bbtr_export_report</code>Offline HTML + Laporan penurunan harga</li>
+          </ul>
+          <p class="hero-note">Sumber: <code>bbtr://guide</code>, <code>bbtr://archive-format</code>, <code>bbtr://audit-rules</code>. Anjuran: <code>security-review</code> dan <code>session-debug</code>.</p>
+        </div>
+        <div>
+          <div class="code-label"><span>claude_desktop_config.json / mcp.json</span><span><a href="https://github.com/ByBrawe/BBTR-Web-Inspector/blob/main/docs/MCP.md" rel="noopener">Panduan MCP</a> · <a href="https://github.com/ByBrawe/BBTR-Web-Inspector/blob/main/docs/CLIENTS.md" rel="noopener">Agen pengkodean →</a></span></div>
+          <pre><code>{
+  "mcpServers": {
+    "bbtr-web-inspector": {
+      "command": "node",
+      "args": ["C:/path/to/BBTR-Web-Inspector/mcp/server.mjs"],
+      "env": {
+        "BBTR_ARCHIVE_DIR": "C:/path/to/bbtr-archives"
+      }
+    }
+  }
+}</code></pre>
+          <div class="code-label"><span>CLI — tanpa klien MCP</span></div>
+          <pre><code>node mcp/audit.mjs session.zip --lang en --format html --out report.html
+node mcp/audit.mjs extracted-folder --format json --min-severity medium --fail-on high</code></pre>
+          <p class="hero-note">Jalur arsip mungkin absolut atau relatif terhadap <code>BBTR_ARCHIVE_DIR</code>. Server hanya membaca file lokal dan tidak membuat permintaan jaringan. Untuk agen pengkodean, <code>node scripts/setup-mcp.mjs --client all</code> mencetak konfigurasi siap pakai.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="modes" aria-labelledby="modes-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">04 — Mode pengambilan</span>
+        <h2 id="modes-title">Seimbangkan ukuran dan kedalaman untuk kebutuhan Anda</h2>
+        <p>Mode hanya mengubah anggaran baris, ukuran dan waktu; kotak centang fitur tetap independen. Standarnya adalah <strong>Klon</strong>, yang memiliki batas tertinggi.</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <caption>Tangkap profil (v8.3.0). Opsi sensitif hanya dicatat setelah konfirmasi eksplisit.</caption>
+          <thead>
+            <tr><th scope="col">Mode</th><th scope="col">Terbaik untuk</th><th scope="col">DB yang diindeks</th><th scope="col">DOM HTML / node</th><th scope="col">Kedalaman kerangka</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Ringan</th><td>Pengambilan gambar yang cepat dan hemat sumber daya</td><td>15 DB · 60 baris debug</td><td>150KB/800</td><td>60 komponen · 12 kait · Data selanjutnya 30 KB</td></tr>
+            <tr><th scope="row">Seimbang</th><td>Pengembangan dan debugging sehari-hari</td><td>40 DB · 120 baris debug</td><td>300 KB / 1200</td><td>120 komponen · 25 kait · Data selanjutnya 60 KB</td></tr>
+            <tr><th scope="row">Mendalam</th><td>SPA yang kompleks dan halaman yang banyak data</td><td>50 DB · 160 baris debug</td><td>400 KB / 1600</td><td>180 komponen · 40 kait · Data selanjutnya 100 KB</td></tr>
+            <tr><th scope="row">Kloning <span class="tag-default">DEFAULT</span></th><td>Arsip terlengkap</td><td>60 DB · 200 baris debug</td><td>500KB/2000</td><td>240 komponen · 50 kait · Data berikutnya 160 KB</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="hero-note">Peringatan data sensitif: Mode klon dapat berisi cookie, token, nilai formulir, isi HTTP mentah, dan status kerangka kerja. Tinjau arsip sebelum dibagikan; Alat MCP menyunting nilai secara default.</p>
+    </div>
+  </section>
+
+  <section class="section" id="install" aria-labelledby="install-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">05 — Instalasi</span>
+        <h2 id="install-title">Muat di Chrome dalam tiga langkah</h2>
+        <p>Tidak diperlukan Toko Web Chrome. ZIP rilis hanya berisi file ekstensi; untuk server MCP dan CLI, kloning repositori atau gunakan ZIP rilis ini.</p>
+      </div>
+      <ol class="steps">
+        <li>
+          <h3>Unduh dan ekstrak</h3>
+          <p>Unduh <a href="../download/BBTR-Web-Inspector-8.3.0.zip" download>BBTR-Web-Inspektur-8.3.0.zip</a> dan mengekstraknya. Ini berisi a <code>BBTR-Web-Inspector-8.3.0/</code> map.</p>
+        </li>
+        <li>
+          <h3>Aktifkan mode Pengembang</h3>
+          <p>Buka <code>chrome://extensions</code> di Chrome dan aktifkan <strong>Mode pengembang</strong> di pojok kanan atas.</p>
+        </li>
+        <li>
+          <h3>Muat ekstensi yang belum dibongkar</h3>
+          <p>Klik <strong>Load unpacked</strong> dan pilih folder <code>BBTR-Web-Inspector-8.3.0</code> yang diekstrak. Sematkan ikon ke toolbar Anda.</p>
+        </li>
+      </ol>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="../download/BBTR-Web-Inspector-8.3.0.zip" download>Unduh ekstensi ZIP</a>
+        <a class="btn btn-ghost" href="https://github.com/ByBrawe/BBTR-Web-Inspector/releases/tag/v8.3.0" rel="noopener">Rilis GitHub &amp; SHA-256</a>
+        <a class="btn btn-ghost" href="https://github.com/ByBrawe/BBTR-Web-Inspector/blob/main/README.id.md" rel="noopener">README (Bahasa Indonesia)</a>
+        <a class="btn btn-ghost" href="https://github.com/ByBrawe/BBTR-Web-Inspector/blob/main/docs/CLIENTS.md" rel="noopener">Penyiapan agen pengkodean</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq" aria-labelledby="faq-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">06 — Pertanyaan Umum</span>
+        <h2 id="faq-title">Pertanyaan yang sering diajukan</h2>
+      </div>
+      <div class="faq">
+        <details open>
+          <summary>Apakah Inspektur Web BBTR gratis?</summary>
+          <div class="faq-body"><p>Ya. Ini adalah open source di bawah lisensi MIT. Ekstensi, server MCP, dan audit CLI gratis tanpa iklan, tingkatan berbayar, atau telemetri.</p></div>
+        </details>
+        <details>
+          <summary>Apa itu MCP dan bagaimana cara kerja BBTR Web Inspector sebagai server MCP?</summary>
+          <div class="faq-body"><p>Model Context Protocol (MCP) memungkinkan agen AI memanggil alat lokal melalui protokol standar. Repositori ini mengirimkan <code>mcp/server.mjs</code>, server stdio MCP yang bebas ketergantungan. Tambahkan <code>node &lt;path&gt;/mcp/server.mjs</code> ke Claude Desktop, Cursor, VS Code atau klien MCP apa pun; agen dapat membuka arsip, menanyakan data jaringan/penyimpanan/formulir/kerangka kerja dan menjalankan audit keamanan pasif.</p></div>
+        </details>
+        <details>
+          <summary>Ke mana ekstensi mengirimkan data saya?</summary>
+          <div class="faq-body"><p>Tidak ada tempat. Rekaman tetap berada di IndexedDB lokal browser dan ekspor disimpan sebagai file ZIP di disk Anda. Server MCP dan audit CLI hanya membaca file lokal, tidak mengirim permintaan jaringan, dan tidak memerlukan instalasi.</p></div>
+        </details>
+        <details>
+          <summary>Situs mana yang boleh saya uji?</summary>
+          <div class="faq-body"><p>Hanya situs yang Anda miliki atau yang secara eksplisit diberi wewenang untuk melakukan pengujian. Alat ini untuk peninjauan pasif: tidak memutar ulang permintaan, mencuri sesi, atau mentransfer cookie/token dari akun pihak ketiga.</p></div>
+        </details>
+        <details>
+          <summary>Apakah audit keamanan membuktikan adanya eksploitasi?</summary>
+          <div class="faq-body"><p>Tidak. Audit menjalankan pemeriksaan heuristik dan pasif terhadap bukti sisi klien yang ditangkap. Temuan harus diverifikasi secara manual; Header respons dokumen utama biasanya tidak ditangkap, jadi temuan header yang hilang harus dikonfirmasi dengan <code>curl</code> atau DevTools.</p></div>
+        </details>
+        <details>
+          <summary>Apakah ada di Toko Web Chrome atau dipasang dari ZIP?</summary>
+          <div class="faq-body"><p>Rilis dipublikasikan sebagai file ZIP di GitHub Releases. Ekstrak ZIP, buka <code>chrome://extensions</code>, aktifkan mode Pengembang dan gunakan "Load unpacked" untuk memilih folder <code>BBTR-Web-Inspector-8.3.0</code>.</p></div>
+        </details>
+        <details>
+          <summary>Apakah itu merekam semua halaman atau satu situs?</summary>
+          <div class="faq-body"><p>Bidang alamat proyek bersifat opsional dan mulai kosong. Biarkan kosong untuk mencatat setiap halaman HTTP(S) di browser, atau masukkan alamat untuk membatasi pengambilan ke situs tersebut. <strong>Buka jendela Chrome baru saat perekaman dimulai</strong> diaktifkan secara default dan laman yang Anda buka di sana bergabung dengan rekaman.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="./">
+          <img class="brand-mark" src="../assets/favicon.svg" alt="" width="34" height="34">
+          <span><small>ByBrawe</small>BBTR Web Inspector</span>
+        </a>
+        <p>Pengambilan sesi web lokal, audit keamanan pasif, dan server MCP. berlisensi MIT. Gunakan di situs Anda sendiri atau lingkungan pengujian yang Anda izinkan untuk menilai.</p>
+
+        <ul class="footer-langs" aria-label="Bahasa">
+          <li><a href="../en/" hreflang="en" lang="en">English</a></li>
+          <li><a href="../" hreflang="tr" lang="tr">Türkçe</a></li>
+          <li><a href="../de/" hreflang="de" lang="de">Deutsch</a></li>
+          <li><a href="../fr/" hreflang="fr" lang="fr">Français</a></li>
+          <li><a href="../es/" hreflang="es" lang="es">Español</a></li>
+          <li><a href="../pt/" hreflang="pt" lang="pt">Português</a></li>
+          <li><a href="../it/" hreflang="it" lang="it">Italiano</a></li>
+          <li><a href="../nl/" hreflang="nl" lang="nl">Nederlands</a></li>
+          <li><a href="../pl/" hreflang="pl" lang="pl">Polski</a></li>
+          <li><a href="../ru/" hreflang="ru" lang="ru">Русский</a></li>
+          <li><a href="../uk/" hreflang="uk" lang="uk">Українська</a></li>
+          <li><a href="../ar/" hreflang="ar" lang="ar">العربية</a></li>
+          <li><a href="../fa/" hreflang="fa" lang="fa">فارسی</a></li>
+          <li><a href="../hi/" hreflang="hi" lang="hi">हिन्दी</a></li>
+          <li><a href="../zh/" hreflang="zh" lang="zh">中文</a></li>
+          <li><a href="../ja/" hreflang="ja" lang="ja">日本語</a></li>
+          <li><a href="../ko/" hreflang="ko" lang="ko">한국어</a></li>
+          <li><a href="../id/" hreflang="id" lang="id" aria-current="true">Bahasa Indonesia</a></li>
+          <li><a href="../vi/" hreflang="vi" lang="vi">Tiếng Việt</a></li>
+          <li><a href="../sv/" hreflang="sv" lang="sv">Svenska</a></li>
+        </ul></div>
+      <ul class="footer-links">
+        <li><a href="https://github.com/ByBrawe/BBTR-Web-Inspector" rel="noopener">GitHub</a></li>
+        <li><a href="https://github.com/ByBrawe/BBTR-Web-Inspector/releases" rel="noopener">Rilis</a></li>
+        <li><a href="https://github.com/ByBrawe/BBTR-Web-Inspector/blob/main/README.id.md" rel="noopener">README</a></li>
+        <li><a href="https://github.com/ByBrawe/BBTR-Web-Inspector/blob/main/docs/MCP.md" rel="noopener">Panduan MCP</a></li>
+        <li><a href="https://github.com/ByBrawe/BBTR-Web-Inspector/blob/main/docs/CLIENTS.md" rel="noopener">Agen pengkodean</a></li>
+        <li><a href="https://github.com/ByBrawe/BBTR-Web-Inspector/blob/main/PRIVACY.md" rel="noopener">Privasi</a></li>
+        <li><a href="https://github.com/ByBrawe/BBTR-Web-Inspector/blob/main/SECURITY.md" rel="noopener">Keamanan</a></li>
+        <li><a href="https://github.com/ByBrawe/BBTR-Web-Inspector/blob/main/LICENSE" rel="noopener">Lisensi MIT</a></li>
+        <li><a href="../llms.txt">llms.txt</a></li>
+
+      </ul>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 ByBrawe · BBTR Web Inspector v8.3.0</span>
+      <span>Alat analisis pasif; gunakan hanya dalam pengujian resmi.</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
