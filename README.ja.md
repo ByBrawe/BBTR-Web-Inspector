@@ -4,7 +4,7 @@
 
 [全言語](#言語) · [Web サイト](https://bybrawe.github.io/BBTR-Web-Inspector/en/) · [MCP ガイド](docs/MCP.md) · [コーディング エージェント セットアップ](docs/CLIENTS.md) · [リリース](https://github.com/ByBrawe/BBTR-Web-Inspector/releases) · [変更ログ](CHANGELOG.md) · [MIT ライセンス](LICENSE)
 
-BBTR Web Inspector は、ネットワーク トラフィック、DOM、ストレージ、フォーム、スクリーンショット、フレームワークの状態などの Web セッションを **ローカル** に記録する Chrome Manifest V3 拡張機能です。バンドルされている依存関係のない **MCP サーバー** と **監査 CLI** により、AI エージェントはこれらのアーカイブをオフラインで検査し、**29 ルールのパッシブ セキュリティ監査**を実行できます。
+BBTR Web Inspector は、ネットワーク トラフィック、DOM、ストレージ、フォーム、スクリーンショット、フレームワークの状態などの Web セッションを **ローカル** に記録する Chrome Manifest V3 拡張機能です。バンドルされている依存関係のない **MCP サーバー** と **監査 CLI** により、AI エージェントはこれらのアーカイブをオフラインで検査し、**37 ルールのパッシブ セキュリティ監査**を実行できます。
 
 > **範囲:** あなたが所有するサイト、または明示的にテストを許可されているサイトでのみ使用してください。このツールは受動的です。リクエストをリプレイしたり、何かを悪用したり、サードパーティのアカウントから Cookie やトークンを収集/転送したりすることはありません。監査結果は悪用可能性を証明するものではありません。手動で確認してください。
 
@@ -30,7 +30,7 @@ BBTR Web Inspector は、ネットワーク トラフィック、DOM、ストレ
 - **新しい Chrome ウィンドウで開始** — デフォルトでオンになっているオプションでは、記録の開始時に新しい Chrome ウィンドウが開き、そこで (またはそれ以降) 開かれた HTTP(S) タブが自動的にセッションに参加します。
 - **包括的なセッション キャプチャ** — HTTP(S) リクエスト、フェッチ/XHR ボディとヘッダー、WebSocket/SSE イベント、HAR 1.2 エクスポート、DOM/HTML スナップショット、フォーム フィールドと送信、localStorage/sessionStorage、Cookie フラグ (オプションの値あり)、IndexedDB、キャッシュ ストレージ、OPFS、サービス ワーカー、Web ロック、パフォーマンス、コンソールとエラー ログ、スクリーンショット。
 - **フレームワークの可視性** — React、Vue 2/3、Angular コンポーネント ツリー。 `hookKinds` は状態/参照/効果/コールバック/メモを分離します。 Next.js Pages Router `#__NEXT_DATA__` の抽出。
-- **29 ルールのパッシブ セキュリティ監査** - クライアントへの機密漏洩、ブラウザから使用される LLM API キー、混合コンテンツ、SRI/CSP の欠落、安全でない Cookie、CORS の構成ミス、情報漏洩。すべての証拠は隠蔽されます。 HTML、Markdown、または JSON として **20 言語**のレポート (英語とトルコ語の完全なルール テキスト、他の 18 言語については英語のルール説明を含むローカライズされたレポート UI)。
+- **37 ルールのパッシブ セキュリティ監査** - クライアントへの秘密漏洩、ブラウザから使用される LLM API キー、混合コンテンツ、SRI/CSP の欠落、安全でないまたは広すぎる Cookie、CORS の設定ミス、キャッシュ可能な機密応答、パスワード フォーム、公開されたスタック トレース、情報漏洩。すべての証拠は隠蔽されます。 HTML、Markdown、または JSON として **20 言語**のレポート (英語とトルコ語の完全なルール テキスト、他の 18 言語については英語のルール説明を含むローカライズされたレポート UI)。
 - **MCP サーバーとコーディング エージェントのセットアップ** — Node.js、標準入出力上の JSON-RPC 2.0 を超える依存関係はありません。 9 つのツール、3 つのリソース、2 つのプロンプト。 `scripts/setup-mcp.mjs` は、Claude Code、Claude Desktop、Cursor、VS Code、Codex、Gemini CLI、Windsurf、Cline、および Zed の準備完了設定を印刷または書き込みます。
 - **ローカルかつ透過的** — バックエンド、広告、分析、テレメトリはありません。記録はブラウザローカルの IndexedDB に保存されます。アーカイブはローカル ZIP ファイルとしてエクスポートされます。
 
@@ -148,13 +148,13 @@ node mcp/audit.mjs session.zip --format json --fail-on high   # exit code 2 when
 
 **言語:** 20 の言語コードと、`en-US`、`tr-TR`、`pt-BR`、`zh-CN`、`de-DE` などのロケール エイリアス。英語とトルコ語には、完全に翻訳されたルール タイトル、説明、推奨事項、制限事項が含まれています。他の 18 言語は、レポートの見出し、テーブルのヘッダー、重大度ラベル、概要ラベル、および RTL 方向 (アラビア語、ペルシア語) をローカライズします。ルールの説明と制限は英語に戻ります。 [docs/CLIENTS.md#languages](docs/CLIENTS.md#languages)を参照してください。
 
-**29 のルールのグループ:**
+**37 ルールのグループ:**
 
-- **シークレットと LLM:** HTML、リクエスト ヘッダー/ボディ、レスポンスボディ、URL、ストレージ値/キー、およびフレームワーク状態のシークレット。ブラウザおよびブラウザ側 LLM API トラフィックから使用される LLM プロバイダー API キー。
-- **ヘッダーとブラウザ ポリシー:** CORS `*` + 資格情報、CSP が弱い/欠落している、セキュリティ ヘッダーが欠落している、SRI が欠落している、`noopener` のない `target="_blank"`、サーバー バナー。
-- **トランスポート セキュリティ:** 混合コンテンツ (アクティブ/パッシブ/リクエスト)、HTTP フォーム ターゲット、HTTP ページのパスワード フィールド、安全でないオリジン。
-- **Cookie:** Secure、HttpOnly、SameSite、`SameSite=None` の使用法がありません。
-- **情報開示:** 公開ソース マップと `sourceMappingURL` リファレンス。
+- **シークレットと LLM:** HTML、リクエスト ヘッダー/ボディ、レスポンスボディ、URL、ストレージ値/キー、およびフレームワーク状態のシークレット。ブラウザおよびブラウザ側 LLM API トラフィックから使用される LLM プロバイダー API キー。有効期間が長く、欠落している `exp` または `alg=none` JWT。
+- **ヘッダーとブラウザ ポリシー:** CORS `*` + 認証情報、CORS `null` オリジン + 認証情報、`Cache-Control: no-store` なしのキャッシュ可能な機密/認証済み応答、CSP が弱い/欠落している、セキュリティ ヘッダーの欠落、SRI の欠落、`noopener` のない `target="_blank"`、サーバー バナー。
+- **トランスポート セキュリティ:** 混合コンテンツ (アクティブ/パッシブ/リクエスト)、HTTP フォーム ターゲット、HTTP ページのパスワード フィールド、GET で送信された認証情報フィールド、クロスオリジン、安全でないオリジンに投稿されたパスワード フォーム。
+- **Cookie:** Secure、HttpOnly、SameSite、`SameSite=None`、広すぎる親ドメインのスコープ、`__Host-`/`__Secure-` プレフィックス違反がありません。
+- **情報開示:** パブリック ソース マップと `sourceMappingURL` リファレンス、応答内のスタック/SQL/デバッグ エラー、機密ファイルまたはバックアップ リクエスト (`.env`、`.git`、構成、ダンプ)。
 
 完全なルール リストは `mcp/lib/audit.mjs` 内の `RULES` に存在し、MCP リソース `bbtr://audit-rules` としても公開されます。すべての証拠は隠蔽されます。未加工のシークレット、Cookie、トークンがレポートに書き込まれることはありません。 HTML レポートはスクリプト不要でエスケープされ、自己完結型であり、`Content-Security-Policy` によって保護されています。
 
@@ -191,7 +191,7 @@ node mcp/audit.mjs session.zip --format json --fail-on high   # exit code 2 when
 | `bbtr_storage` | `all`、`cookies`、`local`、`session`、`indexeddb`、`cache`、`opfs`、`service-workers`、`web-locks`、`inventory` | `includeValues: true` が明示的に渡されない限り、値は編集されます。
 | `bbtr_forms` |フォームフィールドと送信 |デフォルトで編集される値 |
 | `bbtr_framework` | React/Vue/Angular/Next スナップショット | `includeData`、`framework`、`limit` |
-| `bbtr_security_audit` | 29 ルールのパッシブ監査 (`json` / `md`、20 言語) |証拠は常に隠蔽される |
+| `bbtr_security_audit` | 37 ルールのパッシブ監査 (`json` / `md`、20 言語) |証拠は常に隠蔽される |
 | `bbtr_export_report` |オフライン HTML + Markdown レポート ファイルを書き込みます。抽出されたアーカイブ フォルダー内への書き込みを拒否します。
 
 **リソース:** `bbtr://guide`、`bbtr://archive-format`、`bbtr://audit-rules`。

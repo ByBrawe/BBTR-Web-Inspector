@@ -4,7 +4,7 @@
 
 [Alla språk](#språk) · [Webbplats](https://bybrawe.github.io/BBTR-Web-Inspector/en/) · [MCP-guide](docs/MCP.md) · [Coding agent setup](docs/CLIENTS.md) · [Releases](https://github.com/ByBrawe/BBTR-Web-Inspector/releases) · [Changelog](CHANGELOG.md) · [MIT-licens](LICENSE)
 
-BBTR Web Inspector är ett Chrome Manifest V3-tillägg som registrerar en webbsession **lokalt**: nätverkstrafik, DOM, lagring, formulär, skärmdumpar och ramstatus. Dess medföljande beroendefria **MCP-server** och **revisions-CLI** låter AI-agenter inspektera dessa arkiv offline och köra en **29-regler passiv säkerhetsrevision**.
+BBTR Web Inspector är ett Chrome Manifest V3-tillägg som registrerar en webbsession **lokalt**: nätverkstrafik, DOM, lagring, formulär, skärmdumpar och ramstatus. Dess medföljande beroendefria **MCP-server** och **revisions-CLI** låter AI-agenter inspektera dessa arkiv offline och köra en **37-regler passiv säkerhetsrevision**.
 
 > **Omfattning:** Använd endast på webbplatser som du äger eller är uttryckligen auktoriserad att testa. Verktyget är passivt: det spelar inte upp förfrågningar, utnyttjar ingenting eller samlar in/överför cookies eller tokens från tredjepartskonton. Granskningsresultat bevisar inte exploateringsbarhet; verifiera dem manuellt.
 
@@ -30,7 +30,7 @@ BBTR Web Inspector är ett Chrome Manifest V3-tillägg som registrerar en webbse
 - **Börja i ett nytt Chrome-fönster** — standardalternativet öppnar ett nytt Chrome-fönster när inspelningen startar och HTTP(S)-flikar som öppnas där (eller senare) går automatiskt med i sessionen.
 - **Omfattande sessionsfångst** — HTTP(S)-förfrågningar, hämtnings-/XHR-kroppar och rubriker, WebSocket/SSE-händelser, HAR 1.2-export, DOM/HTML-ögonblicksbild, formulärfält och inskickningar, localStorage/sessionStorage, cookie-flaggor (med valfria värden), IndexedDB, Cache-tjänstlagring, WebFS och feltjänstens prestanda, OPFS, konsoler skärmdumpar.
 - **Ramverkssynlighet** — React, Vue 2/3 och Angular komponentträd; `hookKinds` separerar tillstånd/ref/effekt/återuppringning/memo; Next.js Pages Router `#__NEXT_DATA__` extraktion.
-- **29-regler passiv säkerhetsgranskning** — hemligheter som läcker till klienten, LLM API-nycklar som används från webbläsaren, blandat innehåll, saknad SRI/CSP, osäkra cookies, CORS-felkonfigurationer, informationsutlämnande. Alla bevis är maskerade; rapporter på **20 språk** som HTML, Markdown eller JSON (fullständig regeltext på engelska och turkiska, lokaliserat rapportgränssnitt med engelska regelbeskrivningar för de övriga 18).
+- **37-regler passiv säkerhetsgranskning** — hemligheter som läcker till klienten, LLM API-nycklar som används från webbläsaren, blandat innehåll, saknade SRI/CSP, osäkra eller överdrivna cookies, CORS felkonfigurationer, cachebara känsliga svar, lösenordsformulär, exponerade stackspår och informationsavslöjande. Alla bevis är maskerade; rapporter på **20 språk** som HTML, Markdown eller JSON (fullständig regeltext på engelska och turkiska, lokaliserat rapportgränssnitt med engelska regelbeskrivningar för de övriga 18).
 - **MCP-server och kodningsagentinställning** — noll beroenden utöver Node.js, JSON-RPC 2.0 över stdio. 9 verktyg, 3 resurser, 2 uppmaningar. `scripts/setup-mcp.mjs` skriver ut eller skriver färdiga konfigurationer för Claude Code, Claude Desktop, Cursor, VS Code, Codex, Gemini CLI, Windsurf, Cline och Zed.
 - **Lokalt och transparent** — ingen backend, annonser, analys eller telemetri. Inspelningar live i webbläsarlokal IndexedDB; arkiv exporteras som lokala ZIP-filer.
 
@@ -148,13 +148,13 @@ node mcp/audit.mjs session.zip --format json --fail-on high   # exit code 2 when
 
 **Språk:** 20 språkkoder plus lokala alias som `en-US`, `tr-TR`, `pt-BR`, `zh-CN`, `de-DE`. Engelska och turkiska inkluderar fullständigt översatta regeltitlar, beskrivningar, rekommendationer och begränsningar. De andra 18 språken lokaliserar rapportrubriker, tabellrubriker, allvarlighetsetiketter, sammanfattningsetiketter och RTL-riktning (arabiska, persiska); regelbeskrivningar och begränsningar faller tillbaka på engelska. Se [docs/CLIENTS.md#languages](docs/CLIENTS.md#languages).
 
-**Grupper av de 29 reglerna:**
+**Grupper av de 37 reglerna:**
 
-- **Hemligheter och LLM:** hemligheter i HTML, förfrågningsrubriker/kroppar, svarskroppar, URL:er, lagringsvärden/nycklar och ramtillstånd; LLM-leverantörens API-nycklar som används från webbläsaren och LLM API-trafik på webbläsarsidan.
-- **Rubriker och webbläsarpolicy:** CORS `*` + referenser, svag/saknad CSP, saknade säkerhetsrubriker, saknad SRI, `target="_blank"` utan `noopener`, serverbanner.
-- **Transportsäkerhet:** blandat innehåll (aktivt/passivt/begäran), HTTP-formulärmål, lösenordsfält på HTTP-sidor, osäkra ursprung.
-- **Cookies:** saknar användning av Secure, HttpOnly, SameSite och `SameSite=None`.
-- **Informationsutlämnande:** kartor med offentliga källor och `sourceMappingURL`-referenser.
+- **Hemligheter och LLM:** hemligheter i HTML, förfrågningsrubriker/kroppar, svarskroppar, URL:er, lagringsvärden/nycklar och ramtillstånd; LLM-leverantörens API-nycklar som används från webbläsaren och LLM API-trafik på webbläsarsidan; långlivade, saknade `exp` eller `alg=none` JWTs.
+- **Rubriker och webbläsarpolicy:** CORS `*` + referenser, CORS `null` ursprung + referenser, cachebara känsliga/autentiserade svar utan `Cache-Control: no-store`, svag/saknad CSP, saknade säkerhetsrubriker, saknad SRI, `target="_blank"` utan `noopener`, serverbanner.
+- **Transportsäkerhet:** blandat innehåll (aktivt/passivt/begäran), HTTP-formulärmål, lösenordsfält på HTTP-sidor, autentiseringsfält som skickats in med GET, lösenordsformulär med kors ursprung, osäkra ursprung.
+- **Cookies:** saknar Secure, HttpOnly, SameSite, `SameSite=None`, alltför bred överordnad domänomfattning och `__Host-`/`__Secure-` prefixöverträdelser.
+- **Upplysning av information:** offentliga källkartor och `sourceMappingURL`-referenser, stack/SQL/debug-fel i svar, känsliga filer eller säkerhetskopieringsförfrågningar (`.env`, `.git`, konfigurationer, dumpar).
 
 Den fullständiga regellistan finns i `RULES` inuti `mcp/lib/audit.mjs` och är också exponerad som MCP-resursen `bbtr://audit-rules`. Alla bevis är maskerade; råa hemligheter, kakor och tokens skrivs aldrig till rapporter. HTML-rapporter är skriptfria, escaped, fristående och skyddade av en `Content-Security-Policy`.
 
@@ -191,7 +191,7 @@ Exempel på klientkonfiguration (Claude Code / Cursor `.mcp.json` style):
 | `bbtr_storage` | `all`, `cookies`, `local`, `session`, `indexeddb`, `cache`, `opfs`, `service-workers`, `web-locks`, `inventory` | Värden redigeras om inte `includeValues: true` skickas explicit |
 | `bbtr_forms` | Formulärfält och inlämningar | Värden redigerade som standard |
 | `bbtr_framework` | Reagera/Vue/Angular/Nästa ögonblicksbilder | `includeData`, `framework`, `limit` |
-| `bbtr_security_audit` | 29-regler passiv revision (`json` / `md`, 20 språk) | Bevis alltid maskerade |
+| `bbtr_security_audit` | 37-regler passiv revision (`json` / `md`, 20 språk) | Bevis alltid maskerade |
 | `bbtr_export_report` | Skriver offline HTML + Markdown-rapportfiler | Vägrar skriva i en extraherad arkivmapp |
 
 **Resurser:** `bbtr://guide`, `bbtr://archive-format`, `bbtr://audit-rules`.

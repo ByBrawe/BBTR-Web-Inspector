@@ -4,7 +4,7 @@
 
 [All languages](#languages) · [Website](https://bybrawe.github.io/BBTR-Web-Inspector/en/) · [MCP guide](docs/MCP.md) · [Coding agent setup](docs/CLIENTS.md) · [Releases](https://github.com/ByBrawe/BBTR-Web-Inspector/releases) · [Changelog](CHANGELOG.md) · [MIT License](LICENSE)
 
-BBTR Web Inspector is a Chrome Manifest V3 extension that records a web session **locally**: network traffic, DOM, storage, forms, screenshots and framework state. Its bundled dependency-free **MCP server** and **audit CLI** let AI agents inspect those archives offline and run a **29-rule passive security audit**.
+BBTR Web Inspector is a Chrome Manifest V3 extension that records a web session **locally**: network traffic, DOM, storage, forms, screenshots and framework state. Its bundled dependency-free **MCP server** and **audit CLI** let AI agents inspect those archives offline and run a **37-rule passive security audit**.
 
 > **Scope:** Use only on sites you own or are explicitly authorized to test. The tool is passive: it does not replay requests, exploit anything, or harvest/transfer cookies or tokens from third-party accounts. Audit findings do not prove exploitability; verify them manually.
 
@@ -30,7 +30,7 @@ BBTR Web Inspector is a Chrome Manifest V3 extension that records a web session 
 - **Start in a new Chrome window** — the default-on option opens a fresh Chrome window when recording starts, and HTTP(S) tabs opened there (or later) join the session automatically.
 - **Comprehensive session capture** — HTTP(S) requests, fetch/XHR bodies and headers, WebSocket/SSE events, HAR 1.2 export, DOM/HTML snapshot, form fields and submits, localStorage/sessionStorage, cookie flags (with optional values), IndexedDB, Cache Storage, OPFS, Service Workers, Web Locks, performance, console and error logs, screenshots.
 - **Framework visibility** — React, Vue 2/3 and Angular component trees; `hookKinds` separates state/ref/effect/callback/memo; Next.js Pages Router `#__NEXT_DATA__` extraction.
-- **29-rule passive security audit** — secrets leaking to the client, LLM API keys used from the browser, mixed content, missing SRI/CSP, insecure cookies, CORS misconfigurations, information disclosure. All evidence is masked; reports in **20 languages** as HTML, Markdown or JSON (full rule text in English and Turkish, localized report UI with English rule descriptions for the other 18).
+- **37-rule passive security audit** — secrets leaking to the client, LLM API keys used from the browser, mixed content, missing SRI/CSP, insecure or overbroad cookies, CORS misconfigurations, cacheable sensitive responses, password forms, exposed stack traces and information disclosure. All evidence is masked; reports in **20 languages** as HTML, Markdown or JSON (full rule text in English and Turkish, localized report UI with English rule descriptions for the other 18).
 - **MCP server and coding-agent setup** — zero dependencies beyond Node.js, JSON-RPC 2.0 over stdio. 9 tools, 3 resources, 2 prompts. `scripts/setup-mcp.mjs` prints or writes ready configs for Claude Code, Claude Desktop, Cursor, VS Code, Codex, Gemini CLI, Windsurf, Cline and Zed.
 - **Local and transparent** — no backend, ads, analytics or telemetry. Recordings live in browser-local IndexedDB; archives are exported as local ZIP files.
 
@@ -148,13 +148,13 @@ node mcp/audit.mjs session.zip --format json --fail-on high   # exit code 2 when
 
 **Languages:** 20 language codes plus locale aliases such as `en-US`, `tr-TR`, `pt-BR`, `zh-CN`, `de-DE`. English and Turkish include fully translated rule titles, descriptions, recommendations and limitations. The other 18 languages localize report headings, table headers, severity labels, summary labels and RTL direction (Arabic, Persian); rule descriptions and limitations fall back to English. See [docs/CLIENTS.md#languages](docs/CLIENTS.md#languages).
 
-**Groups of the 29 rules:**
+**Groups of the 37 rules:**
 
-- **Secrets and LLM:** secrets in HTML, request headers/bodies, response bodies, URLs, storage values/keys and framework state; LLM provider API keys used from the browser and browser-side LLM API traffic.
-- **Headers and browser policy:** CORS `*` + credentials, weak/missing CSP, missing security headers, missing SRI, `target="_blank"` without `noopener`, server banners.
-- **Transport security:** mixed content (active/passive/request), HTTP form targets, password fields on HTTP pages, insecure origins.
-- **Cookies:** missing Secure, HttpOnly, SameSite and `SameSite=None` usage.
-- **Information disclosure:** public source maps and `sourceMappingURL` references.
+- **Secrets and LLM:** secrets in HTML, request headers/bodies, response bodies, URLs, storage values/keys and framework state; LLM provider API keys used from the browser and browser-side LLM API traffic; long-lived, missing-`exp` or `alg=none` JWTs.
+- **Headers and browser policy:** CORS `*` + credentials, CORS `null` origin + credentials, cacheable sensitive/authenticated responses without `Cache-Control: no-store`, weak/missing CSP, missing security headers, missing SRI, `target="_blank"` without `noopener`, server banners.
+- **Transport security:** mixed content (active/passive/request), HTTP form targets, password fields on HTTP pages, credential fields submitted with GET, password forms posting cross-origin, insecure origins.
+- **Cookies:** missing Secure, HttpOnly, SameSite, `SameSite=None`, overly broad parent-domain scoping and `__Host-`/`__Secure-` prefix violations.
+- **Information disclosure:** public source maps and `sourceMappingURL` references, stack/SQL/debug errors in responses, sensitive file or backup requests (`.env`, `.git`, configs, dumps).
 
 The full rule list lives in `RULES` inside `mcp/lib/audit.mjs` and is also exposed as the MCP resource `bbtr://audit-rules`. All evidence is masked; raw secrets, cookies and tokens are never written to reports. HTML reports are script-free, escaped, self-contained and protected by a `Content-Security-Policy`.
 
@@ -191,7 +191,7 @@ Example client configuration (Claude Code / Cursor `.mcp.json` style):
 | `bbtr_storage` | `all`, `cookies`, `local`, `session`, `indexeddb`, `cache`, `opfs`, `service-workers`, `web-locks`, `inventory` | Values are redacted unless `includeValues: true` is passed explicitly |
 | `bbtr_forms` | Form fields and submissions | Values redacted by default |
 | `bbtr_framework` | React/Vue/Angular/Next snapshots | `includeData`, `framework`, `limit` |
-| `bbtr_security_audit` | 29-rule passive audit (`json` / `md`, 20 languages) | Evidence always masked |
+| `bbtr_security_audit` | 37-rule passive audit (`json` / `md`, 20 languages) | Evidence always masked |
 | `bbtr_export_report` | Writes offline HTML + Markdown report files | Refuses to write inside an extracted archive folder |
 
 **Resources:** `bbtr://guide`, `bbtr://archive-format`, `bbtr://audit-rules`.

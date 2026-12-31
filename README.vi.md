@@ -4,7 +4,7 @@
 
 [Tất cả ngôn ngữ](#ngôn-ngữ) · [Trang web](https://bybrawe.github.io/BBTR-Web-Inspector/en/) · [Hướng dẫn MCP](docs/MCP.md) · [Thiết lập tác nhân mã hóa](docs/CLIENTS.md) · [Phát hành](https://github.com/ByBrawe/BBTR-Web-Inspector/releases) · [Changelog](CHANGELOG.md) · [Giấy phép MIT](LICENSE)
 
-BBTR Web Inspector là tiện ích mở rộng Chrome Manifest V3 ghi lại phiên web **cục bộ**: lưu lượng mạng, DOM, bộ nhớ, biểu mẫu, ảnh chụp màn hình và trạng thái khung. **Máy chủ MCP** và **kiểm tra CLI** không phụ thuộc đi kèm của nó cho phép các tác nhân AI kiểm tra các kho lưu trữ đó ngoại tuyến và chạy **kiểm tra bảo mật thụ động theo quy tắc 29**.
+BBTR Web Inspector là tiện ích mở rộng Chrome Manifest V3 ghi lại phiên web **cục bộ**: lưu lượng mạng, DOM, bộ nhớ, biểu mẫu, ảnh chụp màn hình và trạng thái khung. **Máy chủ MCP** và **kiểm tra CLI** không phụ thuộc đi kèm của nó cho phép các tác nhân AI kiểm tra các kho lưu trữ đó ngoại tuyến và chạy **kiểm tra bảo mật thụ động theo quy tắc 37**.
 
 > **Phạm vi:** Chỉ sử dụng trên các trang web bạn sở hữu hoặc được ủy quyền rõ ràng để kiểm tra. Công cụ này thụ động: nó không phát lại các yêu cầu, khai thác bất cứ thứ gì hoặc thu thập/chuyển cookie hoặc mã thông báo từ tài khoản của bên thứ ba. Kết quả kiểm tra không chứng minh được khả năng khai thác; xác minh chúng bằng tay.
 
@@ -30,7 +30,7 @@ BBTR Web Inspector là tiện ích mở rộng Chrome Manifest V3 ghi lại phi�
 - **Bắt đầu trong cửa sổ Chrome mới** — tùy chọn bật mặc định sẽ mở một cửa sổ Chrome mới khi quá trình ghi bắt đầu và các tab HTTP(S) được mở ở đó (hoặc mới hơn) sẽ tự động tham gia phiên.
 - **Ghi phiên toàn diện** — Yêu cầu HTTP(S), nội dung và tiêu đề tìm nạp/XHR, sự kiện WebSocket/SSE, xuất HAR 1.2, ảnh chụp nhanh DOM/HTML, trường biểu mẫu và gửi, localStorage/sessionStorage, cờ cookie (với các giá trị tùy chọn), IndexedDB, Bộ nhớ đệm, OPFS, Service Workers, Web Lock, hiệu suất, bảng điều khiển và nhật ký lỗi, ảnh chụp màn hình.
 - **Khả năng hiển thị khung** — Cây thành phần React, Vue 2/3 và Angular; `hookKinds` phân tách trạng thái/ref/effect/callback/memo; Trích xuất `#__NEXT_DATA__` của Bộ định tuyến trang Next.js.
-- **Kiểm tra bảo mật thụ động theo quy tắc 29** — bí mật bị rò rỉ cho khách hàng, khóa API LLM được sử dụng từ trình duyệt, nội dung hỗn hợp, thiếu SRI/CSP, cookie không an toàn, cấu hình sai CORS, tiết lộ thông tin. Mọi bằng chứng đều bị che giấu; báo cáo bằng **20 ngôn ngữ** dưới dạng HTML, Markdown hoặc JSON (văn bản quy tắc đầy đủ bằng tiếng Anh và tiếng Thổ Nhĩ Kỳ, giao diện người dùng báo cáo được bản địa hóa với mô tả quy tắc bằng tiếng Anh cho 18 ngôn ngữ còn lại).
+- **Kiểm tra bảo mật thụ động 37 quy tắc** — bí mật bị rò rỉ cho khách hàng, khóa API LLM được sử dụng từ trình duyệt, nội dung hỗn hợp, SRI/CSP bị thiếu, cookie không an toàn hoặc quá rộng, cấu hình sai CORS, phản hồi nhạy cảm có thể lưu vào bộ nhớ đệm, biểu mẫu mật khẩu, dấu vết ngăn xếp bị lộ và tiết lộ thông tin. Mọi bằng chứng đều bị che giấu; báo cáo bằng **20 ngôn ngữ** dưới dạng HTML, Markdown hoặc JSON (văn bản quy tắc đầy đủ bằng tiếng Anh và tiếng Thổ Nhĩ Kỳ, giao diện người dùng báo cáo được bản địa hóa với mô tả quy tắc bằng tiếng Anh cho 18 ngôn ngữ còn lại).
 - **Thiết lập máy chủ MCP và tác nhân mã hóa** — không phụ thuộc ngoài Node.js, JSON-RPC 2.0 trên stdio. 9 công cụ, 3 tài nguyên, 2 lời nhắc. `scripts/setup-mcp.mjs` in hoặc ghi các cấu hình sẵn sàng cho Claude Code, Claude Desktop, Cursor, VS Code, Codex, Gemini CLI, Windsurf, Cline và Zed.
 - **Cục bộ và minh bạch** — không có phụ trợ, quảng cáo, phân tích hoặc đo từ xa. Các bản ghi trực tiếp trong IndexedDB cục bộ của trình duyệt; kho lưu trữ được xuất dưới dạng tệp ZIP cục bộ.
 
@@ -148,13 +148,13 @@ node mcp/audit.mjs session.zip --format json --fail-on high   # exit code 2 when
 
 **Ngôn ngữ:** 20 mã ngôn ngữ cộng với các bí danh ngôn ngữ như `en-US`, `tr-TR`, `pt-BR`, `zh-CN`, `de-DE`. Tiếng Anh và tiếng Thổ Nhĩ Kỳ bao gồm các tiêu đề, mô tả, đề xuất và giới hạn quy tắc được dịch đầy đủ. 18 ngôn ngữ còn lại bản địa hóa các tiêu đề báo cáo, tiêu đề bảng, nhãn mức độ nghiêm trọng, nhãn tóm tắt và hướng RTL (tiếng Ả Rập, tiếng Ba Tư); mô tả quy tắc và giới hạn rơi vào tiếng Anh. Xem [docs/CLIENTS.md#languages](docs/CLIENTS.md#languages).
 
-**Nhóm gồm 29 quy tắc:**
 
-- **Bí mật và LLM:** bí mật trong HTML, tiêu đề/nội dung yêu cầu, nội dung phản hồi, URL, giá trị/khóa lưu trữ và trạng thái khung; Khóa API của nhà cung cấp LLM được sử dụng từ trình duyệt và lưu lượng API LLM phía trình duyệt.
-- **Chính sách tiêu đề và trình duyệt:** Thông tin xác thực CORS `*` +, CSP yếu/thiếu, thiếu tiêu đề bảo mật, thiếu SRI, `target="_blank"` không có `noopener`, biểu ngữ máy chủ.
-- **Bảo mật truyền tải:** nội dung hỗn hợp (chủ động/thụ động/yêu cầu), mục tiêu biểu mẫu HTTP, trường mật khẩu trên trang HTTP, nguồn gốc không an toàn.
-- **Cookie:** thiếu cách sử dụng Secure, HttpOnly, SameSite và `SameSite=None`.
-- **Tiết lộ thông tin:** bản đồ nguồn công khai và tài liệu tham khảo `sourceMappingURL`.
+
+- **Bí mật và LLM:** bí mật trong HTML, tiêu đề/nội dung yêu cầu, nội dung phản hồi, URL, giá trị/khóa lưu trữ và trạng thái khung; Khóa API của nhà cung cấp LLM được sử dụng từ trình duyệt và lưu lượng API LLM phía trình duyệt; long-lived, missing-`exp` or `alg=none` JWTs.
+- **Chính sách tiêu đề và trình duyệt:** Thông tin xác thực CORS `*` +, thông tin xác thực CORS `null` +, phản hồi nhạy cảm/xác thực có thể lưu vào bộ nhớ đệm mà không có `Cache-Control: no-store`, CSP yếu/thiếu, thiếu tiêu đề bảo mật, thiếu SRI, `target="_blank"` không có `noopener`, biểu ngữ máy chủ.
+- **Bảo mật truyền tải:** nội dung hỗn hợp (chủ động/thụ động/yêu cầu), mục tiêu biểu mẫu HTTP, trường mật khẩu trên trang HTTP, trường thông tin xác thực được gửi bằng GET, biểu mẫu mật khẩu đăng trên nhiều nguồn gốc, nguồn gốc không an toàn.
+- **Cookie:** thiếu Secure, HttpOnly, SameSite, `SameSite=None`, phạm vi miền gốc quá rộng và vi phạm tiền tố `__Host-`/`__Secure-`.
+- **Tiết lộ thông tin:** bản đồ nguồn công khai và tham chiếu `sourceMappingURL`, lỗi ngăn xếp/SQL/gỡ lỗi trong phản hồi, tệp nhạy cảm hoặc yêu cầu sao lưu (`.env`, `.git`, cấu hình, kết xuất).
 
 Danh sách quy tắc đầy đủ nằm trong `RULES` bên trong `mcp/lib/audit.mjs` và cũng được hiển thị dưới dạng tài nguyên MCP `bbtr://audit-rules`. Mọi bằng chứng đều bị che giấu; bí mật thô, cookie và mã thông báo không bao giờ được ghi vào báo cáo. Báo cáo HTML không có tập lệnh, được thoát, độc lập và được bảo vệ bởi `Content-Security-Policy`.
 
@@ -191,7 +191,7 @@ Cấu hình máy khách mẫu (Mã Claude/kiểu Con trỏ `.mcp.json`):
 | `bbtr_storage` | `all`, `cookies`, `local`, `session`, `indexeddb`, `cache`, `opfs`, `service-workers`, `web-locks`, `inventory` | Các giá trị được sắp xếp lại trừ khi `includeValues: true` được thông qua một cách rõ ràng |
 | `bbtr_forms` | Các trường biểu mẫu và nội dung gửi | Các giá trị được điều chỉnh lại theo mặc định |
 | `bbtr_framework` | Ảnh chụp nhanh React/Vue/Angular/Tiếp theo | `includeData`, `framework`, `limit` |
-| `bbtr_security_audit` | Kiểm tra thụ động 29 quy tắc (`json` / `md`, 20 ngôn ngữ) | Bằng chứng luôn bị che giấu |
+| `bbtr_security_audit` | Kiểm tra thụ động 37 quy tắc (`json` / `md`, 20 ngôn ngữ) | Bằng chứng luôn bị che giấu |
 | `bbtr_export_report` | Viết tệp báo cáo HTML + Markdown ngoại tuyến | Từ chối ghi vào thư mục lưu trữ được giải nén |
 
 **Tài nguyên:** `bbtr://guide`, `bbtr://archive-format`, `bbtr://audit-rules`.

@@ -2,7 +2,7 @@
   "name": "bbtr-web-inspector",
   "version": "8.3.0",
   "private": true,
-  "description": "BBTR Web Inspector: local Chrome web session recorder, 29-rule passive security audit and dependency-free stdio MCP server for AI agents.",
+  "description": "BBTR Web Inspector: local Chrome web session recorder, 37-rule passive security audit and dependency-free stdio MCP server for AI agents.",
   "license": "MIT",
   "author": "Ömer Nuri TEKTAŞ (ByBrawe)",
   "homepage": "https://bybrawe.github.io/BBTR-Web-Inspector/",

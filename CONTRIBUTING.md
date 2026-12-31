@@ -50,7 +50,7 @@ Load the extension in Chrome for manual checks: open `chrome://extensions`, enab
 - Zero dependencies; Node built-ins only. Keep stdio transport line-delimited JSON-RPC 2.0 and do not log to stdout (stdout is the protocol channel).
 - Any new tool, resource or prompt must be reflected in `tools/list` / `resources/list` / `prompts/list`, the MCP tests (`tests/mcp.test.cjs`), `docs/MCP.md`, `docs/MCP.tr.md`, `README.md`, `README.tr.md`, `site/llms.txt`, `site/llms-full.txt` and the landing pages when relevant.
 - Evidence in audit results and reports must remain masked. Never output raw secret, cookie or token values. Keep HTML reports escaped, script-free, self-contained and covered by the `Content-Security-Policy` test.
-- Audit rules live in `mcp/lib/audit.mjs` (`RULES`). Every new rule needs EN/TR titles/descriptions/recommendations, fixtures in `tests/helpers/fixtures.cjs` or a focused unit test, and an update to the rule-count references ("29") across docs/site/llms files if the count changes.
+- Audit rules live in `mcp/lib/audit.mjs` (`RULES`). Every new rule needs EN/TR titles/descriptions/recommendations, fixtures in `tests/helpers/fixtures.cjs` or a focused unit test, and an update to the rule-count references ("37") across docs/site/llms files if the count changes.
 - Archive handling code must never extract archives to disk; validate entry names, encryption, sizes and CRC.
 
 ### Site (`site/`)

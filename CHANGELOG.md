@@ -2,6 +2,13 @@
 
 All notable changes to BBTR Web Inspector are documented in this file. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### MCP server and audit
+
+- Expanded the passive security audit from 29 to 37 rules with English/Turkish catalogs: cacheable sensitive responses, password/token fields submitted with GET, cross-origin password forms, CORS `null` origin with credentials, exposed stack traces/SQL/debug errors, long-lived or unsigned JWTs, overbroad cookie domains and prefix violations, and requests for sensitive files or backups.
+- JWT inspection decodes captured tokens offline, masks every token in evidence and reports missing/long expiry or `alg=none`; new checks never send requests and remain passive.
+
 ## [8.3.0] — 2026-12-30
 
 ### Extension

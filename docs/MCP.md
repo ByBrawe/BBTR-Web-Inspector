@@ -228,7 +228,7 @@ Returns React, Vue 2/3, Angular and Next.js framework snapshots.
 
 ### `bbtr_security_audit`
 
-Runs the 29-rule passive security audit.
+Runs the 37-rule passive security audit.
 
 | Parameter | Type / values | Default |
 | --- | --- | --- |
@@ -265,7 +265,7 @@ Missing directories are created. If the archive was loaded as a folder and the t
 | --- | --- |
 | `bbtr://guide` | Workflow, safety boundary and redaction summary for agents |
 | `bbtr://archive-format` | BBTR archive entries, fields and loading behaviour |
-| `bbtr://audit-rules` | The 29 rules with id, title, severity and description |
+| `bbtr://audit-rules` | The 37 rules with id, title, severity and description |
 
 Resources are read with `resources/list` and `resources/read`. An unknown resource URI returns error `-32002`.
 

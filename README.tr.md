@@ -4,7 +4,7 @@
 
 [Tüm diller](#diller) · [English (README.md)](README.md) · [Web sitesi](https://bybrawe.github.io/BBTR-Web-Inspector/) · [MCP kılavuzu](docs/MCP.tr.md) · [Kodlama araçları kurulumu](docs/CLIENTS.tr.md) · [Sürümler](https://github.com/ByBrawe/BBTR-Web-Inspector/releases) · [Changelog](CHANGELOG.md) · [MIT Lisansı](LICENSE)
 
-BBTR Web Inspector; Chrome Manifest V3 eklentisiyle ağ trafiğini, DOM'u, depolamayı, formları, ekran görüntülerini ve framework state'ini **yerel olarak** kaydeden bir web oturumu kaydedicisidir. Yanında gelen bağımlılıksız **MCP sunucusu** ve **denetim CLI'si**, yapay zekâ ajanlarının bu arşivleri çevrimdışı incelemesini ve **29 kurallı pasif güvenlik denetimi** yapmasını sağlar.
+BBTR Web Inspector; Chrome Manifest V3 eklentisiyle ağ trafiğini, DOM'u, depolamayı, formları, ekran görüntülerini ve framework state'ini **yerel olarak** kaydeden bir web oturumu kaydedicisidir. Yanında gelen bağımlılıksız **MCP sunucusu** ve **denetim CLI'si**, yapay zekâ ajanlarının bu arşivleri çevrimdışı incelemesini ve **37 kurallı pasif güvenlik denetimi** yapmasını sağlar.
 
 > **Kullanım sınırı:** Yalnızca sahibi olduğunuz veya açıkça test etmeye yetkili olduğunuz sitelerde kullanın. Araç pasiftir: istek tekrarlamaz, sömürü denemez, üçüncü taraf hesaplarından çerez/token toplamaz veya aktarmaz. Denetim bulguları sömürülebilirliği kanıtlamaz; elle doğrulanmalıdır.
 
@@ -30,7 +30,7 @@ BBTR Web Inspector; Chrome Manifest V3 eklentisiyle ağ trafiğini, DOM'u, depol
 - **Yeni Chrome penceresiyle başlatma** — varsayılan açık olan seçenek, kayıt başlarken yeni bir Chrome penceresi açar; bu pencerede ve sonradan açılan HTTP(S) sekmeleri kayda katılır.
 - **Kapsamlı oturum kaydı** — HTTP(S) istekleri, fetch/XHR gövde ve başlıkları, WebSocket/SSE olayları, HAR 1.2 dışa aktarımı, DOM/HTML snapshot'ı, form alanları ve gönderimleri, localStorage/sessionStorage, çerez bayrakları (isteğe bağlı değerlerle), IndexedDB, Cache Storage, OPFS, Service Worker, Web Locks, performans, konsol ve hata kayıtları, ekran görüntüleri.
 - **Framework görünürlüğü** — React, Vue 2/3, Angular bileşen ağacı; `hookKinds` ile state/ref/effect/callback/memo ayrımı; Next.js Pages Router için `#__NEXT_DATA__` çıkarımı.
-- **29 kurallı pasif güvenlik denetimi** — istemciye sızan gizli değerler, tarayıcıdan kullanılan LLM API anahtarları, karma içerik, eksik SRI/CSP, güvensiz çerezler, CORS yapılandırma hataları, bilgi sızıntıları. Tüm kanıtlar maskelenir; **20 dilde** HTML, Markdown ve JSON rapor (İngilizce ve Türkçe tam kural metinleri, diğer 18 dilde yerelleştirilmiş arayüz + İngilizce kural açıklamaları).
+- **37 kurallı pasif güvenlik denetimi** — istemciye sızan gizli değerler, tarayıcıdan kullanılan LLM API anahtarları, karma içerik, eksik SRI/CSP, güvensiz veya aşırı geniş çerezler, CORS yapılandırma hataları, önbelleğe alınabilen hassas yanıtlar, şifre formları, açığa çıkan yığın izleri ve bilgi sızıntıları. Tüm kanıtlar maskelenir; **20 dilde** HTML, Markdown ve JSON rapor (İngilizce ve Türkçe tam kural metinleri, diğer 18 dilde yerelleştirilmiş arayüz + İngilizce kural açıklamaları).
 - **MCP sunucusu ve kodlama araçları kurulumu** — Node.js dışında bağımlılık yok, stdio üzerinden JSON-RPC 2.0. 9 araç, 3 kaynak, 2 hazır istem. Claude Code, Claude Desktop, Cursor, VS Code, Codex, Gemini CLI, Windsurf, Cline ve Zed için hazır ayar üreten `scripts/setup-mcp.mjs` betiği.
 - **Yerel ve şeffaf** — arka uç yok, reklam yok, analitik yok, telemetri yok. Kayıtlar tarayıcı içi IndexedDB'de tutulur; arşivler yerel diske ZIP olarak indirilir.
 
@@ -146,13 +146,13 @@ node mcp/audit.mjs oturum.zip --format json --fail-on high   # yüksek bulgu var
 
 **Diller:** 20 dil kodu ve `en-US`, `tr-TR`, `pt-BR`, `zh-CN`, `de-DE` gibi yerel ayar takma adları desteklenir. İngilizce ve Türkçe kural başlıkları, açıklamaları, önerileri ve sınırlama metinleri tam çevrilmiştir. Diğer 18 dilde rapor başlıkları, tablo başlıkları, önem etiketleri, özet etiketleri ve Arapça/Farsça için RTL yönü yerelleştirilir; kural açıklamaları ve sınırlamalar İngilizceye geri döner. Ayrıntılar: [docs/CLIENTS.tr.md](docs/CLIENTS.tr.md#diller).
 
-**29 kuralın grupları:**
+**37 kuralın grupları:**
 
-- **Gizli değerler ve LLM:** HTML, istek başlığı/gövdesi, yanıt gövdesi, URL, depolama değeri/anahtarı, framework state içinde gizli değerler; tarayıcıdan kullanılan LLM sağlayıcı API anahtarı ve LLM API trafiği.
-- **Başlıklar ve tarayıcı politikası:** CORS `*` + credentials, zayıf/eksik CSP, eksik güvenlik başlıkları, eksik SRI, `target="_blank"` için `noopener` eksikliği, sunucu banner'ı.
-- **Taşıma güvenliği:** karma içerik (aktif/pasif/istek), HTTP form hedefi, HTTP sayfada şifre alanı, güvensiz origin.
-- **Çerezler:** Secure, HttpOnly, SameSite eksiklikleri ve `SameSite=None`.
-- **Bilgi sızıntısı:** herkese açık source map ve `sourceMappingURL` referansı.
+- **Gizli değerler ve LLM:** HTML, istek başlığı/gövdesi, yanıt gövdesi, URL, depolama değeri/anahtarı, framework state içinde gizli değerler; tarayıcıdan kullanılan LLM sağlayıcı API anahtarı ve LLM API trafiği; uzun ömürlü, `exp` değeri eksik veya `alg=none` JWT'ler.
+- **Başlıklar ve tarayıcı politikası:** CORS `*` + credentials, CORS `null` kaynağı + credentials, `Cache-Control: no-store` olmadan önbelleğe alınabilen hassas/kimlik doğrulamalı yanıtlar, zayıf/eksik CSP, eksik güvenlik başlıkları, eksik SRI, `target="_blank"` için `noopener` eksikliği, sunucu banner'ı.
+- **Taşıma güvenliği:** karma içerik (aktif/pasif/istek), HTTP form hedefi, HTTP sayfada şifre alanı, GET ile gönderilen kimlik bilgisi alanları, farklı kaynağa gönderilen şifre formları, güvensiz origin.
+- **Çerezler:** Secure, HttpOnly, SameSite eksiklikleri, `SameSite=None`, aşırı geniş üst alan adı kapsamı ve `__Host-`/`__Secure-` önek ihlalleri.
+- **Bilgi sızıntısı:** herkese açık source map ve `sourceMappingURL` referansı, yanıtlarda yığın izi/SQL/hata ayıklama hataları, hassas dosya veya yedek istekleri (`.env`, `.git`, yapılandırmalar, dökümler).
 
 Kuralların tam listesi `mcp/lib/audit.mjs` içindeki `RULES` tanımındadır ve MCP `bbtr://audit-rules` kaynağından da okunabilir. Tüm kanıtlar maskelenir; ham gizli değerler, çerezler veya tokenlar rapora yazılmaz. HTML raporu betiksizdir, kaçışlıdır ve `Content-Security-Policy` ile kendi kendine yeterlidir.
 
@@ -189,7 +189,7 @@ Kuralların tam listesi `mcp/lib/audit.mjs` içindeki `RULES` tanımındadır ve
 | `bbtr_storage` | `all`, `cookies`, `local`, `session`, `indexeddb`, `cache`, `opfs`, `service-workers`, `web-locks`, `inventory` | Değerler `includeValues: true` denmedikçe maskelenir |
 | `bbtr_forms` | Form alanları ve gönderimleri | Değerler varsayılan maskeli |
 | `bbtr_framework` | React/Vue/Angular/Next snapshot'ları | `includeData`, `framework`, `limit` |
-| `bbtr_security_audit` | 29 kurallı pasif denetim (`json` / `md`, 20 dil) | Kanıtlar daima maskeli |
+| `bbtr_security_audit` | 37 kurallı pasif denetim (`json` / `md`, 20 dil) | Kanıtlar daima maskeli |
 | `bbtr_export_report` | Çevrimdışı HTML + Markdown rapor dosyası yazar | Çıkarılmış arşiv klasörünün içine yazmayı reddeder |
 
 **Kaynaklar:** `bbtr://guide`, `bbtr://archive-format`, `bbtr://audit-rules`.

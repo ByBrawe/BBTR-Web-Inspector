@@ -4,7 +4,7 @@
 
 [所有语言](#语言) · [网站](https://bybrawe.github.io/BBTR-Web-Inspector/en/) · [MCP 指南](docs/MCP.md) · [编码代理设置](docs/CLIENTS.md) · [发布](https://github.com/ByBrawe/BBTR-Web-Inspector/releases) · [变更日志](CHANGELOG.md) · [MIT 许可证](LICENSE)
 
-BBTR Web Inspector 是一个 Chrome Manifest V3 扩展，可在**本地**记录 Web 会话：网络流量、DOM、存储、表单、屏幕截图和框架状态。其捆绑的无依赖**MCP服务器**和**审计CLI**让AI代理离线检查这些档案并运行**29规则被动安全审计**。
+BBTR Web Inspector 是一个 Chrome Manifest V3 扩展，可在**本地**记录 Web 会话：网络流量、DOM、存储、表单、屏幕截图和框架状态。其捆绑的无依赖**MCP服务器**和**审计CLI**让AI代理离线检查这些档案并运行**37规则被动安全审计**。
 
 > **范围：** 仅在您拥有或明确授权测试的网站上使用。该工具是被动的：它不会重放请求、利用任何内容或从第三方帐户获取/传输 cookie 或令牌。审计结果不能证明可利用性；手动验证它们。
 
@@ -30,7 +30,7 @@ BBTR Web Inspector 是一个 Chrome Manifest V3 扩展，可在**本地**记录 
 - **在新的 Chrome 窗口中启动** — 默认开启选项会在录制开始时打开一个新的 Chrome 窗口，并且在那里（或稍后）打开的 HTTP(S) 选项卡会自动加入会话。
 - **全面的会话捕获** — HTTP(S) 请求、获取/XHR 正文和标头、WebSocket/SSE 事件、HAR 1.2 导出、DOM/HTML 快照、表单字段和提交、localStorage/sessionStorage、cookie 标志（带有可选值）、IndexedDB、缓存存储、OPFS、Service Workers、Web Locks、性能、控制台和错误日志、屏幕截图。
 - **框架可见性** — React、Vue 2/3 和 Angular 组件树； `hookKinds` 分离state/ref/effect/callback/memo； Next.js 页面路由器 `#__NEXT_DATA__` 提取。
-- **29 条规则被动安全审计** — 秘密泄露给客户端、浏览器使用的 LLM API 密钥、混合内容、缺少 SRI/CSP、不安全的 cookie、CORS 错误配置、信息泄露。所有证据都被掩盖；以 **20 种语言** 格式生成 HTML、Markdown 或 JSON 格式的报告（英语和土耳其语的完整规则文本，本地化报告 UI 以及其他 18 种语言的英语规则描述）。
+- **37 条规则被动安全审计** — 秘密泄露给客户端、浏览器使用的 LLM API 密钥、混合内容、缺少 SRI/CSP、不安全或过于宽泛的 cookie、CORS 错误配置、可缓存的敏感响应、密码表单、暴露的堆栈跟踪和信息泄露。所有证据都被掩盖；以 **20 种语言** 格式生成 HTML、Markdown 或 JSON 格式的报告（英语和土耳其语的完整规则文本，本地化报告 UI 以及其他 18 种语言的英语规则描述）。
 - **MCP 服务器和编码代理设置** — Node.js 之外的零依赖关系，stdio 上的 JSON-RPC 2.0。 9 个工具、3 个资源、2 个提示。 `scripts/setup-mcp.mjs` 打印或写入 Claude Code、Claude Desktop、Cursor、VS Code、Codex、Gemini CLI、Windsurf、Cline 和 Zed 的就绪配置。
 - **本地且透明** — 无后端、广告、分析或遥测。记录位于浏览器本地 IndexedDB 中；存档导出为本地 ZIP 文件。
 
@@ -148,13 +148,13 @@ node mcp/audit.mjs session.zip --format json --fail-on high   # exit code 2 when
 
 **语言：** 20 种语言代码以及区域设置别名，例如 `en-US`、`tr-TR`、`pt-BR`、`zh-CN`、`de-DE`。英语和土耳其语包括完整翻译的规则标题、描述、建议和限制。其他 18 种语言本地化报告标题、表格标题、严重性标签、摘要标签和 RTL 方向（阿拉伯语、波斯语）；规则描述和限制又回到英语。参见 [docs/CLIENTS.md#languages](docs/CLIENTS.md#languages)。
 
-**29 条规则组：**
+**37 条规则组：**
 
-- **秘密和 LLM：** HTML 中的秘密、请求标头/主体、响应主体、URL、存储值/键和框架状态；从浏览器和浏览器端 LLM API 流量使用的 LLM 提供商 API 密钥。
-- **标头和浏览器策略：** CORS `*` + 凭据、弱/缺少 CSP、缺少安全标头、缺少 SRI、没有 `noopener` 的 `target="_blank"`、服务器横幅。
-- **传输安全：**混合内容（主动/被动/请求）、HTTP 表单目标、HTTP 页面上的密码字段、不安全的来源。
-- **Cookie：** 缺少 Secure、HttpOnly、SameSite 和 `SameSite=None` 使用。
-- **信息披露：**公共源图和 `sourceMappingURL` 参考。
+- **秘密和 LLM：** HTML 中的秘密、请求标头/主体、响应主体、URL、存储值/键和框架状态；从浏览器和浏览器端 LLM API 流量使用的 LLM 提供商 API 密钥；寿命长、缺失的 `exp` 或 `alg=none` JWT。
+- **标头和浏览器策略：** CORS `*` + 凭据、CORS `null` 来源 + 凭据、可缓存的敏感/经过身份验证的响应（无需 `Cache-Control: no-store`）、弱/缺失 CSP、缺少安全标头、缺少 SRI、不含 `noopener` 的 `target="_blank"`、服务器横幅。
+- **传输安全：**混合内容（主动/被动/请求）、HTTP 表单目标、HTTP 页面上的密码字段、使用 GET 提交的凭证字段、发布跨源、不安全来源的密码表单。
+- **Cookie：** 缺少 Secure、HttpOnly、SameSite、`SameSite=None`、过于宽泛的父域范围和 `__Host-`/`__Secure-` 前缀违规。
+- **信息披露：**公共源映射和 `sourceMappingURL` 引用、响应中的堆栈/SQL/调试错误、敏感文件或备份请求（`.env`、`.git`、配置、转储）。
 
 完整的规则列表位于 `mcp/lib/audit.mjs` 内的 `RULES` 中，并且也作为 MCP 资源 `bbtr://audit-rules` 公开。所有证据都被掩盖；原始秘密、cookie 和令牌永远不会写入报告。 HTML 报告无脚本、转义、独立并受 `Content-Security-Policy` 保护。
 
@@ -191,7 +191,7 @@ node mcp/audit.mjs session.zip --format json --fail-on high   # exit code 2 when
 | `bbtr_storage` | `all`、`cookies`、`local`、`session`、`indexeddb`、`cache`、`opfs`、`service-workers`、`web-locks`、`inventory` |除非显式传递 `includeValues: true`，否则值将被编辑 |
 | `bbtr_forms` |表单字段和提交内容 |默认情况下编辑的值 |
 | `bbtr_framework` | React/Vue/Angular/Next 快照 | `includeData`、`framework`、`limit` |
-| `bbtr_security_audit` | 29 条规则被动审核（`json` / `md`，20 种语言）|证据总是被掩盖|
+| `bbtr_security_audit` | 37 条规则被动审核（`json` / `md`，20 种语言）|证据总是被掩盖|
 | `bbtr_export_report` |编写离线 HTML + Markdown 报告文件 |拒绝在提取的存档文件夹内写入 |
 
 **资源：** `bbtr://guide`、`bbtr://archive-format`、`bbtr://audit-rules`。

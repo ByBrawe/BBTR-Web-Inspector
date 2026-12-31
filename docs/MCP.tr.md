@@ -228,7 +228,7 @@ React, Vue 2/3, Angular ve Next.js framework snapshot'larını döndürür.
 
 ### `bbtr_security_audit`
 
-29 kurallı pasif güvenlik denetimini çalıştırır.
+37 kurallı pasif güvenlik denetimini çalıştırır.
 
 | Parametre | Tür / değer | Varsayılan |
 | --- | --- | --- |
@@ -265,7 +265,7 @@ Hedef klasör yoksa oluşturulur. Hedef, arşiv klasör olarak açıldıysa o kl
 | --- | --- |
 | `bbtr://guide` | Ajan için çalışma akışı, güvenlik sınırı ve maskeleme özeti |
 | `bbtr://archive-format` | BBTR arşiv girdileri, alanlar ve yükleme davranışı |
-| `bbtr://audit-rules` | 29 kuralın kimlik, başlık, önem ve açıklamaları |
+| `bbtr://audit-rules` | 37 kuralın kimlik, başlık, önem ve açıklamaları |
 
 Kaynaklar `resources/list` ve `resources/read` ile okunur. Bilinmeyen kaynak URI'si `-32002` hatası döndürür.
 

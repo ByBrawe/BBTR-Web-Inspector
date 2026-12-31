@@ -4,7 +4,7 @@
 
 [Alle talen](#talen) · [Website](https://bybrawe.github.io/BBTR-Web-Inspector/en/) · [MCP-handleiding](docs/MCP.md) · [Codeeragent instellen](docs/CLIENTS.md) · [Releases](https://github.com/ByBrawe/BBTR-Web-Inspector/releases) · [Changelog](CHANGELOG.md) · [MIT-licentie](LICENSE)
 
-BBTR Web Inspector is een Chrome Manifest V3-extensie die een websessie **lokaal** registreert: netwerkverkeer, DOM, opslag, formulieren, schermafbeeldingen en raamwerkstatus. De gebundelde **MCP-server** en **audit CLI** zorgen ervoor dat AI-agents deze archieven offline kunnen inspecteren en een **29-regels passieve beveiligingsaudit** kunnen uitvoeren.
+BBTR Web Inspector is een Chrome Manifest V3-extensie die een websessie **lokaal** registreert: netwerkverkeer, DOM, opslag, formulieren, schermafbeeldingen en raamwerkstatus. Dankzij de gebundelde afhankelijkheidsvrije **MCP-server** en **audit CLI** kunnen AI-agents die archieven offline inspecteren en een **37-regelige passieve beveiligingsaudit** uitvoeren.
 
 > **Reikwijdte:** Gebruik alleen op sites waarvan u de eigenaar bent of die u expliciet mag testen. De tool is passief: hij herhaalt geen verzoeken, exploiteert niets, verzamelt of draagt ​​geen cookies of tokens over van accounts van derden. Auditbevindingen bewijzen geen exploiteerbaarheid; verifieer ze handmatig.
 
@@ -30,7 +30,7 @@ BBTR Web Inspector is een Chrome Manifest V3-extensie die een websessie **lokaal
 - **Start in een nieuw Chrome-venster**: de standaard ingeschakelde optie opent een nieuw Chrome-venster wanneer de opname start, en HTTP(S)-tabbladen die daar (of later) worden geopend, nemen automatisch deel aan de sessie.
 - **Uitgebreide sessieregistratie** — HTTP(S)-verzoeken, fetch/XHR-teksten en headers, WebSocket/SSE-gebeurtenissen, HAR 1.2-export, DOM/HTML-snapshot, formuliervelden en -inzendingen, localStorage/sessionStorage, cookievlaggen (met optionele waarden), IndexedDB, Cache Storage, OPFS, Service Workers, Web Locks, prestatie-, console- en foutlogboeken, schermafbeeldingen.
 - **Framework-zichtbaarheid** — React-, Vue 2/3- en Angular-componentbomen; `hookKinds` scheidt status/ref/effect/callback/memo; Next.js Pages Router `#__NEXT_DATA__`-extractie.
-- **Passieve beveiligingsaudit met 29 regels** — geheimen lekken naar de client, LLM API-sleutels gebruikt vanuit de browser, gemengde inhoud, ontbrekende SRI/CSP, onveilige cookies, CORS-misconfiguraties, openbaarmaking van informatie. Al het bewijsmateriaal wordt gemaskeerd; rapporten in **20 talen** als HTML, Markdown of JSON (volledige regeltekst in het Engels en Turks, gelokaliseerde rapport-UI met Engelse regelbeschrijvingen voor de andere 18).
+- **Passieve beveiligingsaudit met 37 regels** — geheimen die naar de client lekken, LLM API-sleutels die vanuit de browser worden gebruikt, gemengde inhoud, ontbrekende SRI/CSP, onveilige of te brede cookies, CORS-misconfiguraties, cachebare gevoelige reacties, wachtwoordformulieren, blootgestelde stacktraces en openbaarmaking van informatie. Al het bewijsmateriaal wordt gemaskeerd; rapporten in **20 talen** als HTML, Markdown of JSON (volledige regeltekst in het Engels en Turks, gelokaliseerde rapport-UI met Engelse regelbeschrijvingen voor de andere 18).
 - **MCP-server en coderingsagent instellen** — geen afhankelijkheden behalve Node.js, JSON-RPC 2.0 via stdio. 9 tools, 3 bronnen, 2 aanwijzingen. `scripts/setup-mcp.mjs` drukt of schrijft kant-en-klare configuraties voor Claude Code, Claude Desktop, Cursor, VS Code, Codex, Gemini CLI, Windsurf, Cline en Zed.
 - **Lokaal en transparant** — geen backend, advertenties, analyses of telemetrie. Opnames live in browser-lokaal IndexedDB; archieven worden geëxporteerd als lokale ZIP-bestanden.
 
@@ -148,13 +148,13 @@ node mcp/audit.mjs session.zip --format json --fail-on high   # exit code 2 when
 
 **Talen:** 20 taalcodes plus landaliassen zoals `en-US`, `tr-TR`, `pt-BR`, `zh-CN`, `de-DE`. Engels en Turks bevatten volledig vertaalde regeltitels, beschrijvingen, aanbevelingen en beperkingen. De andere 18 talen lokaliseren rapportkoppen, tabelkoppen, ernstlabels, samenvattingslabels en RTL-richting (Arabisch, Perzisch); regelbeschrijvingen en beperkingen vallen terug op het Engels. Zie [docs/CLIENTS.md#languages](docs/CLIENTS.md#languages).
 
-**Groepen van de 29 regels:**
+**Groepen van de 37 regels:**
 
-- **Geheimen en LLM:** geheimen in HTML, verzoekheaders/-teksten, antwoordteksten, URL's, opslagwaarden/sleutels en raamwerkstatus; API-sleutels van de LLM-provider die worden gebruikt vanuit de browser en het LLM API-verkeer aan de browserzijde.
-- **Headers en browserbeleid:** CORS `*` + inloggegevens, zwakke/ontbrekende CSP, ontbrekende beveiligingsheaders, ontbrekende SRI, `target="_blank"` zonder `noopener`, serverbanners.
-- **Transportbeveiliging:** gemengde inhoud (actief/passief/verzoek), HTTP-formulierdoelen, wachtwoordvelden op HTTP-pagina's, onveilige oorsprong.
-- **Cookies:** ontbrekend gebruik van Secure, HttpOnly, SameSite en `SameSite=None`.
-- **Openbaarmaking van informatie:** openbare bronkaarten en `sourceMappingURL`-referenties.
+- **Geheimen en LLM:** geheimen in HTML, verzoekheaders/-teksten, antwoordteksten, URL's, opslagwaarden/sleutels en raamwerkstatus; API-sleutels van de LLM-provider die worden gebruikt vanuit de browser en het LLM API-verkeer aan de browserzijde; langlevende, ontbrekende `exp` of `alg=none` JWT's.
+- **Headers en browserbeleid:** CORS `*` + inloggegevens, CORS `null` oorsprong + inloggegevens, cachebare gevoelige/geverifieerde antwoorden zonder `Cache-Control: no-store`, zwakke/ontbrekende CSP, ontbrekende beveiligingsheaders, ontbrekende SRI, `target="_blank"` zonder `noopener`, serverbanners.
+- **Transportbeveiliging:** gemengde inhoud (actief/passief/verzoek), HTTP-formulierdoelen, wachtwoordvelden op HTTP-pagina's, inlogvelden ingediend met GET, wachtwoordformulieren die cross-origineel posten, onveilige oorsprong.
+- **Cookies:** ontbrekende Secure, HttpOnly, SameSite, `SameSite=None`, te brede bovenliggende domeinscope en `__Host-`/`__Secure-`-voorvoegselschendingen.
+- **Openbaarmaking van informatie:** openbare bronkaarten en `sourceMappingURL`-referenties, stack/SQL/debug-fouten in reacties, gevoelige bestanden of back-upverzoeken (`.env`, `.git`, configuraties, dumps).
 
 De volledige lijst met regels bevindt zich in `RULES` binnen `mcp/lib/audit.mjs` en wordt ook weergegeven als de MCP-bron `bbtr://audit-rules`. Al het bewijsmateriaal wordt gemaskeerd; onbewerkte geheimen, cookies en tokens worden nooit in rapporten geschreven. HTML-rapporten zijn scriptvrij, escaped, op zichzelf staand en beschermd door een `Content-Security-Policy`.
 
@@ -191,7 +191,7 @@ Voorbeeldclientconfiguratie (Claude Code / Cursor `.mcp.json`-stijl):
 | `bbtr_storage` | `all`, `cookies`, `local`, `session`, `indexeddb`, `cache`, `opfs`, `service-workers`, `web-locks`, `inventory` | Waarden worden geredigeerd tenzij `includeValues: true` expliciet wordt doorgegeven |
 | `bbtr_forms` | Formuliervelden en inzendingen | Waarden standaard geredigeerd |
 | `bbtr_framework` | Reageren/Vue/Angular/Volgende snapshots | `includeData`, `framework`, `limit` |
-| `bbtr_security_audit` | Passieve audit met 29 regels (`json` / `md`, 20 talen) | Bewijs altijd gemaskeerd |
+| `bbtr_security_audit` | Passieve audit met 37 regels (`json` / `md`, 20 talen) | Bewijs altijd gemaskeerd |
 | `bbtr_export_report` | Schrijft offline HTML + Markdown-rapportbestanden | Weigert te schrijven in een uitgepakte archiefmap |
 
 **Bronnen:** `bbtr://guide`, `bbtr://archive-format`, `bbtr://audit-rules`.

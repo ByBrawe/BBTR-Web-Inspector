@@ -4,7 +4,7 @@
 
 [Todos os idiomas](#idiomas) · [Site](https://bybrawe.github.io/BBTR-Web-Inspector/en/) · [Guia MCP](docs/MCP.md) · [Configuração do agente de codificação](docs/CLIENTS.md) · [Lançamentos](https://github.com/ByBrawe/BBTR-Web-Inspector/releases) · [Registro de alterações](CHANGELOG.md) · [Licença MIT](LICENSE)
 
-BBTR Web Inspector é uma extensão do Chrome Manifest V3 que registra uma sessão da web **localmente**: tráfego de rede, DOM, armazenamento, formulários, capturas de tela e estado da estrutura. Seu **servidor MCP** livre de dependências e **CLI de auditoria** permitem que os agentes de IA inspecionem esses arquivos off-line e executem uma **auditoria de segurança passiva com 29 regras**.
+BBTR Web Inspector é uma extensão do Chrome Manifest V3 que registra uma sessão da web **localmente**: tráfego de rede, DOM, armazenamento, formulários, capturas de tela e estado da estrutura. Seu **servidor MCP** livre de dependências e **CLI de auditoria** permitem que os agentes de IA inspecionem esses arquivos off-line e executem uma **auditoria de segurança passiva com 37 regras**.
 
 > **Escopo:** Use somente em sites de sua propriedade ou que estejam explicitamente autorizados a testar. A ferramenta é passiva: ela não reproduz solicitações, não explora nada, nem coleta/transfere cookies ou tokens de contas de terceiros. As conclusões da auditoria não comprovam a explorabilidade; verificá-los manualmente.
 
@@ -30,7 +30,7 @@ BBTR Web Inspector é uma extensão do Chrome Manifest V3 que registra uma sess�
 - **Iniciar em uma nova janela do Chrome** — a opção padrão abre uma nova janela do Chrome quando a gravação é iniciada, e as guias HTTP(S) abertas lá (ou posteriormente) ingressam na sessão automaticamente.
 - **Captura de sessão abrangente** — solicitações HTTP(S), corpos e cabeçalhos de busca/XHR, eventos WebSocket/SSE, exportação HAR 1.2, snapshot DOM/HTML, campos de formulário e envios, localStorage/sessionStorage, sinalizadores de cookies (com valores opcionais), IndexedDB, armazenamento em cache, OPFS, Service Workers, Web Locks, desempenho, console e logs de erros, capturas de tela.
 - **Visibilidade do framework** — Árvores de componentes React, Vue 2/3 e Angular; `hookKinds` separa estado/ref/efeito/retorno de chamada/memorando; Extração do roteador de páginas Next.js `#__NEXT_DATA__`.
-- **Auditoria de segurança passiva de 29 regras** — vazamento de segredos para o cliente, chaves de API LLM usadas no navegador, conteúdo misto, SRI/CSP ausente, cookies inseguros, configurações incorretas de CORS, divulgação de informações. Todas as evidências são mascaradas; relatórios em **20 idiomas** como HTML, Markdown ou JSON (texto completo das regras em inglês e turco, UI de relatório localizada com descrições de regras em inglês para os outros 18).
+- **Auditoria de segurança passiva de 37 regras** — vazamento de segredos para o cliente, chaves de API LLM usadas no navegador, conteúdo misto, SRI/CSP ausente, cookies inseguros ou muito amplos, configurações incorretas de CORS, respostas confidenciais armazenáveis ​​em cache, formulários de senha, rastreamentos de pilha expostos e divulgação de informações. Todas as evidências são mascaradas; relatórios em **20 idiomas** como HTML, Markdown ou JSON (texto completo das regras em inglês e turco, UI de relatório localizada com descrições de regras em inglês para os outros 18).
 - **Configuração do servidor MCP e do agente de codificação** — zero dependências além do Node.js, JSON-RPC 2.0 sobre stdio. 9 ferramentas, 3 recursos, 2 prompts. `scripts/setup-mcp.mjs` imprime ou grava configurações prontas para Claude Code, Claude Desktop, Cursor, VS Code, Codex, Gemini CLI, Windsurf, Cline e Zed.
 - **Local e transparente** — sem back-end, anúncios, análises ou telemetria. As gravações ficam no IndexedDB local do navegador; os arquivos são exportados como arquivos ZIP locais.
 
@@ -148,13 +148,13 @@ node mcp/audit.mjs session.zip --format json --fail-on high   # exit code 2 when
 
 **Idiomas:** 20 códigos de idioma mais aliases de localidade, como `en-US`, `tr-TR`, `pt-BR`, `zh-CN`, `de-DE`. Inglês e turco incluem títulos de regras, descrições, recomendações e limitações totalmente traduzidos. Os outros 18 idiomas localizam títulos de relatórios, cabeçalhos de tabelas, rótulos de gravidade, rótulos de resumo e direção RTL (árabe, persa); as descrições e limitações das regras voltam ao inglês. Consulte [docs/CLIENTS.md#languages](docs/CLIENTS.md#languages).
 
-**Grupos das 29 regras:**
+**Grupos das 37 regras:**
 
-- **Segredos e LLM:** segredos em HTML, cabeçalhos/corpos de solicitação, corpos de resposta, URLs, valores/chaves de armazenamento e estado da estrutura; Chaves de API do provedor LLM usadas no navegador e no tráfego da API LLM do lado do navegador.
-- **Cabeçalhos e política do navegador:** CORS `*` + credenciais, CSP fraco/ausente, cabeçalhos de segurança ausentes, SRI ausente, `target="_blank"` sem `noopener`, banners de servidor.
-- **Segurança de transporte:** conteúdo misto (ativo/passivo/solicitação), destinos de formulário HTTP, campos de senha em páginas HTTP, origens inseguras.
-- **Cookies:** falta de uso de Secure, HttpOnly, SameSite e `SameSite=None`.
-- **Divulgação de informações:** mapas de fontes públicas e referências `sourceMappingURL`.
+- **Segredos e LLM:** segredos em HTML, cabeçalhos/corpos de solicitação, corpos de resposta, URLs, valores/chaves de armazenamento e estado da estrutura; Chaves de API do provedor LLM usadas no navegador e no tráfego da API LLM do lado do navegador; JWTs `exp` ou `alg=none` ausentes e de longa duração.
+- **Cabeçalhos e política do navegador:** CORS `*` + credenciais, origem CORS `null` + credenciais, respostas sensíveis/autenticadas armazenáveis ​​em cache sem `Cache-Control: no-store`, CSP fraco/ausente, cabeçalhos de segurança ausentes, SRI ausente, `target="_blank"` sem `noopener`, banners de servidor.
+- **Segurança de transporte:** conteúdo misto (ativo/passivo/solicitação), destinos de formulário HTTP, campos de senha em páginas HTTP, campos de credenciais enviados com GET, formulários de senha postando origens cruzadas e origens inseguras.
+- **Cookies:** ausência de Secure, HttpOnly, SameSite, `SameSite=None`, escopo de domínio pai excessivamente amplo e violações de prefixo `__Host-`/`__Secure-`.
+- **Divulgação de informações:** mapas de origem pública e referências `sourceMappingURL`, erros de pilha/SQL/depuração em respostas, arquivos confidenciais ou solicitações de backup (`.env`, `.git`, configurações, dumps).
 
 A lista completa de regras reside em `RULES` dentro de `mcp/lib/audit.mjs` e também é exposta como o recurso MCP `bbtr://audit-rules`. Todas as evidências são mascaradas; segredos brutos, cookies e tokens nunca são gravados em relatórios. Os relatórios HTML são livres de script, com escape, independentes e protegidos por um `Content-Security-Policy`.
 
@@ -191,7 +191,7 @@ Exemplo de configuração do cliente (estilo Claude Code / Cursor `.mcp.json`):
 | `bbtr_storage` | `all`, `cookies`, `local`, `session`, `indexeddb`, `cache`, `opfs`, `service-workers`, `web-locks`, `inventory` | Os valores são editados, a menos que `includeValues: true` seja passado explicitamente |
 | `bbtr_forms` | Campos de formulário e envios | Valores redigidos por padrão |
 | `bbtr_framework` | Instantâneos React/Vue/Angular/Próximos | `includeData`, `framework`, `limit` |
-| `bbtr_security_audit` | Auditoria passiva de 29 regras (`json` / `md`, 20 idiomas) | Evidências sempre mascaradas |
+| `bbtr_security_audit` | Auditoria passiva de 37 regras (`json` / `md`, 20 idiomas) | Evidências sempre mascaradas |
 | `bbtr_export_report` | Grava arquivos de relatório HTML + Markdown offline | Recusa-se a escrever dentro de uma pasta de arquivo extraída |
 
 **Recursos:** `bbtr://guide`, `bbtr://archive-format`, `bbtr://audit-rules`.

@@ -4,7 +4,7 @@
 
 [모든 언어](#언어) · [웹사이트](https://bybrawe.github.io/BBTR-Web-Inspector/en/) · [MCP 가이드](docs/MCP.md) · [코딩 에이전트 설정](docs/CLIENTS.md) · [릴리스](https://github.com/ByBrawe/BBTR-Web-Inspector/releases) · [변경 로그](CHANGELOG.md) · [MIT 라이센스](LICENSE)
 
-BBTR Web Inspector는 네트워크 트래픽, DOM, 저장소, 양식, 스크린샷, 프레임워크 상태 등 웹 세션을 **로컬로** 기록하는 Chrome 매니페스트 V3 확장 프로그램입니다. 번들로 제공되는 종속성 없는 **MCP 서버** 및 **감사 CLI**를 사용하면 AI 에이전트가 해당 아카이브를 오프라인으로 검사하고 **29개 규칙의 수동적 보안 감사**를 실행할 수 있습니다.
+BBTR Web Inspector는 네트워크 트래픽, DOM, 저장소, 양식, 스크린샷, 프레임워크 상태 등 웹 세션을 **로컬로** 기록하는 Chrome 매니페스트 V3 확장 프로그램입니다. 번들로 제공되는 종속성 없는 **MCP 서버** 및 **감사 CLI**를 사용하면 AI 에이전트가 해당 아카이브를 오프라인으로 검사하고 **37개 규칙 수동 보안 감사**를 실행할 수 있습니다.
 
 > **범위:** 귀하가 소유하고 있거나 명시적으로 테스트 승인을 받은 사이트에서만 사용하십시오. 이 도구는 수동적입니다. 요청을 재생하거나 어떤 것도 이용하지 않으며 제3자 계정에서 쿠키나 토큰을 수집/전송하지 않습니다. 감사 결과는 악용 가능성을 입증하지 않습니다. 수동으로 확인하세요.
 
@@ -30,7 +30,7 @@ BBTR Web Inspector는 네트워크 트래픽, DOM, 저장소, 양식, 스크린�
 - **새 Chrome 창에서 시작** — 기본 설정 옵션은 녹화가 시작될 때 새 Chrome 창을 열고 여기(또는 그 이상)에서 열린 HTTP(S) 탭이 자동으로 세션에 참여합니다.
 - **포괄적인 세션 캡처** — HTTP(S) 요청, 가져오기/XHR 본문 및 헤더, WebSocket/SSE 이벤트, HAR 1.2 내보내기, DOM/HTML 스냅샷, 양식 필드 및 제출, localStorage/sessionStorage, 쿠키 플래그(선택적 값 포함), IndexedDB, 캐시 저장소, OPFS, 서비스 워커, 웹 잠금, 성능, 콘솔 및 오류 로그, 스크린샷.
 - **프레임워크 가시성** — React, Vue 2/3 및 Angular 구성 요소 트리; `hookKinds`는 상태/참조/효과/콜백/메모를 분리합니다. Next.js 페이지 라우터 `#__NEXT_DATA__` 추출.
-- **29규칙 수동 보안 감사** — 클라이언트로의 비밀 유출, 브라우저에서 사용되는 LLM API 키, 혼합 콘텐츠, 누락된 SRI/CSP, 안전하지 않은 쿠키, 잘못된 CORS 구성, 정보 공개. 모든 증거는 가려져 있습니다. HTML, Markdown 또는 JSON으로 **20개 언어**로 보고서(영어 및 터키어로 전체 규칙 텍스트, 나머지 18개 언어에 대해서는 영어 규칙 설명이 포함된 현지화된 보고서 UI)
+- **37가지 규칙 수동 보안 감사** — 클라이언트로의 비밀 유출, 브라우저에서 사용되는 LLM API 키, 혼합 콘텐츠, SRI/CSP 누락, 안전하지 않거나 과도한 쿠키, CORS 구성 오류, 캐시 가능한 민감한 응답, 비밀번호 양식, 노출된 스택 추적 및 정보 공개. 모든 증거는 가려져 있습니다. HTML, Markdown 또는 JSON으로 **20개 언어**로 보고서(영어 및 터키어로 전체 규칙 텍스트, 나머지 18개 언어에 대해서는 영어 규칙 설명이 포함된 현지화된 보고서 UI)
 - **MCP 서버 및 코딩 에이전트 설정** — Node.js, stdio를 통한 JSON-RPC 2.0 이외의 종속성은 없습니다. 9개의 도구, 3개의 리소스, 2개의 프롬프트. `scripts/setup-mcp.mjs`는 Claude Code, Claude Desktop, Cursor, VS Code, Codex, Gemini CLI, Windsurf, Cline 및 Zed에 대한 준비된 구성을 인쇄하거나 작성합니다.
 - **로컬 및 투명** — 백엔드, 광고, 분석 또는 원격 측정이 없습니다. 기록은 브라우저 로컬 IndexedDB에 있습니다. 아카이브는 로컬 ZIP 파일로 내보내집니다.
 
@@ -148,13 +148,13 @@ node mcp/audit.mjs session.zip --format json --fail-on high   # exit code 2 when
 
 **언어:** 20개 언어 코드와 `en-US`, `tr-TR`, `pt-BR`, `zh-CN`, `de-DE`와 같은 로케일 별칭. 영어와 터키어에는 완전히 번역된 규칙 제목, 설명, 권장 사항 및 제한 사항이 포함됩니다. 다른 18개 언어는 보고서 제목, 테이블 헤더, 심각도 레이블, 요약 레이블 및 RTL 방향(아랍어, 페르시아어)을 현지화합니다. 규칙 설명 및 제한 사항은 영어로 대체됩니다. [docs/CLIENTS.md#languages](docs/CLIENTS.md#languages)를 참조하세요.
 
-**29개 규칙 그룹:**
+**37개 규칙 그룹:**
 
-- **비밀 및 LLM:** HTML의 비밀, 요청 헤더/본문, 응답 본문, URL, 저장소 값/키 및 프레임워크 상태. 브라우저 및 브라우저 측 LLM API 트래픽에서 사용되는 LLM 공급자 API 키입니다.
-- **헤더 및 브라우저 정책:** CORS `*` + 자격 증명, 취약/누락된 CSP, 누락된 보안 헤더, 누락된 SRI, `noopener`가 없는 `target="_blank"`, 서버 배너.
-- **전송 보안:** 혼합 콘텐츠(활성/수동/요청), HTTP 양식 대상, HTTP 페이지의 비밀번호 필드, 안전하지 않은 출처.
-- **쿠키:** Secure, HttpOnly, SameSite 및 `SameSite=None` 사용이 누락되었습니다.
-- **정보 공개:** 공개 소스 맵 및 `sourceMappingURL` 참조.
+- **비밀 및 LLM:** HTML의 비밀, 요청 헤더/본문, 응답 본문, URL, 저장소 값/키 및 프레임워크 상태. 브라우저 및 브라우저 측 LLM API 트래픽에서 사용되는 LLM 공급자 API 키. 수명이 길고 누락된 `exp` 또는 `alg=none` JWT.
+- **헤더 및 브라우저 정책:** CORS `*` + 자격 증명, CORS `null` 원본 + 자격 증명, `Cache-Control: no-store` 없이 캐시 가능한 민감한/인증된 응답, 약한/누락된 CSP, 누락된 보안 헤더, 누락된 SRI, `noopener` 없는 `target="_blank"`, 서버 배너.
+- **전송 보안:** 혼합 콘텐츠(활성/수동/요청), HTTP 양식 대상, HTTP 페이지의 비밀번호 필드, GET으로 제출된 자격 증명 필드, 교차 출처를 게시하는 비밀번호 양식, 안전하지 않은 출처.
+- **쿠키:** Secure, HttpOnly, SameSite, `SameSite=None`, 지나치게 광범위한 상위 도메인 범위 지정 및 `__Host-`/`__Secure-` 접두사 위반이 누락되었습니다.
+- **정보 공개:** 공개 소스 맵 및 `sourceMappingURL` 참조, 응답의 스택/SQL/디버그 오류, 중요한 파일 또는 백업 요청(`.env`, `.git`, 구성, 덤프).
 
 전체 규칙 목록은 `mcp/lib/audit.mjs` 내부의 `RULES`에 있으며 MCP 리소스 `bbtr://audit-rules`로도 노출됩니다. 모든 증거는 가려져 있습니다. 원시 비밀, 쿠키 및 토큰은 보고서에 기록되지 않습니다. HTML 보고서는 스크립트가 없고 이스케이프 처리되었으며 자체 포함되어 있으며 `Content-Security-Policy`로 보호됩니다.
 
@@ -191,7 +191,7 @@ node mcp/audit.mjs session.zip --format json --fail-on high   # exit code 2 when
 | `bbtr_storage` | `all`, `cookies`, `local`, `session`, `indexeddb`, `cache`, `opfs`, `service-workers`, `web-locks`, `inventory` | `includeValues: true`가 명시적으로 전달되지 않으면 값이 수정됩니다. |
 | `bbtr_forms` | 양식 필드 및 제출 | 기본적으로 수정된 값 |
 | `bbtr_framework` | React/Vue/Angular/Next 스냅샷 | `includeData`, `framework`, `limit` |
-| `bbtr_security_audit` | 29규칙 ​​패시브 감사(`json` / `md`, 20개 언어) | 증거는 항상 가려져 있습니다 |
+| `bbtr_security_audit` | 37규칙 패시브 감사(`json` / `md`, 20개 언어) | 증거는 항상 가려져 있습니다 |
 | `bbtr_export_report` | 오프라인 HTML + Markdown 보고서 파일 작성 | 추출된 아카이브 폴더 내부에 쓰기를 거부합니다 |
 
 **자원:** `bbtr://guide`, `bbtr://archive-format`, `bbtr://audit-rules`.

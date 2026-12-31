@@ -49,6 +49,11 @@ const RULES = {
     en: { title: "Secret-like value in framework state", description: "Captured React/Vue/Angular/Next.js state (props, hooks, store or __NEXT_DATA__) contains a credential pattern or sensitive assignment.", recommendation: "Do not serialize secrets into server-rendered state or client props; filter configuration on the server and pass only non-sensitive identifiers to components." },
     tr: { title: "Framework state içinde gizli anahtar benzeri değer", description: "Yakalanan React/Vue/Angular/Next.js state'i (props, hook'lar, store veya __NEXT_DATA__) kimlik bilgisi deseni ya da hassas atama içeriyor.", recommendation: "Gizli değerleri sunucu tarafı render edilen state veya istemci props'larına serileştirmeyin; yapılandırmayı sunucuda süzün ve bileşenlere yalnızca hassas olmayan kimlikleri aktarın." }
   },
+  "jwt-long-lived": {
+    severity: "medium", category: "secrets",
+    en: { title: "Long-lived JWT observed", description: "A captured JWT has no exp claim, declares an excessive lifetime (more than seven days) or uses alg=none. Missing or long expiries widen the replay window, and unsigned tokens can be forged if accepted.", recommendation: "Use short-lived signed access tokens (minutes), rotate them with refresh tokens, reject alg=none, and always validate exp, issuer and audience server-side." },
+    tr: { title: "Uzun ömürlü JWT gözlendi", description: "Yakalanan bir JWT'de exp talebi yok, aşırı uzun ömür (yedi günden fazla) bildiriliyor ya da alg=none kullanılıyor. Eksik veya uzun süreler tekrar oynatma penceresini genişletir; imzasız token'lar kabul edilirse taklit edilebilir.", recommendation: "Kısa ömürlü imzalı erişim token'ları (dakikalar) kullanın, bunları refresh token'larla döndürün, alg=none değerini reddedin ve exp, issuer ile audience değerlerini sunucu tarafında her zaman doğrulayın." }
+  },
   "client-side-llm-api-key": {
     severity: "high", category: "ai",
     en: { title: "LLM provider API key used from the browser", description: "The page called an AI/LLM provider endpoint directly with a browser-visible credential (Authorization/x-api-key header or key query parameter).", recommendation: "Proxy LLM calls through your backend, keep the provider key server-side, add per-user rate limits and abuse controls, and rotate the exposed key." },
@@ -59,10 +64,20 @@ const RULES = {
     en: { title: "Browser-side LLM API traffic observed", description: "The page talks to an AI/LLM provider directly from the browser. Prompts and model outputs are observable by the user and client-side scripts.", recommendation: "Treat prompts as public client data, never embed system secrets in prompts, and use a backend proxy when you need provider keys, moderation, quotas or logging." },
     tr: { title: "Tarayıcıdan LLM API trafiği gözlendi", description: "Sayfa bir yapay zeka/LLM sağlayıcısıyla doğrudan tarayıcıdan konuşuyor. Prompt'lar ve model çıktıları kullanıcı ve istemci script'leri tarafından gözlenebilir.", recommendation: "Prompt'ları herkese açık istemci verisi olarak kabul edin, prompt'lara sistem sırları gömmeyin; sağlayıcı anahtarı, moderasyon, kota veya log gerekiyorsa backend proxy kullanın." }
   },
+  "sensitive-response-cacheable": {
+    severity: "medium", category: "headers",
+    en: { title: "Sensitive response is cacheable", description: "A response carrying credentials or tokens (or answering an authenticated request) lacks Cache-Control: no-store, or explicitly allows public or long-lived caching. Shared caches or browser history can retain sensitive data.", recommendation: "Send Cache-Control: no-store (and Pragma: no-cache for legacy clients) on authenticated, token-bearing and personal-data responses; avoid public or long max-age caching for them." },
+    tr: { title: "Hassas yanıt önbelleğe alınabilir", description: "Kimlik bilgisi veya token taşıyan (ya da kimlik doğrulamalı bir isteğe yanıt veren) bir yanıtta Cache-Control: no-store yok ya da açıkça public veya uzun ömürlü önbellekleme izin veriliyor. Paylaşılan önbellekler veya tarayıcı geçmişi hassas verileri tutabilir.", recommendation: "Kimlik doğrulamalı, token taşıyan ve kişisel veri içeren yanıtlarda Cache-Control: no-store (eski istemciler için Pragma: no-cache) gönderin; bu yanıtlar için public veya uzun max-age önbelleklemeden kaçının." }
+  },
   "cors-wildcard-credentials": {
     severity: "high", category: "headers",
     en: { title: "CORS allows any origin with credentials", description: "A response combined Access-Control-Allow-Origin: * with Access-Control-Allow-Credentials: true. Browsers normally reject this combination, but it signals a broken CORS design and may work through misconfigured proxies.", recommendation: "Reflect only explicitly allow-listed origins and never use '*' together with credentials; validate Origin server-side." },
     tr: { title: "CORS kimlik bilgileriyle her kaynağa açık", description: "Bir yanıt Access-Control-Allow-Origin: * ile Access-Control-Allow-Credentials: true değerlerini birleştiriyor. Tarayıcılar bu birleşimi normalde reddeder; ancak hatalı CORS tasarımına işaret eder ve yanlış yapılandırılmış proxy'lerde çalışabilir.", recommendation: "Yalnızca açıkça izin verilen kaynakları yansıtın, '*' ile credentials değerini asla birlikte kullanmayın; Origin'i sunucu tarafında doğrulayın." }
+  },
+  "cors-null-origin-credentials": {
+    severity: "high", category: "headers",
+    en: { title: "CORS trusts the null origin with credentials", description: "A response set Access-Control-Allow-Origin: null together with Access-Control-Allow-Credentials: true. Sandboxed iframes, data: URLs and file: contexts can present the null origin and may read credentialed responses if the browser honors it.", recommendation: "Never allow the null origin with credentials; reflect only explicit allow-listed origins and validate Origin server-side before enabling credentials." },
+    tr: { title: "CORS kimlik bilgileriyle null kaynağına güveniyor", description: "Bir yanıt Access-Control-Allow-Origin: null ile Access-Control-Allow-Credentials: true değerlerini birlikte gönderdi. Sandbox'lı iframe'ler, data: URL'leri ve file: bağlamları null kaynağı olarak görünebilir ve tarayıcı kabul ederse kimlik bilgisi içeren yanıtları okuyabilir.", recommendation: "null kaynağına kimlik bilgileriyle asla izin vermeyin; yalnızca açıkça izin listesindeki kaynakları yansıtın ve credentials etkinleştirmeden önce Origin'i sunucu tarafında doğrulayın." }
   },
   "mixed-content": {
     severity: "high", category: "transport",
@@ -83,6 +98,16 @@ const RULES = {
     severity: "high", category: "transport",
     en: { title: "Form submits over plain HTTP", description: "A form on the page posts to an http:// action, exposing all fields (including credentials) in cleartext.", recommendation: "Change the form action to HTTPS and enforce HSTS on the destination." },
     tr: { title: "Form düz HTTP'ye gönderiliyor", description: "Sayfadaki bir form http:// adresine gönderim yapıyor; tüm alanlar (kimlik bilgileri dahil) açık metin olarak taşınıyor.", recommendation: "Form action adresini HTTPS yapın ve hedefte HSTS zorunlu kılın." }
+  },
+  "password-form-get": {
+    severity: "high", category: "transport",
+    en: { title: "Password or token field submitted with GET", description: "A form or captured submission uses the GET method while containing password, token, OTP or payment-card fields. Browsers place GET form values in the URL, exposing them in history, logs, referrers and monitoring tools.", recommendation: "Use method=post (over HTTPS) for any form with credentials, tokens, OTP codes or payment data; never place such fields in query parameters." },
+    tr: { title: "Şifre veya token alanı GET ile gönderiliyor", description: "Bir form veya yakalanan gönderim, şifre, token, OTP ya da ödeme kartı alanları içerirken GET yöntemini kullanıyor. Tarayıcılar GET form değerlerini URL'ye ekler; bu değerler geçmişte, loglarda, referrer'larda ve izleme araçlarında açığa çıkar.", recommendation: "Kimlik bilgisi, token, OTP kodu veya ödeme verisi içeren tüm formlarda (HTTPS üzerinden) method=post kullanın; bu tür alanları sorgu parametrelerine asla koymayın." }
+  },
+  "cross-origin-password-form": {
+    severity: "high", category: "transport",
+    en: { title: "Password form posts to a cross-origin destination", description: "A form containing a password field targets a different origin than the page. Users cannot verify where their credentials are sent, and a compromised or third-party destination receives them directly.", recommendation: "Post authentication forms to your own origin over HTTPS (or an explicitly trusted identity provider with a documented flow); avoid third-party or mixed origins for credential submission." },
+    tr: { title: "Şifre formu farklı bir kaynağa gönderiyor", description: "Şifre alanı içeren bir form, sayfadan farklı bir kaynağı hedefliyor. Kullanıcılar kimlik bilgilerinin nereye gönderildiğini doğrulayamaz ve ele geçirilmiş ya da üçüncü taraf bir hedef bunları doğrudan alır.", recommendation: "Kimlik doğrulama formlarını HTTPS üzerinden kendi kaynağınıza (veya belgelenmiş akışa sahip, açıkça güvenilen bir kimlik sağlayıcıya) gönderin; kimlik bilgisi gönderimi için üçüncü taraf veya karma kaynaklardan kaçının." }
   },
   "password-form-over-http": {
     severity: "high", category: "transport",
@@ -139,6 +164,11 @@ const RULES = {
     en: { title: "Cookie with SameSite=None", description: "A captured cookie uses SameSite=None and is therefore sent in cross-site contexts; it must be Secure and minimal.", recommendation: "Confirm cross-site use is required, keep SameSite=None cookies Secure and narrowly scoped, and prefer partitioned cookies (Partitioned; Secure)." },
     tr: { title: "SameSite=None çerez", description: "Yakalanan çerez SameSite=None kullanıyor ve bu yüzden çapraz site bağlamlarında gönderiliyor; Secure olmalı ve kapsamı dar tutulmalı.", recommendation: "Çapraz site kullanımının gerekli olduğunu doğrulayın, SameSite=None çerezleri Secure ve dar kapsamlı tutun, mümkünse bölümlenmiş çerezleri (Partitioned; Secure) tercih edin." }
   },
+  "cookie-overbroad-domain": {
+    severity: "medium", category: "cookies",
+    en: { title: "Cookie scoped too broadly or with invalid prefix", description: "A cookie is scoped to a parent domain shared with sibling/subdomains, or a __Host-/__Secure- prefixed cookie violates its strict rules (Secure, host-only and Path=/ for __Host-). A compromised subdomain can receive or overwrite the cookie.", recommendation: "Use host-only cookies without a Domain attribute where possible, set Secure (and Path=/ for __Host-) and keep sensitive cookies on the narrowest host; remove Domain when sharing is unnecessary." },
+    tr: { title: "Çerez çok geniş kapsamlı veya öneki geçersiz", description: "Bir çerez kardeş/alt alan adlarıyla paylaşılan üst alan adına kapsamlandırılmış ya da __Host-/__Secure- önekli bir çerez katı kurallarını ihlal ediyor (__Host- için Secure, host-only ve Path=/). Ele geçirilmiş bir alt alan adı çerezi alabilir veya değiştirebilir.", recommendation: "Mümkün olduğunda Domain özniteliği olmadan host-only çerezler kullanın, Secure (ve __Host- için Path=/) ayarlayın ve hassas çerezleri en dar ana bilgisayarda tutun; paylaşım gerekmiyorsa Domain'i kaldırın." }
+  },
   "source-map-exposed": {
     severity: "medium", category: "info-disclosure",
     en: { title: "Source map requested or captured", description: "A .map file request was observed. Public source maps can expose original source code, comments, internal endpoints and occasionally secrets.", recommendation: "Do not publish production source maps publicly (use hidden-source-map + private upload to error tracking), or restrict .map files by auth/IP." },
@@ -148,6 +178,16 @@ const RULES = {
     severity: "low", category: "info-disclosure",
     en: { title: "sourceMappingURL reference in JavaScript", description: "A captured JavaScript body references a source map. Even if not fetched during the recording, the map may be publicly reachable.", recommendation: "Check whether the referenced map is publicly accessible and remove sourceMappingURL comments from production bundles if sources should stay private." },
     tr: { title: "JavaScript içinde sourceMappingURL referansı", description: "Yakalanan JavaScript gövdesi bir source map'e referans veriyor. Kayıt sırasında istenmemiş olsa bile map herkese açık erişilebilir olabilir.", recommendation: "Referans verilen map'in herkese açık olup olmadığını kontrol edin ve kaynaklar gizli kalacaksa üretim paketlerinden sourceMappingURL yorumlarını kaldırın." }
+  },
+  "stack-trace-exposed": {
+    severity: "medium", category: "info-disclosure",
+    en: { title: "Stack trace or debug error exposed in response", description: "A captured response body contains a stack trace, SQL error or framework debug output. These reveal file paths, library versions, query structure and internal implementation details.", recommendation: "Return generic error messages to clients, log detailed exceptions server-side and disable debug/verbose error pages in production." },
+    tr: { title: "Yanıtta yığın izi veya hata ayıklama hatası açığa çıkmış", description: "Yakalanan bir yanıt gövdesi yığın izi, SQL hatası veya framework hata ayıklama çıktısı içeriyor. Bunlar dosya yollarını, kütüphane sürümlerini, sorgu yapısını ve iç uygulama ayrıntılarını açığa çıkarır.", recommendation: "İstemcilere genel hata mesajları döndürün, ayrıntılı istisnaları sunucu tarafında loglayın ve üretimde hata ayıklama/ayrıntılı hata sayfalarını kapatın." }
+  },
+  "sensitive-file-requested": {
+    severity: "medium", category: "info-disclosure",
+    en: { title: "Sensitive file or backup requested", description: "A captured request targets a sensitive file or backup path such as .env, .git/HEAD, config.json, swagger.json or an archive/SQL dump. If the server returns 200, the file may be publicly exposed.", recommendation: "Block access to dotfiles, VCS metadata, backups, database dumps and internal API specs at the web server/CDN; move secrets to environment variables and verify the exposed path is not reachable." },
+    tr: { title: "Hassas dosya veya yedek istendi", description: "Yakalanan bir istek .env, .git/HEAD, config.json, swagger.json ya da arşiv/SQL dökümü gibi hassas bir dosya veya yedek yolunu hedefliyor. Sunucu 200 döndürüyorsa dosya herkese açık olabilir.", recommendation: "Web sunucusu/CDN düzeyinde nokta dosyalarına, VCS meta verisine, yedeklere, veritabanı dökümlerine ve iç API belirtimlerine erişimi engelleyin; gizli değerleri ortam değişkenlerine taşıyın ve açığa çıkan yolun erişilemez olduğunu doğrulayın." }
   },
   "server-banner": {
     severity: "info", category: "info-disclosure",
@@ -229,11 +269,161 @@ const SECRET_PATTERNS = [
   { name: "slack-token", re: /\bxox[abprs]-[A-Za-z0-9-]{10,}\b/g },
   { name: "stripe-secret-key", re: /\b(?:sk|rk)_(?:live|test)_[A-Za-z0-9]{16,}\b/g },
   { name: "openai-anthropic-key", re: /\bsk-(?:proj-|ant-|live-|test-)?[A-Za-z0-9_-]{20,}\b/g },
-  { name: "jwt", re: /\beyJ[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}\b/g },
+  { name: "jwt", re: /\beyJ[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]*/g },
   { name: "generic-secret-assignment", re: /(?:api[_-]?key|client[_-]?secret|secret[_-]?key|access[_-]?token|refresh[_-]?token|auth[_-]?token|password|passwd|private[_-]?key)["']?\s*[:=]\s*["']?([A-Za-z0-9_\-./+=]{8,})/gi, group: 1 }
 ];
 
 const PLACEHOLDER_RE = /^(?:your[_-]?|example|changeme|placeholder|redacted|masked|undefined|null|true|false|process\.env|import\.meta|xxxx|\*{4}|•|\[masked)/i;
+
+function scrubSecrets(text) {
+  let out = String(text ?? "");
+  for (const p of SECRET_PATTERNS) {
+    p.re.lastIndex = 0;
+    out = out.replace(p.re, (match, group1) => {
+      const secret = p.group ? group1 : match;
+      if (!secret || secret.length < 8) return match;
+      if (p.name === "generic-secret-assignment" && PLACEHOLDER_RE.test(secret)) return match;
+      return p.group ? match.replace(secret, maskValue(secret)) : maskValue(secret);
+    });
+    p.re.lastIndex = 0;
+  }
+  return out;
+}
+
+const JWT_RE = /\beyJ[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]*/g;
+const LONG_JWT_SECONDS = 7 * 24 * 60 * 60;
+
+function decodeJwtPart(part) {
+  try {
+    return JSON.parse(Buffer.from(part, "base64url").toString("utf8"));
+  } catch {
+    return null;
+  }
+}
+
+function scanJwtText(text, add, location) {
+  if (typeof text !== "string" || !text) return;
+  JWT_RE.lastIndex = 0;
+  let m, count = 0;
+  const now = Math.floor(Date.now() / 1000);
+  while ((m = JWT_RE.exec(text)) && count < 20) {
+    const token = m[0];
+    const parts = token.split(".");
+    const header = decodeJwtPart(parts[0]);
+    const payload = decodeJwtPart(parts[1]);
+    if (!header || typeof header !== "object" || !payload || typeof payload !== "object") continue;
+    const alg = typeof header.alg === "string" ? header.alg : "";
+    const reasons = [];
+    if (!alg || /^none$/i.test(alg)) reasons.push(alg ? "alg-none" : "missing-alg");
+    const expNum = Number(payload.exp);
+    const hasExp = payload.exp !== undefined && payload.exp !== null && Number.isFinite(expNum);
+    if (!hasExp) reasons.push("missing-exp");
+    else if (expNum - now > LONG_JWT_SECONDS) reasons.push("long-lived");
+    if (!reasons.length) continue;
+    const expText = hasExp ? new Date(expNum * 1000).toISOString() : "missing";
+    add("jwt-long-lived", location, `token=${maskValue(token)} alg=${cleanText(alg || "missing", 20)} exp=${expText} reason=${reasons.join(",")}`);
+    count++;
+  }
+  JWT_RE.lastIndex = 0;
+}
+
+const CREDENTIAL_WORDS = new Set(["password", "passwd", "pwd", "pass", "passphrase", "passcode", "token", "secret", "apikey", "otp", "totp", "mfa", "cvv", "cvc", "csc"]);
+const PASSWORD_WORDS = new Set(["password", "passwd", "pwd", "pass", "passphrase", "passcode"]);
+const CREDENTIAL_SUFFIX_RE = /(?:password|passwd|pwd|passphrase|passcode|token|secret|apikey|otp|totp|mfa|cvv|cvc|csc|creditcard|cardnumber|ccnumber|ccnum|securitycode|cardsecuritycode)$/;
+const PASSWORD_SUFFIX_RE = /(?:password|passwd|pwd|passphrase|passcode)$/;
+
+function fieldWords(field, includePlaceholder) {
+  const parts = [field.name, field.id, field.autocomplete];
+  if (includePlaceholder) parts.push(field.placeholder);
+  return parts.filter(Boolean).join(" ")
+    .replace(/([a-z0-9])([A-Z])/g, "$1 $2")
+    .toLowerCase()
+    .split(/[^a-z]+/)
+    .filter(Boolean);
+}
+
+function wordsContainSequence(words, seq) {
+  outer: for (let i = 0; i + seq.length <= words.length; i++) {
+    for (let j = 0; j < seq.length; j++) if (words[i + j] !== seq[j]) continue outer;
+    return true;
+  }
+  return false;
+}
+
+function fieldLabel(field) {
+  if (!field || typeof field !== "object") return "";
+  return cleanText(field.name || field.id || field.selector || field.type || "field", 40);
+}
+
+function isCredentialField(field) {
+  if (!field || typeof field !== "object") return false;
+  const type = String(field.type || "").toLowerCase();
+  if (type === "password") return true;
+  if (type === "hidden") return false;
+  const words = fieldWords(field, true);
+  if (words.some((w) => CREDENTIAL_WORDS.has(w))) return true;
+  if (CREDENTIAL_SUFFIX_RE.test(words.join(""))) return true;
+  return wordsContainSequence(words, ["api", "key"]) ||
+    wordsContainSequence(words, ["credit", "card"]) ||
+    wordsContainSequence(words, ["card", "number"]) ||
+    wordsContainSequence(words, ["cc", "number"]) ||
+    wordsContainSequence(words, ["cc", "num"]) ||
+    wordsContainSequence(words, ["one", "time", "code"]) ||
+    wordsContainSequence(words, ["one", "time", "password"]);
+}
+
+function isPasswordField(field) {
+  if (!field || typeof field !== "object") return false;
+  if (String(field.type || "").toLowerCase() === "password") return true;
+  const words = fieldWords(field, false);
+  if (words.some((w) => PASSWORD_WORDS.has(w))) return true;
+  return PASSWORD_SUFFIX_RE.test(words.join(""));
+}
+
+const STACK_TRACE_PATTERNS = [
+  { kind: "sql-error", re: /\bSQLSTATE\[[0-9A-Z]{5}\]|SQL syntax|(?:PostgreSQL|pg_query|SQLite3?::|sqlite3\.OperationalError|ORA-\d{5}|Microsoft OLE DB Provider for SQL Server|MySqlException|mysqli_sql_exception)/i },
+  { kind: "python-traceback", re: /Traceback \(most recent call last\):|(?:^|\n)\s*File "[^"]+", line \d+, in / },
+  { kind: "dotnet-exception", re: /\b(?:System|Microsoft)\.[A-Za-z0-9_.]+Exception\b|\b(?:NullReferenceException|SqlException|InvalidOperationException|ArgumentException)\b|(?:^|\n)\s+at [A-Za-z0-9_.<>`]+\([^)]*\) in [^\n]+:line \d+/ },
+  { kind: "php-error", re: /\b(?:Fatal error|Parse error):\s|Uncaught (?:Exception|Error):|Whoops, looks like something went wrong|Symfony\\Component\\/i },
+  { kind: "java-stacktrace", re: /\bjava\.[a-z0-9_.]+Exception\b|(?:^|\n)\s+at [a-z0-9_.]+\.[A-Za-z0-9_$]+\([A-Za-z0-9_$]+\.java:\d+\)/ },
+  { kind: "node-stacktrace", re: /\n\s+at\s+(?:[A-Za-z0-9_.<>$]+\s+\()?(?:[^)\n]+):\d+:\d+\)?\s*(?:\n|$)|\bat Object\.<anonymous>/ },
+  { kind: "framework-debug", re: /\b(?:Whoops|Ignition|Symfony\\Component\\|DEBUG\s*=\s*True|APP_DEBUG\s*=\s*true)\b|(?:^|\n)\s*(?:Fatal error|Warning):\s[^\n]+ on line \d+/i },
+  { kind: "runtime-error", re: /\b(?:TypeError|ReferenceError|RangeError|SyntaxError): [^\n]{0,120}\s+at [^\n]+/ }
+];
+
+function sensitiveFilePath(u) {
+  if (!u) return null;
+  let path = u.pathname || "";
+  try { path = decodeURIComponent(path); } catch {}
+  path = path.toLowerCase();
+  const segments = path.split("/").filter(Boolean);
+  const base = segments.at(-1) || "";
+  if (segments.includes(".git")) return ".git";
+  if (segments.includes(".svn") || segments.includes(".hg")) return "vcs-metadata";
+  if (segments.includes(".aws") || segments.includes(".ssh")) return "credential-store";
+  if (base === ".ds_store") return ".DS_Store";
+  if (/^\.env(?:\..+)?$/.test(base)) return ".env";
+  if (/^(?:config|configuration|settings|appsettings)\.(?:json|ya?ml|xml|ini)$/.test(base)) return base;
+  if (/^(?:swagger|openapi)\.(?:json|ya?ml)$/.test(base)) return base;
+  if (/^(?:backup|db|database|dump|data|site|www)(?:[-_.][a-z0-9]+)*\.(?:zip|tar|gz|tgz|sql|bak|7z|rar)$/.test(base)) return base;
+  if (/\.(?:sql|bak|old|orig|swp|save)$/.test(base)) return base;
+  if (["phpinfo.php", "server-status", "server-info", "web.config"].includes(base) || /^wp-config\.php\.(?:bak|old|save)$/.test(base)) return base;
+  return null;
+}
+
+function hasSensitiveResponseBody(text) {
+  if (typeof text !== "string" || !text) return false;
+  if (JWT_RE.test(text)) { JWT_RE.lastIndex = 0; return true; }
+  JWT_RE.lastIndex = 0;
+  for (const p of SECRET_PATTERNS) {
+    p.re.lastIndex = 0;
+    if (p.re.test(text)) { p.re.lastIndex = 0; return true; }
+    p.re.lastIndex = 0;
+  }
+  if (/["'](?:access[_-]?token|refresh[_-]?token|id[_-]?token|token|password|passwd|pwd|api[_-]?key|client[_-]?secret|secret[_-]?key|session[_-]?id|session|authorization)["']\s*:/i.test(text)) return true;
+  if (/(?:^|[?&])(?:access_token|refresh_token|id_token|token|password|passwd|pwd|api_key|apikey|sessionid|session_id)=/i.test(text)) return true;
+  return false;
+}
 
 function scanSecretText(text, add, rule, location, limit = 40) {
   if (typeof text !== "string" || !text) return;
@@ -291,7 +481,7 @@ function parseSetCookies(headers) {
       const first = pieces.shift() || "";
       const eq = first.indexOf("=");
       if (eq <= 0) continue;
-      const attrs = { secure: false, httpOnly: false, sameSite: null };
+      const attrs = { secure: false, httpOnly: false, sameSite: null, domain: "", path: "", hasDomain: false };
       for (const rawAttr of pieces) {
         const [rawName, ...rest] = rawAttr.trim().split("=");
         const an = rawName.toLowerCase();
@@ -299,8 +489,10 @@ function parseSetCookies(headers) {
         if (an === "secure") attrs.secure = true;
         else if (an === "httponly") attrs.httpOnly = true;
         else if (an === "samesite") attrs.sameSite = av.toLowerCase();
+        else if (an === "domain" && av) { attrs.domain = av.replace(/^\./, "").toLowerCase(); attrs.hasDomain = true; }
+        else if (an === "path" && av) attrs.path = av;
       }
-      out.push({ name: first.slice(0, eq).trim(), ...attrs });
+      out.push({ name: first.slice(0, eq).trim(), ...attrs, hostOnly: !attrs.hasDomain });
     }
   }
   return out;
@@ -349,13 +541,16 @@ export function auditArchive(archive, opts = {}) {
   const originHostKey = primaryUrl ? hostKey(primaryUrl.hostname) : null;
 
   const collected = new Map();
-  const add = (rule, location, detail) => {
+  const add = (rule, location, detail, severityOverride) => {
     const meta = RULES[rule];
     if (!meta) throw new Error(`Unknown audit rule: ${rule}`);
     let bucket = collected.get(rule);
     if (!bucket) {
       bucket = { keys: new Set(), items: [] };
       collected.set(rule, bucket);
+    }
+    if (severityOverride && SEVERITIES.includes(severityOverride) && SEV_RANK[severityOverride] < SEV_RANK[bucket.severity || meta.severity]) {
+      bucket.severity = severityOverride;
     }
     const loc = cleanText(location, 160);
     const det = cleanText(detail, 260);
@@ -396,12 +591,34 @@ export function auditArchive(archive, opts = {}) {
     }
   };
 
-  const observeCookie = (c, source) => {
+  const observeCookie = (c, source, contextHost) => {
     if (!c || typeof c !== "object" || !c.name) return;
+    const rawName = String(c.name);
     const name = cleanText(c.name, 80);
     cookieNames.add(name);
-    const domain = cleanText(c.domain || (primaryUrl ? primaryUrl.hostname : ""), 80);
+    const rawDomain = typeof c.domain === "string" ? c.domain.trim() : "";
+    const host = String(contextHost || (primaryUrl ? primaryUrl.hostname : "")).toLowerCase();
+    const normalizedDomain = rawDomain.replace(/^\./, "").toLowerCase();
+    const domain = cleanText(rawDomain || host || "", 80);
     const key = name + "|" + domain;
+    if (typeof c.value === "string") scanJwtText(c.value, add, `cookie:"${name}"`);
+    const hasDomainAttr = c.hostOnly === false || (typeof c.hostOnly !== "boolean" && (c.hasDomain === true || rawDomain.startsWith(".") || (!!host && !!normalizedDomain && normalizedDomain !== host)));
+    const overbroadReasons = [];
+    if (host && normalizedDomain && normalizedDomain !== host && host.endsWith("." + normalizedDomain)) overbroadReasons.push("parent-domain");
+    if (rawName.startsWith("__Host-")) {
+      if (c.secure !== true) overbroadReasons.push("__Host- missing Secure");
+      if (String(c.path || "/") !== "/") overbroadReasons.push("__Host- invalid Path");
+      if (hasDomainAttr) overbroadReasons.push("__Host- has Domain attribute");
+    } else if (rawName.startsWith("__Secure-") && c.secure !== true) {
+      overbroadReasons.push("__Secure- missing Secure");
+    }
+    if (overbroadReasons.length) {
+      const rk = "overbroad|" + key;
+      if (!seenCookieRules.has(rk)) {
+        seenCookieRules.add(rk);
+        add("cookie-overbroad-domain", source, `cookie="${name}" domain=${cleanText(normalizedDomain || domain, 80)} reason=${overbroadReasons.join(", ")}`);
+      }
+    }
     if (c.secure !== true) {
       const rk = "secure|" + key;
       if (!seenCookieRules.has(rk)) { seenCookieRules.add(rk); add("cookie-no-secure", source, `cookie="${name}" domain=${domain} secure=false`); }
@@ -441,7 +658,10 @@ export function auditArchive(archive, opts = {}) {
     if (acao === "*" && /^true$/i.test(acac)) {
       add("cors-wildcard-credentials", urlLabel, "Access-Control-Allow-Origin=* with Access-Control-Allow-Credentials=true");
     }
-    for (const c of parseSetCookies(headers)) observeCookie({ ...c, domain: u?.hostname || "" }, "set-cookie");
+    if (acao.toLowerCase() === "null" && /^true$/i.test(acac)) {
+      add("cors-null-origin-credentials", urlLabel, "Access-Control-Allow-Origin=null with Access-Control-Allow-Credentials=true");
+    }
+    for (const c of parseSetCookies(headers)) observeCookie({ ...c, domain: c.domain || u?.hostname || "", hostOnly: c.hasDomain ? false : true }, "set-cookie", u?.hostname);
     for (const [name, value] of headerEntries(headers)) {
       const lname = name.toLowerCase();
       if ((lname === "server" || lname === "x-powered-by") && value.trim()) {
@@ -510,6 +730,7 @@ export function auditArchive(archive, opts = {}) {
     const baseHref = pageU ? pageU.href : pageOrigin?.href || "https://invalid.local/";
     const loc = "html:" + safeLocation(pageU);
     scanSecretText(html, add, "secret-in-html", loc);
+    scanJwtText(html, add, loc);
 
     let cspFound = false, hasPassword = false, tagCount = 0;
     const tagRe = /<([a-zA-Z][a-zA-Z0-9:-]*)\b([^>]*)>/g;
@@ -567,6 +788,33 @@ export function auditArchive(archive, opts = {}) {
         if (!integrity) add("missing-sri", loc, `<${tag}> cross-origin source=${safeLocation(u)} has no integrity attribute`);
       }
     }
+    const formRe = /<form\b([^>]*)>([\s\S]*?)<\/form>/gi;
+    let formMatch, formGuard = 0;
+    while ((formMatch = formRe.exec(html)) && formGuard++ < 200) {
+      const formAttrs = parseAttrs(formMatch[1] || "");
+      const method = String(formAttrs.method || "get").trim().toLowerCase();
+      const actionRaw = String(formAttrs.action || "").trim();
+      const actionU = actionRaw ? parseUrl(actionRaw, baseHref) : pageU;
+      const fields = [];
+      const fieldRe = /<(?:input|textarea|select)\b([^>]*)>/gi;
+      let fieldMatch, fieldGuard = 0;
+      while ((fieldMatch = fieldRe.exec(formMatch[2] || "")) && fieldGuard++ < 300) {
+        const a = parseAttrs(fieldMatch[1] || "");
+        const type = String(a.type || "").toLowerCase();
+        if (type === "hidden") continue;
+        fields.push({ tag: "input", type, name: a.name, id: a.id, autocomplete: a.autocomplete, placeholder: a.placeholder });
+      }
+      const credentialFields = fields.filter(isCredentialField);
+      const passwordFields = fields.filter(isPasswordField);
+      const fieldNames = credentialFields.slice(0, 5).map(fieldLabel).filter(Boolean).join(",");
+      if (credentialFields.length && method === "get") {
+        const actionLabel = actionRaw && actionU ? safeLocation(actionU) : "(current URL)";
+        add("password-form-get", loc, `form method=get action=${cleanText(actionLabel, 120)} fields=${fieldNames || "credential-field"}`);
+      }
+      if (passwordFields.length && actionU && pageOrigin && ["http:", "https:"].includes(actionU.protocol) && actionU.origin !== pageOrigin.origin) {
+        add("cross-origin-password-form", loc, `form action=${cleanText(safeLocation(actionU), 120)} pageOrigin=${pageOrigin.origin} method=${method || "get"}`);
+      }
+    }
     if (!cspFound) add("missing-csp", loc, "no <meta http-equiv=\"Content-Security-Policy\"> found in HTML snapshot");
     if (pageIsHttp && hasPassword) add("password-form-over-http", loc, "password input on http:// page");
   };
@@ -590,9 +838,27 @@ export function auditArchive(archive, opts = {}) {
         let text = typeof v === "string" ? v : "";
         if (!text) { try { text = JSON.stringify(v); } catch { text = ""; } }
         if (!text) continue;
-        scanSecretText(typeof text === "string" ? text.slice(0, 200000) : "", add, "secret-in-storage-value", `${storeName}:${loc}:${cleanText(k, 50)}`, 20);
+        const storageLoc = `${storeName}:${loc}:${cleanText(k, 50)}`;
+        scanSecretText(typeof text === "string" ? text.slice(0, 200000) : "", add, "secret-in-storage-value", storageLoc, 20);
+        scanJwtText(typeof text === "string" ? text.slice(0, 200000) : "", add, storageLoc);
       }
     }
+  };
+
+  const sensitiveFileRequests = new Map();
+  const noteSensitiveFile = (u, method, status, source) => {
+    const file = sensitiveFilePath(u);
+    if (!file) return;
+    const m = cleanText(String(method || "GET").toUpperCase(), 12);
+    const key = m + " " + u.origin + u.pathname;
+    const statusNum = Number(status);
+    const st = Number.isFinite(statusNum) && statusNum > 0 ? statusNum : null;
+    const prev = sensitiveFileRequests.get(key);
+    if (!prev) {
+      sensitiveFileRequests.set(key, { u, file, method: m, status: st, source });
+      return;
+    }
+    if (st !== null) { prev.status = st; prev.source = source; }
   };
 
   const scanExchange = (e, d) => {
@@ -601,21 +867,57 @@ export function auditArchive(archive, opts = {}) {
     if (u) noteDomain(u);
     const method = cleanText(String(d.method || "GET").toUpperCase(), 12);
     const label = `exchange ${method} ${safeLocation(u)}`;
+    if (u) noteSensitiveFile(u, method, d.status, "exchange");
     if (pageHttps && u && (u.protocol === "http:" || u.protocol === "ws:")) {
       add("mixed-content-request", label, `target protocol=${u.protocol}`);
     }
     scanUrlSecrets(u, label);
+    scanJwtText(d.url || "", add, label);
     scanHeaders(d.requestHeaders, label, u, "request");
     scanHeaders(d.responseHeaders, label, u, "response");
+    for (const [name, value] of [...headerEntries(d.requestHeaders), ...headerEntries(d.responseHeaders)]) {
+      scanJwtText(String(value || ""), add, `${label} header=${cleanText(name, 40)}`);
+    }
     const reqBody = typeof d.requestBody === "string" ? d.requestBody : "";
     if (reqBody) {
       scanSecretText(reqBody.slice(0, 300000), add, "secret-in-request-body", label);
       scanStructuredSensitiveKeys(reqBody, "secret-in-request-body", label);
+      scanJwtText(reqBody.slice(0, 300000), add, label);
     }
     const resBody = typeof d.responseBody === "string" ? d.responseBody : "";
     if (resBody) {
       scanSecretText(resBody.slice(0, 300000), add, "secret-in-response-body", label);
+      scanJwtText(resBody.slice(0, 300000), add, label);
       if (/sourceMappingURL=/i.test(resBody)) add("source-map-reference", label, "response body contains sourceMappingURL");
+      for (const { kind, re } of STACK_TRACE_PATTERNS) {
+        const match = re.exec(resBody.slice(0, 300000));
+        if (match) {
+          add("stack-trace-exposed", label, `pattern=${kind} status=${d.status ?? "unknown"} snippet=${cleanText(scrubSecrets(match[0]), 120)}`);
+          break;
+        }
+      }
+    }
+    const reqHasCredential = headerEntries(d.requestHeaders).some(([k, v]) => SENSITIVE_HEADER_RE.test(k) && String(v ?? "").trim().length > 0);
+    let reqHasQueryCredential = false;
+    try {
+      for (const [k, v] of u?.searchParams || []) if (SENSITIVE_PARAM_RE.test(k) && v) reqHasQueryCredential = true;
+    } catch {}
+    const resHasSetCookie = parseSetCookies(d.responseHeaders).length > 0;
+    const resHasSensitiveBody = hasSensitiveResponseBody(resBody);
+    if (reqHasCredential || reqHasQueryCredential || resHasSetCookie || resHasSensitiveBody) {
+      const cacheControl = headerGet(d.responseHeaders, "cache-control");
+      const lc = cacheControl.toLowerCase();
+      const noStore = /\bno-store\b/.test(lc);
+      const publicCache = /\bpublic\b/.test(lc);
+      const maxAgeMatch = /\b(?:s-maxage|max-age)\s*=\s*(\d+)/i.exec(lc);
+      const maxAge = maxAgeMatch ? Number(maxAgeMatch[1]) : 0;
+      if (!noStore || publicCache || maxAge > 0) {
+        const reasons = [];
+        if (!noStore) reasons.push("missing-no-store");
+        if (publicCache) reasons.push("public");
+        if (maxAge > 0) reasons.push("max-age");
+        add("sensitive-response-cacheable", label, `cache-control=${cleanText(cacheControl || "(missing)", 120)} reason=${reasons.join(",")}`);
+      }
     }
     if (u && isLlmHost(u.hostname)) {
       const hasAuthHeader = headerEntries(d.requestHeaders).some(([k, v]) => /^(?:authorization|x-api-key|api-key|x-goog-api-key|x-auth-token)$/i.test(k) && String(v || "").trim().length > 0);
@@ -641,6 +943,7 @@ export function auditArchive(archive, opts = {}) {
         if (u) {
           noteDomain(u);
           scanUrlSecrets(u, `network:${e.kind}`);
+          noteSensitiveFile(u, d.method || "GET", d.status, `network:${e.kind}`);
           const label = `network:${e.kind} ${String(d.method || "GET").toUpperCase()} ${safeLocation(u)}`;
           if (pageHttps && (u.protocol === "http:" || u.protocol === "ws:")) add("mixed-content-request", label, `target protocol=${u.protocol}`);
           if (/\.map$/i.test(u.pathname)) add("source-map-exposed", `network:${e.kind}`, `url=${safeLocation(u)}`);
@@ -649,6 +952,7 @@ export function auditArchive(archive, opts = {}) {
     } else if (e.category === "navigation") {
       const u = parseUrl(d.url || "");
       if (u && ["page", "route-change", "environment"].includes(e.kind)) origins.add(u.origin);
+      if (u) noteSensitiveFile(u, "GET", null, `navigation:${e.kind}`);
       if (d.url && typeof d.url === "string") scanUrlSecrets(u, `navigation:${e.kind}`);
     } else if (e.category === "storage") {
       if (e.kind === "inventory" || e.kind === "environment") {
@@ -659,14 +963,16 @@ export function auditArchive(archive, opts = {}) {
           let text = "";
           try { text = JSON.stringify(db); } catch { continue; }
           if (!text) continue;
-          scanSecretText(text.slice(0, 300000), add, "secret-in-storage-value", `indexedDB:${cleanText(db.name || "?", 60)}`, 25);
+          const idbLoc = `indexedDB:${cleanText(db.name || "?", 60)}`;
+          scanSecretText(text.slice(0, 300000), add, "secret-in-storage-value", idbLoc, 25);
+          scanJwtText(text.slice(0, 300000), add, idbLoc);
         }
       }
     } else if (e.category === "cookies") {
       if (Array.isArray(d.cookies)) {
-        for (const c of d.cookies.slice(0, 500)) observeCookie(c, `cookies:${e.kind}`);
+        for (const c of d.cookies.slice(0, 500)) observeCookie(c, `cookies:${e.kind}`, primaryUrl?.hostname);
       } else if (d.cookie) {
-        observeCookie(d.cookie, `cookies:${e.kind}`);
+        observeCookie(d.cookie, `cookies:${e.kind}`, primaryUrl?.hostname);
       }
     } else if (e.category === "forms") {
       if (e.kind === "snapshot" || e.kind === "submit") {
@@ -676,9 +982,20 @@ export function auditArchive(archive, opts = {}) {
           add("password-form-over-http", `forms:${e.kind}`, "password field captured on http:// page");
         }
         const action = d.form?.action || d.action || "";
+        const formMethod = String(d.form?.method || d.method || "get").trim().toLowerCase();
+        const actionBase = d.url || primaryOrigin + "/";
+        const actionU = action ? parseUrl(action, actionBase) : null;
         if (action && pageHttps) {
           const au = parseUrl(action, primaryOrigin + "/");
           if (au && au.protocol === "http:") add("insecure-form-action", `forms:${e.kind}`, `form action=${cleanText(action, 120)}`);
+        }
+        if (e.kind === "submit" && formMethod === "get" && fields.some(isCredentialField)) {
+          const labels = fields.filter(isCredentialField).slice(0, 5).map(fieldLabel).filter(Boolean).join(",");
+          add("password-form-get", `forms:${e.kind}`, `form method=get action=${cleanText(action ? safeLocation(actionU) : "(current URL)", 120)} fields=${labels || "credential-field"}`);
+        }
+        const submitPageU = parseUrl(d.url || "", primaryOrigin + "/") || primaryUrl;
+        if (fields.some(isPasswordField) && actionU && submitPageU && ["http:", "https:"].includes(actionU.protocol) && actionU.origin !== submitPageU.origin) {
+          add("cross-origin-password-form", `forms:${e.kind}`, `form action=${cleanText(safeLocation(actionU), 120)} pageOrigin=${submitPageU.origin} method=${formMethod || "get"}`);
         }
       }
     } else if (e.category === "framework") {
@@ -686,7 +1003,11 @@ export function auditArchive(archive, opts = {}) {
       if (fw) frameworks.add(fw);
       let text = "";
       try { text = JSON.stringify(d); } catch {}
-      if (text && text !== "{}") scanSecretText(text.slice(0, 250000), add, "secret-in-framework-state", `framework:${cleanText(fw || "unknown", 40)}`, 30);
+      if (text && text !== "{}") {
+        const fwLoc = `framework:${cleanText(fw || "unknown", 40)}`;
+        scanSecretText(text.slice(0, 250000), add, "secret-in-framework-state", fwLoc, 30);
+        scanJwtText(text.slice(0, 250000), add, fwLoc);
+      }
     }
   }
 
@@ -696,18 +1017,25 @@ export function auditArchive(archive, opts = {}) {
     add("insecure-origin", `origin=${primaryOrigin}`, isLocal ? "http:// origin (local test host; still unencrypted)" : "http:// origin without transport encryption");
   }
 
+  for (const info of sensitiveFileRequests.values()) {
+    const st = info.status === null ? "unknown" : String(info.status);
+    const accessible = info.status !== null && info.status >= 200 && info.status < 300;
+    add("sensitive-file-requested", `request ${info.method} ${safeLocation(info.u)}`, `file=${cleanText(info.file, 80)} status=${st} source=${info.source}`, accessible ? "high" : "medium");
+  }
+
   const minSeverity = SEVERITIES.includes(opts.minSeverity) ? opts.minSeverity : "info";
   const maxRank = SEV_RANK[minSeverity];
   const findings = [];
   for (const [rule, bucket] of collected) {
     const meta = RULES[rule];
-    if (SEV_RANK[meta.severity] > maxRank) continue;
+    const severity = bucket.severity || meta.severity;
+    if (SEV_RANK[severity] > maxRank) continue;
     const loc = meta[lang] || meta.en;
     const evidence = bucket.items.slice(0, MAX_EVIDENCE);
     if (bucket.items.length > MAX_EVIDENCE) evidence.push(`… +${bucket.items.length - MAX_EVIDENCE} more`);
     findings.push({
       rule,
-      severity: meta.severity,
+      severity,
       category: meta.category,
       title: loc.title,
       description: loc.description,

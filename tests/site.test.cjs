@@ -41,7 +41,10 @@ const ruleIds = [
   "missing-csp", "missing-security-headers", "missing-sri", "unsafe-blank", "server-banner",
   "mixed-content", "mixed-content-request", "mixed-passive-content", "insecure-form-action",
   "password-form-over-http", "insecure-origin", "cookie-no-secure", "cookie-no-httponly",
-  "cookie-no-samesite", "cookie-samesite-none", "source-map-exposed", "source-map-reference"
+  "cookie-no-samesite", "cookie-samesite-none", "source-map-exposed", "source-map-reference",
+  "jwt-long-lived", "sensitive-response-cacheable", "cors-null-origin-credentials",
+  "password-form-get", "cross-origin-password-form", "cookie-overbroad-domain",
+  "stack-trace-exposed", "sensitive-file-requested"
 ];
 
 function read(rel) {
@@ -381,9 +384,13 @@ test("robots.txt, sitemap.xml, llms files, security.txt, favicon and OG image ar
   assert.ok(llms.includes("setup-mcp.mjs") && llms.includes("20"));
   assert.ok(llms.includes(`${BASE}download/BBTR-Web-Inspector-${version}.zip`));
   const full = read("llms-full.txt");
-  assert.ok(full.includes("29"));
+  assert.ok(full.includes("37") && full.includes("Passive audit rules (37)"));
   for (const tool of tools) assert.ok(full.includes(tool), `llms-full.txt documents ${tool}`);
   for (const rule of ruleIds) assert.ok(full.includes(rule), `llms-full.txt lists audit rule ${rule}`);
+  for (const code of LANGS) {
+    const html = read(pageFile(code));
+    assert.ok(html.includes("37"), `${code} landing page advertises 37 audit rules`);
+  }
   assert.ok(full.includes("bbtr://guide") && full.includes("bbtr://archive-format") && full.includes("bbtr://audit-rules"));
   assert.ok(full.includes("security-review") && full.includes("session-debug"));
   assert.ok(full.includes("BBTR_ARCHIVE_DIR"));

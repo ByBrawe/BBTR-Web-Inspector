@@ -4,7 +4,7 @@
 
 [Semua bahasa](#bahasa) · [Situs Web](https://bybrawe.github.io/BBTR-Web-Inspector/en/) · [Panduan MCP](docs/MCP.md) · [Pengaturan agen coding](docs/CLIENTS.md) · [Rilis](https://github.com/ByBrawe/BBTR-Web-Inspector/releases) · [Changelog](CHANGELOG.md) · [Lisensi MIT](LICENSE)
 
-BBTR Web Inspector adalah ekstensi Chrome Manifest V3 yang mencatat sesi web **secara lokal**: lalu lintas jaringan, DOM, penyimpanan, formulir, tangkapan layar, dan status kerangka kerja. **Server MCP** dan **audit CLI** yang bebas ketergantungan memungkinkan agen AI memeriksa arsip tersebut secara offline dan menjalankan **audit keamanan pasif 29 aturan**.
+BBTR Web Inspector adalah ekstensi Chrome Manifest V3 yang mencatat sesi web **secara lokal**: lalu lintas jaringan, DOM, penyimpanan, formulir, tangkapan layar, dan status kerangka kerja. **Server MCP** dan **audit CLI** yang bebas ketergantungan memungkinkan agen AI memeriksa arsip tersebut secara offline dan menjalankan **audit keamanan pasif 37 aturan**.
 
 > **Cakupan:** Gunakan hanya pada situs yang Anda miliki atau yang secara eksplisit diizinkan untuk diuji. Alat ini bersifat pasif: tidak memutar ulang permintaan, mengeksploitasi apa pun, atau mengambil/mentransfer cookie atau token dari akun pihak ketiga. Temuan audit tidak membuktikan adanya eksploitasi; verifikasi secara manual.
 
@@ -30,7 +30,7 @@ BBTR Web Inspector adalah ekstensi Chrome Manifest V3 yang mencatat sesi web **s
 - **Mulai di jendela Chrome baru** — opsi aktif default membuka jendela Chrome baru saat perekaman dimulai, dan tab HTTP(S) yang dibuka di sana (atau lebih baru) bergabung dengan sesi secara otomatis.
 - **Pengambilan sesi komprehensif** — Permintaan HTTP(S), badan dan header pengambilan/XHR, peristiwa WebSocket/SSE, ekspor HAR 1.2, snapshot DOM/HTML, bidang formulir dan pengiriman, localStorage/sessionStorage, tanda cookie (dengan nilai opsional), IndexedDB, Penyimpanan Cache, OPFS, Service Worker, Kunci Web, kinerja, konsol dan log kesalahan, tangkapan layar.
 - **Visibilitas kerangka kerja** — Pohon komponen React, Vue 2/3 dan Angular; `hookKinds` memisahkan status/ref/efek/panggilan balik/memo; Ekstraksi Next.js Pages Router `#__NEXT_DATA__`.
-- **Audit keamanan pasif 29 aturan** — rahasia bocor ke klien, kunci API LLM yang digunakan dari browser, konten campuran, SRI/CSP tidak ada, cookie tidak aman, kesalahan konfigurasi CORS, pengungkapan informasi. Semua bukti ditutupi; laporan dalam **20 bahasa** sebagai HTML, Markdown, atau JSON (teks aturan lengkap dalam bahasa Inggris dan Turki, UI laporan yang dilokalkan dengan deskripsi aturan bahasa Inggris untuk 18 bahasa lainnya).
+- **Audit keamanan pasif 37 aturan** — rahasia bocor ke klien, kunci API LLM yang digunakan dari browser, konten campuran, SRI/CSP yang hilang, cookie yang tidak aman atau berlebihan, kesalahan konfigurasi CORS, respons sensitif yang dapat di-cache, formulir kata sandi, jejak tumpukan yang terbuka, dan pengungkapan informasi. Semua bukti ditutupi; laporan dalam **20 bahasa** sebagai HTML, Markdown, atau JSON (teks aturan lengkap dalam bahasa Inggris dan Turki, UI laporan yang dilokalkan dengan deskripsi aturan bahasa Inggris untuk 18 bahasa lainnya).
 - **Penyiapan server MCP dan agen pengkodean** — tidak ada ketergantungan di luar Node.js, JSON-RPC 2.0 melalui stdio. 9 alat, 3 sumber daya, 2 petunjuk. `scripts/setup-mcp.mjs` mencetak atau menulis konfigurasi siap pakai untuk Claude Code, Claude Desktop, Cursor, VS Code, Codex, Gemini CLI, Windsurf, Cline dan Zed.
 - **Lokal dan transparan** — tanpa backend, iklan, analisis, atau telemetri. Rekaman langsung di IndexedDB lokal browser; arsip diekspor sebagai file ZIP lokal.
 
@@ -148,13 +148,13 @@ node mcp/audit.mjs session.zip --format json --fail-on high   # exit code 2 when
 
 **Bahasa:** 20 kode bahasa ditambah alias lokal seperti `en-US`, `tr-TR`, `pt-BR`, `zh-CN`, `de-DE`. Bahasa Inggris dan Turki mencakup judul aturan, deskripsi, rekomendasi, dan batasan yang diterjemahkan sepenuhnya. 18 bahasa lainnya melokalkan judul laporan, header tabel, label tingkat keparahan, label ringkasan, dan arah RTL (Arab, Persia); deskripsi aturan dan batasannya kembali ke bahasa Inggris. Lihat [docs/CLIENTS.md#languages](docs/CLIENTS.md#languages).
 
-**Kelompok dari 29 aturan:**
+**Kelompok dari 37 aturan:**
 
-- **Rahasia dan LLM:** rahasia dalam HTML, header/isi permintaan, isi respons, URL, nilai/kunci penyimpanan, dan status kerangka kerja; Kunci API penyedia LLM digunakan dari browser dan lalu lintas API LLM sisi browser.
-- **Kebijakan header dan browser:** Kredensial CORS `*` +, CSP lemah/hilang, header keamanan tidak ada, SRI tidak ada, `target="_blank"` tanpa `noopener`, banner server.
-- **Keamanan transportasi:** konten campuran (aktif/pasif/permintaan), target formulir HTTP, kolom kata sandi di halaman HTTP, asal tidak aman.
-- **Cookie:** penggunaan Secure, HttpOnly, SameSite, dan `SameSite=None` tidak ada.
-- **Pengungkapan informasi:** peta sumber publik dan referensi `sourceMappingURL`.
+- **Rahasia dan LLM:** rahasia dalam HTML, header/isi permintaan, isi respons, URL, nilai/kunci penyimpanan, dan status kerangka kerja; Kunci API penyedia LLM yang digunakan dari browser dan lalu lintas API LLM sisi browser; JWT `exp` atau `alg=none` yang berumur panjang dan hilang.
+- **Kebijakan header dan browser:** Kredensial CORS `*` +, asal + kredensial CORS `null`, respons sensitif/terautentikasi yang dapat di-cache tanpa `Cache-Control: no-store`, CSP lemah/hilang, header keamanan tidak ada, SRI tidak ada, `target="_blank"` tanpa `noopener`, spanduk server.
+- **Keamanan transportasi:** konten campuran (aktif/pasif/permintaan), target formulir HTTP, bidang kata sandi pada halaman HTTP, bidang kredensial yang dikirimkan dengan GET, formulir kata sandi yang memposting lintas asal, asal tidak aman.
+- **Cookie:** tidak ada Secure, HttpOnly, SameSite, `SameSite=None`, cakupan domain induk yang terlalu luas, dan pelanggaran awalan `__Host-`/`__Secure-`.
+- **Pengungkapan informasi:** peta sumber publik dan referensi `sourceMappingURL`, kesalahan tumpukan/SQL/debug dalam respons, file sensitif atau permintaan cadangan (`.env`, `.git`, konfigurasi, dump).
 
 Daftar aturan lengkap ada di `RULES` di dalam `mcp/lib/audit.mjs` dan juga ditampilkan sebagai sumber daya MCP `bbtr://audit-rules`. Semua bukti ditutupi; rahasia mentah, cookie, dan token tidak pernah ditulis ke laporan. Laporan HTML bebas skrip, lolos, mandiri, dan dilindungi oleh `Content-Security-Policy`.
 
@@ -191,7 +191,7 @@ Contoh konfigurasi klien (Kode Claude / gaya Kursor `.mcp.json`):
 | `bbtr_storage` | `all`, `cookies`, `local`, `session`, `indexeddb`, `cache`, `opfs`, `service-workers`, `web-locks`, `inventory` | Nilai akan disunting kecuali `includeValues: true` diteruskan secara eksplisit |
 | `bbtr_forms` | Bidang formulir dan pengiriman | Nilai disunting secara default |
 | `bbtr_framework` | Snapshot React/Vue/Angular/Berikutnya | `includeData`, `framework`, `limit` |
-| `bbtr_security_audit` | Audit pasif 29 aturan (`json` / `md`, 20 bahasa) | Bukti selalu ditutupi |
+| `bbtr_security_audit` | Audit pasif 37 aturan (`json` / `md`, 20 bahasa) | Bukti selalu ditutupi |
 | `bbtr_export_report` | Menulis file laporan HTML + Penurunan harga offline | Menolak untuk menulis di dalam folder arsip yang diekstraksi |
 
 **Sumber daya:** `bbtr://guide`, `bbtr://archive-format`, `bbtr://audit-rules`.

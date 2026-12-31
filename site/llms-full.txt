@@ -74,13 +74,13 @@ node mcp/audit.mjs <archive.zip | extracted-folder> [--format md|html|json] [--l
 ```
 `--lang` accepts 20 codes: en, tr, de, fr, es, pt, it, nl, pl, ru, uk, ar, fa, hi, zh, ja, ko, id, vi, sv (default en) plus locale aliases (en-US, tr-TR, pt-BR, zh-CN, zh-TW, de-DE, ...). Exit code 0 = success, 1 = error, 2 = findings at or above --fail-on severity. The CLI reads ZIP (store and deflate, including ZIP64) or an extracted folder without writing anything to disk unless --out is used. Never extracts archive contents.
 
-## Passive audit rules (29)
+## Passive audit rules (37)
 
-Secrets and AI: secret-in-html, secret-in-request-header, secret-in-request-body, secret-in-response-body, secret-in-url, secret-in-storage-value, secret-in-storage-key, secret-in-framework-state, client-side-llm-api-key, client-side-llm-api.
-Headers and browser policy: cors-wildcard-credentials, weak-csp, missing-csp, missing-security-headers, missing-sri, unsafe-blank, server-banner.
-Transport: mixed-content, mixed-content-request, mixed-passive-content, insecure-form-action, password-form-over-http, insecure-origin.
-Cookies: cookie-no-secure, cookie-no-httponly, cookie-no-samesite, cookie-samesite-none.
-Information disclosure: source-map-exposed, source-map-reference.
+Secrets and AI: secret-in-html, secret-in-request-header, secret-in-request-body, secret-in-response-body, secret-in-url, secret-in-storage-value, secret-in-storage-key, secret-in-framework-state, jwt-long-lived, client-side-llm-api-key, client-side-llm-api.
+Headers and browser policy: sensitive-response-cacheable, cors-wildcard-credentials, cors-null-origin-credentials, weak-csp, missing-csp, missing-security-headers, missing-sri, unsafe-blank, server-banner.
+Transport: mixed-content, mixed-content-request, mixed-passive-content, insecure-form-action, password-form-get, cross-origin-password-form, password-form-over-http, insecure-origin.
+Cookies: cookie-no-secure, cookie-no-httponly, cookie-no-samesite, cookie-samesite-none, cookie-overbroad-domain.
+Information disclosure: source-map-exposed, source-map-reference, stack-trace-exposed, sensitive-file-requested.
 
 Detected secret patterns include private key blocks, AWS access key IDs and secret assignments, Google API keys, GitHub tokens, Slack tokens, Stripe keys, OpenAI/Anthropic-style keys, JWTs and generic secret assignments; lookalike placeholders are filtered. Evidence shows masked previews only (for example `sk-…Kk`), never raw secret or cookie values.
 
