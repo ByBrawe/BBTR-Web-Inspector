@@ -1,6 +1,7 @@
 (function(g){
   "use strict";
-  const json=x=>JSON.stringify(x,null,2);
+  const pretty=x=>JSON.stringify(x,null,2);
+  const compact=x=>JSON.stringify(x);
   const esc=BBTR.escapeHtml;
   const scopeLabel=s=>(s.origins&&s.origins.length?s.origins:s.origin?[s.origin]:[]).join(" · ")||"Tüm sayfalar";
   function summary(session,events){
@@ -101,7 +102,7 @@
   function markdown(s,stats,events){
     const lines=["# BBTR Web Inspector",scopeLabel(s),new Date(s.startedAt).toISOString()];
     if(BBTR.hasSensitive(s.options))lines.push("","> **Hassas veri:** Bu arşiv çerez, oturum tokenı, storage/IndexedDB kaydı, Cache Storage/OPFS/Service Worker verisi, form değeri, framework state, ham HTML veya HTTP başlık/gövdesi içerir. Paylaşmadan önce incele.");
-    lines.push("","## Oturum özeti",json(stats),"","## En yavaş 20 istek");
+    lines.push("","## Oturum özeti",pretty(stats),"","## En yavaş 20 istek");
     const slow=events.filter(e=>e.category==="network"&&Number.isFinite(e.data.durationMs)).sort((a,b)=>b.data.durationMs-a.data.durationMs).slice(0,20);
     for(const e of slow)lines.push("- "+e.data.durationMs+" ms · "+e.data.method+" "+e.data.url);
     lines.push("","## Hatalar ve uzun görevler");
@@ -129,9 +130,9 @@
       const b=atob(e.data.png.split(",")[1]);const a=Uint8Array.from(b,c=>c.charCodeAt(0));entries.push([name,a]);e.data={file:name};
     }
     const stats=summary(s,events);
-    entries.push(["session.json",json(s)],["summary.json",json(stats)],["events.json",json(events)],["report.html",typeof BBTRViewer==="undefined"?report(s,stats,events):BBTRViewer.html(s,stats,events)],["ANALIZ.md",markdown(s,stats,events)],["network.har",json(har(events))]);
+    entries.push(["session.json",pretty(s)],["summary.json",pretty(stats)],["events.json",compact(events)],["report.html",typeof BBTRViewer==="undefined"?report(s,stats,events):BBTRViewer.html(s,stats,events)],["ANALIZ.md",markdown(s,stats,events)],["network.har",compact(har(events))]);
     const by={};for(const e of events)(by[e.category]??=[]).push(e);
-    for(const [key,rows] of Object.entries(by))entries.push(["categories/"+key+".json",json(rows)]);
+    for(const [key,rows] of Object.entries(by))entries.push(["categories/"+key+".json",compact(rows)]);
     return BBTRZIP.create(entries);
   }
   g.BBTREXPORT={build,summary,har};

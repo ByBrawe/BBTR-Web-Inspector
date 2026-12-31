@@ -55,6 +55,25 @@ test("export labels originless sessions as Tüm sayfalar and emits a valid HAR c
   assert.ok(parts.includes('||"Tüm sayfalar"'), "parts page fallback");
 });
 
+test("export keeps unbounded event files compact to avoid Invalid string length", () => {
+  const ctx = { console, URL, Date, Map, Set, JSON, Object, Array, String, Number, Math, Error, RegExp, atob, Uint8Array };
+  ctx.BBTRZIP = { create: (entries) => entries };
+  vm.createContext(ctx);
+  vm.runInContext(fs.readFileSync(path.join(ext, "core.js"), "utf8"), ctx);
+  vm.runInContext(fs.readFileSync(path.join(ext, "export.js"), "utf8"), ctx);
+  const nested = Array.from({ length: 8 }, () => Array.from({ length: 8 }, () => Array.from({ length: 50 }, (_, i) => i)));
+  const events = [
+    { id: 1, at: 1000, tabId: 1, category: "storage", kind: "indexeddb-data", data: { scope: "all", databases: [{ name: "app", stores: [{ name: "items", rows: [{ key: 1, value: nested }] }] }] } },
+    { id: 2, at: 1100, tabId: 1, category: "network", kind: "exchange", data: { method: "POST", url: "https://example.com/api", requestBody: { nested }, responseBody: { nested } } }
+  ];
+  const session = { id: "s1", origin: "https://example.com", origins: ["https://example.com"], startedAt: 1000, options: {}, categories: { storage: 1, network: 1 } };
+  const entries = Object.fromEntries(ctx.BBTREXPORT.build(session, events));
+  assert.equal(entries["events.json"], JSON.stringify(events), "events.json must stay compact");
+  assert.equal(entries["categories/storage.json"], JSON.stringify([events[0]]), "category JSON must stay compact");
+  assert.equal(entries["network.har"], JSON.stringify(JSON.parse(entries["network.har"])), "network.har must stay compact");
+  assert.ok(!entries["events.json"].includes("\n"), "no pretty-print indentation in events.json");
+});
+
 function workerHarness(initialTabs) {
   const listeners = { updated: [], created: [], removed: [], message: [], webRequest: {}, cookieChanged: [] };
   const rec = { scripts: [], messages: [], events: [], badges: [], queries: [], cookieQueries: [], windows: [] };
